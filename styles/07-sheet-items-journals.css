@@ -1,0 +1,607 @@
+/* ==========================================================================
+ * NYAHR Tactical UI — 07-sheet-items-journals.css
+ * Complete PF2e Item Sheets (Weapons, Armor, Equipment, Consumables, Shields,
+ * Spells, Feats, Effects, Actions, Containers, Rules Tab), Compendium Browser,
+ * and Journal Entry Sheets.
+ * Harmonized seamlessly with nyahr-gunsmith, nyahr-tactical-plates, and
+ * nyahr-pf2e-rule-helper embedded bars/tabs!
+ * ========================================================================== */
+
+/* ---- 1. PF2e Item & Weapon Sheets (.app.pf2e.item.sheet) ---- */
+body.nyahr-ui-active .app.pf2e.item.sheet .window-content,
+body.nyahr-ui-active .app.pf2e.item.sheet form {
+  background-color: var(--nui-bg-chassis);
+  background-image: var(--nui-backdrop-grid);
+  background-size: var(--nui-backdrop-grid-size);
+  color: var(--nui-ink-primary);
+  font-family: var(--nui-font-body);
+}
+
+/* Item Sheet Top Dossier Header (Icon + Name + Level + Rarity/Traits) */
+body.nyahr-ui-active .app.pf2e.item.sheet form > header {
+  background: linear-gradient(180deg, #141e2e 0%, #0e1622 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-brass);
+  border-radius: var(--nui-radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 4px;
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form > header img {
+  background: var(--nui-bg-void);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-sm);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form > header .details input[name="name"],
+body.nyahr-ui-active .app.pf2e.item.sheet form > header .details input[type="text"],
+body.nyahr-ui-active .app.pf2e.item.sheet form > header h1 input {
+  color: var(--nui-ink-bright) !important;
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form > header .details input[name="name"]:hover,
+body.nyahr-ui-active .app.pf2e.item.sheet form > header .details input[name="name"]:focus {
+  background: var(--nui-bg-input);
+  border-bottom: 1px solid var(--nui-accent);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form > header .level {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-mono);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form > header .level input {
+  color: var(--nui-brass-bright);
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-brass-border);
+  border-radius: var(--nui-radius-xs);
+  font-family: var(--nui-font-mono);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form > header .details .item-type,
+body.nyahr-ui-active .app.pf2e.item.sheet form > header .paizo-style {
+  color: var(--nui-ink-secondary);
+}
+
+/* Weapon / Armor / Spell / Feat Specific Top Border Accent Coding */
+body.nyahr-ui-active .app.pf2e.item.sheet.weapon form > header {
+  border-left-color: var(--nui-brass);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet.armor form > header,
+body.nyahr-ui-active .app.pf2e.item.sheet.shield form > header {
+  border-left-color: var(--nui-accent);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet.spell form > header {
+  border-left-color: var(--nui-violet);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet.feat form > header,
+body.nyahr-ui-active .app.pf2e.item.sheet.action form > header {
+  border-left-color: var(--nui-emerald);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet.effect form > header,
+body.nyahr-ui-active .app.pf2e.item.sheet.condition form > header {
+  border-left-color: var(--nui-crimson-soft);
+}
+
+/* Item Navigation Tabs Bar (Description | Details | Rules | Gunsmith) */
+body.nyahr-ui-active .app.pf2e.item.sheet form > nav,
+body.nyahr-ui-active .app.pf2e.item.sheet form > nav.sheet-tabs {
+  background: var(--nui-bg-deep);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-xs);
+  padding: 0 4px;
+  gap: 2px;
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form > nav a {
+  color: var(--nui-ink-secondary);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form > nav a:hover {
+  color: var(--nui-ink-bright);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form > nav a.active {
+  color: var(--nui-accent-bright);
+  background: var(--nui-accent-dim);
+  border-bottom-color: var(--nui-accent);
+  text-decoration: none;
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form > nav .sidebar-summary {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  border-right: 1px solid var(--nui-border);
+}
+
+/* Item Sheet Left Telemetry Sidebar & Main Content Area */
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body section.sidebar,
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-sidebar {
+  background: rgba(11, 16, 24, 0.88);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  padding: 8px;
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body .tab.active label {
+  color: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body .form-group {
+  border-bottom: 1px solid rgba(39, 54, 74, 0.45);
+  padding: 3px 0;
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body fieldset {
+  background: rgba(14, 21, 31, 0.82);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  padding: 8px 10px;
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body fieldset legend {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .tag-legacy,
+body.nyahr-ui-active .app.pf2e.item.sheet form .tags .tag,
+body.nyahr-ui-active .app.pf2e.item.sheet form tagify-tags .tagify__tag {
+  background: #182536;
+  border: 1px solid var(--nui-border-strong);
+  color: var(--nui-ink-bright);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .tagify {
+  --tags-border-color: var(--nui-border-strong);
+  --tags-hover-border-color: var(--nui-accent);
+  --tags-focus-border-color: var(--nui-accent);
+  --tag-bg: #182536;
+  --tag-hover: #22354e;
+  --tag-text-color: var(--nui-ink-bright);
+  --tag-remove-btn-color: var(--nui-ink-secondary);
+  background: var(--nui-bg-input);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form tagify-tags .tagify__tag > div,
+body.nyahr-ui-active .app.pf2e.item.sheet form tagify-tags .tagify__tag .tagify__tag-text,
+body.nyahr-ui-active .app.pf2e.item.sheet form tagify-tags .tagify__tag .tagify__tag__removeBtn {
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .tags.paizo-style select.tag.rarity,
+body.nyahr-ui-active .app.pf2e.item.sheet form select.tag.rarity {
+  color: var(--nui-ink-bright);
+  border-radius: var(--nui-radius-xs);
+  font-weight: 600;
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .tags.paizo-style select.tag.rarity.common,
+body.nyahr-ui-active .app.pf2e.item.sheet form select.tag.rarity.common {
+  background-color: var(--color-rarity-common);
+  border-color: var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form select.tag.rarity option {
+  background: #0d131c;
+  color: var(--nui-ink-primary);
+}
+
+/* Item Description ProseMirror (AppV1 .editor + Foundry v14 prose-mirror) & PF2e Inline Callouts */
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body .editor,
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body .prosemirror,
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body prose-mirror {
+  background: rgba(11, 16, 24, 0.72);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  padding: 6px 10px;
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body .editor .editor-content,
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body prose-mirror .editor-content {
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body .editor .inline-header strong {
+  background: #1a2c42;
+  color: var(--nui-brass-bright);
+  border-right-color: var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body .tab.active.description .editor a.add-gm-notes,
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body .tab.active.description .editor a.editor-edit {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body .tab.active.description .editor a.add-gm-notes:hover,
+body.nyahr-ui-active .app.pf2e.item.sheet form .sheet-body .tab.active.description .editor a.editor-edit:hover {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+}
+
+/* Item Rules Tab (CodeMirror Editor Dark Readability!) */
+body.nyahr-ui-active .app.pf2e.item.sheet form .tab.active.rules .rule-editing > .cm-editor {
+  background-color: #090e15;
+  color: var(--nui-ink-primary);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .tab.active.rules .cm-gutters {
+  background-color: #0d141f;
+  border-right: 1px solid var(--nui-border);
+  color: var(--nui-ink-muted);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .tab.active.rules .cm-activeLine {
+  background-color: rgba(56, 189, 248, 0.08);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .tab.active.rules .rule-editing > .cm-editor .cm-cursor,
+body.nyahr-ui-active .app.pf2e.item.sheet form .tab.active.rules .rule-editing > .cm-editor .cm-dropCursor {
+  border-left-color: var(--nui-accent-bright);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .tab.active.rules .rule-editing > .cm-editor .cm-activeLineGutter {
+  background-color: rgba(56, 189, 248, 0.12);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .tab.active.rules .rule-editing > .cm-editor .cm-selectionBackground,
+body.nyahr-ui-active .app.pf2e.item.sheet form .tab.active.rules .rule-editing > .cm-editor.cm-focused .cm-selectionBackground {
+  background-color: color-mix(in srgb, var(--nui-accent) 28%, transparent);
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .tab.active.rules .rule-element-header {
+  background: linear-gradient(90deg, #162232 0%, #1d2c42 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-accent);
+  border-radius: var(--nui-radius-xs);
+  padding: 4px 8px;
+}
+
+body.nyahr-ui-active .app.pf2e.item.sheet form .tab.active.rules .rules-drop-zone {
+  background: rgba(15, 22, 32, 0.80);
+  border: 1px dashed var(--nui-accent-border);
+  color: var(--nui-ink-secondary);
+}
+
+/* ---- 2. PF2e v8 Compendium Browser (#compendium-browser AppV2 / Svelte 5) ---- */
+body.nyahr-ui-active #compendium-browser .window-content,
+body.nyahr-ui-active .compendium-browser .window-content {
+  --sv-bg: var(--nui-bg-input);
+  --sv-control-bg: var(--nui-bg-input);
+  --sv-disabled-bg: #101620;
+  --sv-border: 1px solid var(--nui-border-strong);
+  --sv-active-border: 1px solid var(--nui-accent);
+  --sv-color: var(--nui-ink-bright);
+  --sv-dropdown-bg: var(--nui-bg-deep);
+  --sv-dropdown-border: 1px solid var(--nui-accent-border);
+  --sv-dropdown-active-bg: var(--nui-accent-dim);
+  --sv-dropdown-selected-bg: color-mix(in srgb, var(--nui-accent) 24%, var(--nui-bg-elevated));
+  --sv-item-selected-bg: color-mix(in srgb, var(--nui-accent) 22%, var(--nui-bg-elevated));
+  --sv-item-selected-color: var(--nui-ink-bright);
+  --sv-item-btn-color: var(--nui-accent-bright);
+  --sv-item-btn-color-hover: #ffffff;
+  --sv-item-btn-bg-hover: var(--nui-crimson-dim);
+  --table-row-color-even: rgba(20, 29, 43, 0.65);
+  background-color: var(--nui-bg-chassis);
+  background-image: var(--nui-backdrop-grid);
+  background-size: var(--nui-backdrop-grid-size);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active #compendium-browser nav.tabs,
+body.nyahr-ui-active .compendium-browser nav.tabs,
+body.nyahr-ui-active #compendium-browser nav.sheet-tabs,
+body.nyahr-ui-active .compendium-browser nav.sheet-tabs {
+  background: linear-gradient(180deg, var(--nui-bg-elevated) 0%, var(--nui-bg-deep) 100%);
+  background-image: linear-gradient(180deg, var(--nui-bg-elevated) 0%, var(--nui-bg-deep) 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-sm);
+  padding: 3px 4px;
+  gap: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+body.nyahr-ui-active #compendium-browser nav.tabs > button,
+body.nyahr-ui-active .compendium-browser nav.tabs > button,
+body.nyahr-ui-active #compendium-browser nav.sheet-tabs a,
+body.nyahr-ui-active .compendium-browser nav.sheet-tabs a {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-secondary);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+  text-shadow: none;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+body.nyahr-ui-active #compendium-browser nav.tabs > button:hover,
+body.nyahr-ui-active .compendium-browser nav.tabs > button:hover,
+body.nyahr-ui-active #compendium-browser nav.sheet-tabs a:hover,
+body.nyahr-ui-active .compendium-browser nav.sheet-tabs a:hover {
+  background: var(--nui-bg-hover);
+  border-color: var(--nui-border-strong);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active #compendium-browser nav.tabs > button.active,
+body.nyahr-ui-active .compendium-browser nav.tabs > button.active,
+body.nyahr-ui-active #compendium-browser nav.sheet-tabs a.active,
+body.nyahr-ui-active .compendium-browser nav.sheet-tabs a.active {
+  background: color-mix(in srgb, var(--nui-accent) 22%, var(--nui-bg-elevated));
+  border-color: var(--nui-accent);
+  color: var(--nui-ink-bright);
+  box-shadow: inset 0 -2px 0 var(--nui-accent), 0 0 10px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active #compendium-browser .control-area,
+body.nyahr-ui-active .compendium-browser .control-area {
+  background: rgba(11, 16, 24, 0.92);
+  border-right: 1px solid var(--nui-border-strong);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active #compendium-browser .control-area .headercontainer,
+body.nyahr-ui-active .compendium-browser .control-area .headercontainer {
+  background: var(--nui-bg-panel);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  padding: 8px;
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active #compendium-browser .control-area label,
+body.nyahr-ui-active .compendium-browser .control-area label {
+  color: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active #compendium-browser .control-area button.clear-filters,
+body.nyahr-ui-active #compendium-browser .control-area button.order-button,
+body.nyahr-ui-active .compendium-browser .control-area button.clear-filters,
+body.nyahr-ui-active .compendium-browser .control-area button.order-button {
+  background: linear-gradient(180deg, #1b283a 0%, #121c29 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+body.nyahr-ui-active #compendium-browser .control-area button.clear-filters:hover,
+body.nyahr-ui-active #compendium-browser .control-area button.order-button:hover,
+body.nyahr-ui-active .compendium-browser .control-area button.clear-filters:hover,
+body.nyahr-ui-active .compendium-browser .control-area button.order-button:hover {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+  box-shadow: 0 0 8px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active #compendium-browser .control-area .filter-container fieldset,
+body.nyahr-ui-active .compendium-browser .control-area .filter-container fieldset {
+  background: rgba(15, 22, 33, 0.86);
+  border: 1px solid var(--nui-border);
+  border-left: 2px solid var(--nui-accent-border);
+  border-radius: var(--nui-radius-sm);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active #compendium-browser .control-area .filter-container fieldset legend,
+body.nyahr-ui-active .compendium-browser .control-area .filter-container fieldset legend {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+}
+
+body.nyahr-ui-active #compendium-browser .control-area button.expand-section,
+body.nyahr-ui-active .compendium-browser .control-area button.expand-section {
+  background: transparent;
+  border: none;
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+}
+
+body.nyahr-ui-active #compendium-browser .control-area button.expand-section:hover,
+body.nyahr-ui-active .compendium-browser .control-area button.expand-section:hover {
+  color: var(--nui-accent-bright);
+}
+
+body.nyahr-ui-active #compendium-browser .control-area .sv-control,
+body.nyahr-ui-active .compendium-browser .control-area .sv-control {
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active #compendium-browser .control-area .sv_dropdown,
+body.nyahr-ui-active .compendium-browser .control-area .sv_dropdown {
+  background: var(--nui-bg-deep);
+  border: 1px solid var(--nui-accent-border);
+  box-shadow: var(--nui-shadow-panel);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active #compendium-browser .control-area .sv-item--content,
+body.nyahr-ui-active #compendium-browser .control-area .sv_dropdown .sv-item--wrap {
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active #compendium-browser .control-area .sv_dropdown .sv-item--wrap.sv-dd-item-active {
+  background: var(--nui-accent-dim);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active #compendium-browser .control-area .sv-control--selection .sv-item {
+  background: color-mix(in srgb, var(--nui-accent) 24%, var(--nui-bg-elevated));
+  border: 1px solid var(--nui-accent-border);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active #compendium-browser ul.result-list > li,
+body.nyahr-ui-active .compendium-browser ul.result-list > li,
+body.nyahr-ui-active #compendium-browser .result-list li.item,
+body.nyahr-ui-active .compendium-browser .result-list li.item,
+body.nyahr-ui-active #compendium-browser ul.item-list > li,
+body.nyahr-ui-active .compendium-browser ul.item-list > li {
+  background: rgba(15, 22, 32, 0.78);
+  border-bottom: 1px solid var(--nui-border-subtle);
+  color: var(--nui-ink-primary);
+  transition: background-color 0.1s ease;
+}
+
+body.nyahr-ui-active #compendium-browser ul.result-list > li:nth-child(even),
+body.nyahr-ui-active .compendium-browser ul.result-list > li:nth-child(even) {
+  background: rgba(20, 29, 43, 0.74);
+}
+
+body.nyahr-ui-active #compendium-browser ul.result-list > li:hover,
+body.nyahr-ui-active .compendium-browser ul.result-list > li:hover,
+body.nyahr-ui-active #compendium-browser .result-list li.item:hover,
+body.nyahr-ui-active .compendium-browser .result-list li.item:hover,
+body.nyahr-ui-active #compendium-browser ul.item-list > li:hover,
+body.nyahr-ui-active .compendium-browser ul.item-list > li:hover {
+  background: color-mix(in srgb, var(--nui-accent) 14%, var(--nui-bg-elevated));
+}
+
+body.nyahr-ui-active #compendium-browser ul.result-list button.result-link,
+body.nyahr-ui-active .compendium-browser ul.result-list button.result-link {
+  background: transparent;
+  border: none;
+  color: var(--nui-ink-bright);
+  font-weight: 600;
+}
+
+body.nyahr-ui-active #compendium-browser ul.result-list button.result-link:hover,
+body.nyahr-ui-active .compendium-browser ul.result-list button.result-link:hover {
+  color: var(--nui-accent-bright);
+}
+
+body.nyahr-ui-active #compendium-browser ul.result-list .level,
+body.nyahr-ui-active .compendium-browser ul.result-list .level {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* ---- 3. Journal Entry Sheets (.journal-sheet, .journal-entry) ---- */
+body.nyahr-ui-active .journal-sheet .window-content,
+body.nyahr-ui-active .journal-entry .window-content {
+  background-color: var(--nui-bg-chassis);
+  background-image: var(--nui-backdrop-grid);
+  background-size: var(--nui-backdrop-grid-size);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .journal-sheet .journal-sidebar,
+body.nyahr-ui-active .journal-entry .journal-sidebar {
+  background: linear-gradient(180deg, #101824 0%, #0a0f17 100%);
+  border-right: 1px solid var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .journal-sheet .journal-entry-content,
+body.nyahr-ui-active .journal-entry .journal-entry-content {
+  background: rgba(12, 18, 27, 0.92);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .journal-sheet .journal-entry-page h1,
+body.nyahr-ui-active .journal-sheet .journal-entry-page h2,
+body.nyahr-ui-active .journal-entry .journal-entry-page h1,
+body.nyahr-ui-active .journal-entry .journal-entry-page h2 {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+  border-bottom-color: var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .journal-sheet .journal-entry-page .journal-page-content blockquote,
+body.nyahr-ui-active .journal-entry .journal-entry-page .journal-page-content blockquote {
+  background: rgba(17, 26, 39, 0.85);
+  border-left: 3px solid var(--nui-accent);
+  color: var(--nui-ink-primary);
+  padding: 8px 12px;
+}
+
+body.nyahr-ui-active .journal-sheet .journal-entry-page table,
+body.nyahr-ui-active .journal-entry .journal-entry-page table {
+  border-color: var(--nui-border);
+  background: rgba(11, 16, 24, 0.82);
+}
+
+body.nyahr-ui-active .journal-sheet .journal-entry-page table thead,
+body.nyahr-ui-active .journal-entry .journal-entry-page table thead {
+  background: #172334;
+  color: var(--nui-ink-bright);
+}
+
+/* Brighten Journal Sidebar page index numbers on dark themes (leaves .journal-page-content author colors untouched) */
+body.nyahr-ui-active .journal-sheet .journal-sidebar ol li.page .page-heading .page-index,
+body.nyahr-ui-active .journal-entry .journal-sidebar ol li.page .page-heading .page-index,
+body.nyahr-ui-active .journal-sheet ol li.page .page-heading .page-index,
+body.nyahr-ui-active .journal-entry ol li.page .page-heading .page-index,
+body.nyahr-ui-active .journal-sheet .page-heading .page-index,
+body.nyahr-ui-active .journal-entry .page-heading .page-index {
+  color: var(--nui-ink-secondary);
+}
+
+/* Crisp legibility shadow for colored trait & rarity badges on dark themes (preserves third-party colors) */
+body.nyahr-ui-active .app.pf2e.item.sheet form .tags .tag:not(.tag_transparent),
+body.nyahr-ui-active .app.pf2e.item.sheet form .tag-legacy,
+body.nyahr-ui-active .app.pf2e.item.sheet form select.tag.rarity,
+body.nyahr-ui-active .app.pf2e.item.sheet form tagify-tags .tagify__tag-text,
+body.nyahr-ui-active #compendium-browser .tags .tag:not(.tag_transparent),
+body.nyahr-ui-active .compendium-browser .tags .tag:not(.tag_transparent) {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+/* Guard against near-black #212121 / rgb(33, 33, 33) inline common-rarity text on dark Item Sheets & Compendium Browser */
+body.nyahr-ui-active .app.pf2e.item.sheet form [style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.pf2e.item.sheet form [style*="color:rgb(33,33,33)"],
+body.nyahr-ui-active .app.pf2e.item.sheet form [style*="color: rgb(33,33,33)"],
+body.nyahr-ui-active .app.pf2e.item.sheet form [style*="color:rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.pf2e.item.sheet form [style*="color:#212121"],
+body.nyahr-ui-active .app.pf2e.item.sheet form [style*="color: #212121"],
+body.nyahr-ui-active #compendium-browser [style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active #compendium-browser [style*="color:rgb(33,33,33)"],
+body.nyahr-ui-active #compendium-browser [style*="color: rgb(33,33,33)"],
+body.nyahr-ui-active #compendium-browser [style*="color:rgb(33, 33, 33)"],
+body.nyahr-ui-active #compendium-browser [style*="color:#212121"],
+body.nyahr-ui-active #compendium-browser [style*="color: #212121"],
+body.nyahr-ui-active .compendium-browser [style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active .compendium-browser [style*="color:rgb(33,33,33)"],
+body.nyahr-ui-active .compendium-browser [style*="color: rgb(33,33,33)"],
+body.nyahr-ui-active .compendium-browser [style*="color:rgb(33, 33, 33)"],
+body.nyahr-ui-active .compendium-browser [style*="color:#212121"],
+body.nyahr-ui-active .compendium-browser [style*="color: #212121"] {
+  color: var(--nui-ink-bright) !important;
+}

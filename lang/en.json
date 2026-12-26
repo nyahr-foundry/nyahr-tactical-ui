@@ -1,0 +1,455 @@
+{
+  "NYAHR_UI": {
+    "Title": "NYAHR Tactical UI",
+    "SettingsMenu": {
+      "Name": "NYAHR UI Settings",
+      "Label": "Open NYAHR UI Settings",
+      "Hint": "Open the grouped settings panel for dark themes, audio, tactical HUD, target hit odds, boss bar, and chat layout.",
+      "WindowTitle": "NYAHR UI Settings",
+      "WindowSubtitle": "Dark themes, audio, HUD, target hit odds, boss bar, and chat layout"
+    },
+    "SettingsPanel": {
+      "Tabs": {
+        "Theme": "Theme & Display",
+        "HudClock": "HUD & Clock",
+        "OddsBoss": "Hit Odds & Boss Bar",
+        "ChatAutoHide": "Chat & Auto-Hide",
+        "Audio": "Sound Effects"
+      },
+      "TabDesc": {
+        "Theme": "Control the main skin, colors, logo, pause screen, and left toolbar grouping.",
+        "HudClock": "Configure the world clock, hover distance, health label, skill counter, and progress clocks.",
+        "OddsBoss": "Manage the target hit-chance panel (T) and the boss HP bar.",
+        "ChatAutoHide": "Dock widgets into the chat bar, pop out new messages, and auto-hide screen edges.",
+        "Audio": "Configure UI sound effects, hover feedback, and interface volume."
+      },
+      "Sections": {
+        "CoreTheme": "Theme & Chrome",
+        "Audio": "Sound Effects",
+        "TacticalHud": "HUD & Clocks",
+        "HitOdds": "Target Hit Odds (T)",
+        "BossBar": "Boss HP Bar",
+        "ChatLayout": "Chat & Auto-Hide"
+      }
+    },
+    "SettingsSections": {
+      "Theme": "Theme & Display",
+      "Layout": "Chat Layout & Auto-Hide",
+      "TacticalHud": "HUD, Skills & Hit Odds",
+      "BossBar": "Boss Bar",
+      "Audio": "UI Sound Effects",
+      "Other": "Other Settings"
+    },
+    "SettingsOrganizer": {
+      "ResetItem": "Reset to default"
+    },
+    "Settings": {
+      "Enabled": {
+        "Name": "Enable NYAHR UI",
+        "Hint": "Apply the selected NYAHR dark tactical theme on this client."
+      },
+      "AccentPreset": {
+        "Name": "Color Theme",
+        "Hint": "Switch live between 6 original dark tactical color themes.",
+        "Choices": {
+          "arkenstar": "Dark Blue (Default)",
+          "field-olive": "Field Olive",
+          "crimson-ops": "Crimson Ops",
+          "cyber-netrunner": "Cyber Cyan",
+          "bastion-abyss": "Amber Forge",
+          "arcane-astral": "Arcane Violet"
+        }
+      },
+      "MotionQuality": {
+        "Name": "Animation & Effect Quality",
+        "Hint": "Full enables window reveals and boot-scan transitions; Lite uses subtle motion; Off disables animations.",
+        "Choices": {
+          "full": "Full",
+          "lite": "Lite",
+          "off": "Off"
+        }
+      },
+      "EnableAudio": {
+        "Name": "UI Sound Effects",
+        "Hint": "Play click, tab, and alert sounds matching the active theme."
+      },
+      "AudioVolume": {
+        "Name": "UI Sound Volume",
+        "Hint": "Adjust module sound volume relative to Foundry's interface volume."
+      },
+      "EnableHoverTick": {
+        "Name": "Hover Sound",
+        "Hint": "Play a soft tick when hovering toolbar buttons and hotbar slots."
+      },
+      "CustomLogo": {
+        "Name": "Theme Logo",
+        "Hint": "Show the tactical header logo on character sheets."
+      },
+      "CustomPause": {
+        "Name": "Custom Pause Screen",
+        "Hint": "Style Foundry's pause banner to match the active theme."
+      },
+      "GridBackdrop": {
+        "Name": "Background Pattern",
+        "Hint": "Show a subtle grid or dot pattern behind UI panels."
+      },
+      "ConsolidateControls": {
+        "Name": "Group Left Toolbar Buttons",
+        "Hint": "Collect NYAHR left toolbar buttons under one icon (yields to nyahr-hub)."
+      },
+      "SyncSiblingThemes": {
+        "Name": "Sync Compatible Modules",
+        "Hint": "Share the active color palette with other NYAHR modules."
+      },
+      "HudTimeEnabled": {
+        "Name": "World Clock",
+        "Hint": "Show a draggable world clock with GM time buttons (yields to pf2e-hud)."
+      },
+      "HudDistanceEnabled": {
+        "Name": "Token Hover Distance",
+        "Hint": "Show 5-10-5 grid distance when hovering tokens (yields to pf2e-hud)."
+      },
+      "HudHealthEnabled": {
+        "Name": "Token Health Label",
+        "Hint": "Show coarse health status without leaking exact HP (yields to pf2e-hud)."
+      },
+      "HudOverridePf2eHud": {
+        "Name": "Override pf2e-hud",
+        "Hint": "Show built-in clock, distance, and health widgets even while pf2e-hud is active."
+      },
+      "XcomTargetEnabled": {
+        "Name": "Target Hit-Odds Panel (T)",
+        "Hint": "Show hit chances for strikes and attack spells when targeting a token."
+      },
+      "XcomHideExactOdds": {
+        "Name": "Blur Player Hit Odds",
+        "Hint": "Show players a range instead of exact odds to hide target AC."
+      },
+      "XcomFuzzyBandWidth": {
+        "Name": "Fuzzy Range Width (%)",
+        "Hint": "Total width of the blurred hit-chance range shown to players (10% to 80%)."
+      },
+      "XcomAntiReverseJitter": {
+        "Name": "Stable Range Offset",
+        "Hint": "Keep a fixed offset per target so players cannot average out AC."
+      },
+      "XcomGmSeeExact": {
+        "Name": "GM Sees Exact Odds",
+        "Hint": "Show exact hit and crit percentages to the GM alongside the player range."
+      },
+      "SheetSkillCounterEnabled": {
+        "Name": "Skill Budget Counter",
+        "Hint": "Show skill proficiency points on character sheets (yields to pf2e-dual-class-items)."
+      },
+      "DockWidgetsToChat": {
+        "Name": "Dock Widgets in Chat",
+        "Hint": "Place the world clock and progress clocks in a collapsible bar above Chat."
+      },
+      "HudClocksEnabled": {
+        "Name": "Progress Clocks Drawer",
+        "Hint": "Show a collapsed-by-default drawer for counters and clocks in Chat."
+      },
+      "HudClocksData": {
+        "Name": "Progress Clocks Data",
+        "Hint": "World storage for built-in counters and progress clocks."
+      },
+      "ChatLeftPopout": {
+        "Name": "Chat Left Popout",
+        "Hint": "Display new chat messages briefly to the left of the sidebar."
+      },
+      "ChatLeftPopoutSec": {
+        "Name": "Popout Duration (s)",
+        "Hint": "Seconds before a popped-out chat card fades away (3 to 20s)."
+      },
+      "AutoHideChrome": {
+        "Name": "Auto-Hide Screen Edges",
+        "Hint": "Hide edge toolbars until hovered; press Alt+U to pin them visible."
+      },
+      "AutoHideDelayMs": {
+        "Name": "Auto-Hide Delay (ms)",
+        "Hint": "Milliseconds before an edge panel hides after the pointer leaves (600 to 6000ms)."
+      },
+      "BossBarEnabled": {
+        "Name": "Boss HP Bar",
+        "Hint": "Show a multi-layer boss HP bar with charge segments and status icons."
+      },
+      "BossBarDefaultColor": {
+        "Name": "Default Boss Bar Color",
+        "Hint": "Default bar color when adding a new boss.",
+        "Choices": {
+          "blue": "Blue",
+          "yellow": "Yellow",
+          "red": "Red",
+          "purple": "Purple"
+        }
+      },
+      "BossBarPlayerHpMode": {
+        "Name": "Player Boss HP Display",
+        "Hint": "Choose how non-GM players see boss HP numbers.",
+        "Choices": {
+          "exact": "Exact HP",
+          "percent": "Percent Only",
+          "hidden": "Hide Numbers"
+        }
+      },
+      "BossBarShowBuffs": {
+        "Name": "Boss Status Icons",
+        "Hint": "Show visible buffs and conditions while hiding secret GM statuses."
+      },
+      "BossBarOverrideLegacy": {
+        "Name": "Override Old Boss Bar Mods",
+        "Hint": "Hide legacy boss bar modules and use this module's boss bar instead."
+      },
+      "BossBarData": {
+        "Name": "Boss Bar Data",
+        "Hint": "World storage for active boss bars and charge states."
+      }
+    },
+    "SkillCounter": {
+      "Header": "Skill Proficiencies Budget",
+      "PointsRatio": "<strong>{spent}</strong> / {budget} pts spent",
+      "AllTrainedRatio": "<strong>{actual}</strong> / {total} core skills trained",
+      "AllTrainedWhy": "This build already trains every core skill, so class free picks are not tallied separately.",
+      "BadgeOk": "Balanced",
+      "BadgeUnspent": "{count} Unspent",
+      "BadgeOver": "{count} Over Budget",
+      "BadgeAllTrained": "All Trained",
+      "OverCapPrefix": "Above Level Cap: ",
+      "CapItem": "<strong>{skill}</strong> ({rank}, needs Lv.{level})",
+      "ChipGranted": "Granted <strong>{count}</strong> ({list})",
+      "ChipRedirected": "Redirected <strong>{count}</strong>",
+      "RedirectedHint": "Duplicate trained grants automatically become free trained skill picks",
+      "ChipFree": "Free Picks <strong>{count}</strong> ({additional} + Int {int})",
+      "ChipIncreases": "Skill Increases <strong>{count}</strong>",
+      "ChipExtra": "Feat Increases <strong>{count}</strong> ({list})",
+      "ChipLore": "Lores <strong>{count}</strong>: {list} (<strong>{spent}</strong> counted)",
+      "RulesSummary": "Scoring & Lore Notes",
+      "HowCounted": "Trained 1 · Expert 2 · Master 3 · Legendary 4. Each granted source counts by conferred rank; each skill increase counts as 1.",
+      "LoreNote": "Trained Lore is not counted (may come from background, feat, or GM); ranks above Trained count as regular skill increases.",
+      "Rank0": "Untrained",
+      "Rank1": "Trained",
+      "Rank2": "Expert",
+      "Rank3": "Master",
+      "Rank4": "Legendary"
+    },
+    "CommandDeck": {
+      "Title": "NYAHR Controls"
+    },
+    "ControlRoom": {
+      "ToolTitle": "Open NYAHR UI Settings",
+      "WindowTitle": "NYAHR UI Settings",
+      "FooterNote": "Changes save immediately (world settings are GM only).",
+      "ResetTab": "Reset Tab",
+      "ResetAll": "Reset All",
+      "Done": "Done",
+      "ThemeTitle": "Color Theme",
+      "ThemeHelp": "Changes apply immediately without reload.",
+      "DisplayTitle": "Display & Integration",
+      "AudioTitle": "Sound Effects",
+      "HudTitle": "HUD, Clocks & Chat Layout",
+      "XcomTitle": "Target Hit-Odds Panel (T)",
+      "BossBarTitle": "Boss HP Bar",
+      "PresetDesc": {
+        "arkenstar": "Default dark steel-blue palette with warm brass accents.",
+        "field-olive": "Dark slate palette with tactical olive-green accents.",
+        "crimson-ops": "Dark obsidian palette with crimson alert accents.",
+        "cyber-netrunner": "Deep navy palette with neon cyan highlights.",
+        "bastion-abyss": "Dark charcoal palette with aged amber-gold accents.",
+        "arcane-astral": "Deep indigo palette with astral violet accents."
+      },
+      "XcomBlurredNote": "Fuzzy hit-odds range enabled by GM (width {width}%).",
+      "XcomExactNote": "Exact hit-odds display enabled by GM.",
+      "VolumeLabel": "Volume",
+      "SoundClick": "Click",
+      "SoundTab": "Tab",
+      "SoundOpen": "Window",
+      "SoundTurn": "Turn Alert",
+      "SoundCrit": "Critical",
+      "DualClassYieldNote": "Yielding automatically to pf2e-dual-class-items.",
+      "ExternalClocksNote": "Docking active global-progress-clocks panel into the drawer.",
+      "ResumeAutoHide": "Resume Auto-Hide (Pinned)",
+      "PinUi": "Pin UI Visible (Alt+U)",
+      "OverrideLegacyLabel": "Override {mods}",
+      "AddSelectedBoss": "Add Selected Token as Boss",
+      "ClearBossBars": "Clear Boss Bars ({count})",
+      "CloseBtn": "Close",
+      "Tabs": {
+        "Appearance": "Theme",
+        "Hud": "HUD & Boss Bar",
+        "Audio": "Audio"
+      }
+    },
+    "ChatDock": {
+      "Toggle": "Toggle chat toolbar"
+    },
+    "ChatPopout": {
+      "AriaLabel": "Live chat popout messages",
+      "Close": "Dismiss popout message"
+    },
+    "AutoHide": {
+      "PinnedNotify": "UI chrome pinned visible (press Alt+U to resume auto-hide).",
+      "UnpinnedNotify": "Auto-hide resumed (hover screen edges to reveal, press Alt+U to pin)."
+    },
+    "TimeTracker": {
+      "StepBack10m": "-10m",
+      "StepBack10mTitle": "Go back 10 minutes",
+      "Step6s": "+1R",
+      "Step6sTitle": "Advance 1 round (6 seconds)",
+      "Step1m": "+1m",
+      "Step1mTitle": "Advance 1 minute",
+      "Step10m": "+10m",
+      "Step10mTitle": "Advance 10 minutes",
+      "Step1h": "+1h",
+      "Step1hTitle": "Advance 1 hour",
+      "Step1d": "+1d",
+      "Step1dTitle": "Advance 1 day (24 hours)",
+      "YearFormat": "Year {year}",
+      "MonthFormat": "Month {month}",
+      "DayOfMonthFormat": "{day}",
+      "DayNumber": "Day {day}",
+      "DragHint": "Drag to move; double-click to reset position",
+      "DragAria": "Move clock",
+      "AriaLabel": "World Clock",
+      "OpenClock": "Open PF2e world clock",
+      "ToggleControls": "Toggle GM time controls",
+      "Dawn": "Dawn",
+      "Noon": "Noon",
+      "Dusk": "Dusk",
+      "Midnight": "Midnight",
+      "JumpTo": "Advance to next {target}"
+    },
+    "Clocks": {
+      "Untitled": "Untitled Counter",
+      "AriaLabel": "Progress & Counters",
+      "ToggleTitle": "Toggle progress and counters panel",
+      "Title": "Progress & Counters",
+      "NewPoints": "New Points",
+      "NewTracker": "New Tracker",
+      "NewClock": "New Clock",
+      "FieldName": "Name",
+      "FieldType": "Type",
+      "TypePoints": "Points",
+      "TypeTracker": "Tracker",
+      "TypeClock": "Clock",
+      "FieldValueMax": "Value / Max",
+      "FieldColor": "Color",
+      "FieldPrivate": "GM Only",
+      "EditTitle": "Edit Counter",
+      "AddTitle": "Add Counter",
+      "SaveBtn": "Save",
+      "CreateBtn": "Create",
+      "CancelBtn": "Cancel",
+      "DeleteTitle": "Delete Counter",
+      "DeleteConfirm": "Delete <strong>{name}</strong>?",
+      "EmptyGm": "No counters yet. Use the buttons below to add one.",
+      "EmptyPlayer": "No public counters yet.",
+      "StepHint": "Left-click +1 · Right-click -1",
+      "ValueStepHint": "{value}/{max} (Left-click +1 · Right-click -1)",
+      "MoveUp": "Move up",
+      "EditBtn": "Edit",
+      "DeleteBtnHint": "Delete (hold Shift to skip confirm)",
+      "AddTracker": "+ Tracker",
+      "AddPoints": "+ Points",
+      "AddClock": "+ Clock"
+    },
+    "BossBar": {
+      "Colors": {
+        "blue": "Blue",
+        "yellow": "Yellow",
+        "red": "Red",
+        "purple": "Purple"
+      },
+      "GroggyLabel": "Stagger",
+      "AriaLabel": "Boss HP Bar",
+      "ChargeMaxTitle": "Charge full",
+      "HiddenBuffsGm": "Hidden from players ({count}): {names}",
+      "UnknownBuff": "Unknown status",
+      "MoreBuffs": "{count} more visible statuses",
+      "PortraitDragTitle": "Drag to align X/Y · Scroll to zoom · Double-click to reset",
+      "PortraitHint": "Drag portrait to align X/Y, scroll or use slider to zoom.",
+      "PortraitActor": "Actor Portrait",
+      "PortraitToken": "Token Image",
+      "PortraitPopout": "Top Pop-out",
+      "ResetPortrait": "Reset",
+      "Scale": "Scale",
+      "FieldName": "Boss Name",
+      "FieldBadge": "Badge Text",
+      "FieldColor": "Bar Color",
+      "FieldHpPerLayer": "HP per Layer (0 = single bar)",
+      "FieldHpMode": "Player HP Display",
+      "HpModeInherit": "Use World Default",
+      "HpModeExact": "Exact HP",
+      "HpModePercent": "Percent Only",
+      "HpModeHidden": "Hide Numbers",
+      "FieldCharge": "Charge Style & Value",
+      "ChargePips": "Segments (Pips)",
+      "ChargeBar": "Bar",
+      "ChargeOff": "Off",
+      "ChargeValueTitle": "Current Charge",
+      "ChargeMaxFieldTitle": "Max Charge",
+      "FieldAutoCharge": "Auto-Charge Rule & Step",
+      "AutoChargeManual": "Manual Only (GM)",
+      "AutoChargeRound": "Each Combat Round",
+      "AutoChargeTurn": "Start of Boss Turn",
+      "AutoChargeDamage": "When Damaged",
+      "AutoChargeStepTitle": "Charge step",
+      "FieldGroggy": "Show Stagger Bar",
+      "GroggyValueTitle": "Current stagger",
+      "GroggyMaxTitle": "Max stagger",
+      "FieldShowBuffs": "Show Visible Status Strip",
+      "FieldSceneScoped": "Limit to Current Scene",
+      "SaveBtn": "Save Boss Bar",
+      "CreateBtn": "Enable Boss Bar",
+      "RemoveBtn": "Remove Bar",
+      "CancelBtn": "Cancel",
+      "DialogTitle": "Boss Bar Settings · {name}",
+      "SelectTokenFirst": "Select a token on the canvas first.",
+      "ChargeDecTitle": "Charge -1",
+      "ChargeIncTitle": "Charge +1",
+      "ChargeReleaseTitle": "Clear charge",
+      "GroggyIncTitle": "Stagger +10",
+      "GroggyIncLabel": "+Stagger",
+      "ConfigTitle": "Configure boss bar",
+      "ShowToPlayers": "Show to players",
+      "HideFromPlayers": "Hide from players",
+      "HudBtnEdit": "Boss Bar (Left-click: edit · Right-click: toggle visibility)",
+      "HudBtnAdd": "Add to Boss Bar"
+    },
+    "Xcom": {
+      "UnknownTarget": "Unknown Target",
+      "HiddenDc11": "Hidden DC11",
+      "ConcealedDc5": "Concealed DC5",
+      "OffGuard": "Off-Guard",
+      "ModeThrown": "Thrown",
+      "ModeRanged": "Ranged",
+      "ModeMelee": "Melee",
+      "Cantrip": "Cantrip",
+      "SpellRank": "Rank {rank}",
+      "SelectAttacker": "Select your token to preview hit odds",
+      "NoActions": "No strikes or attack spells available",
+      "CritShort": "Crit {pct}%",
+      "GmPlayerBandTitle": "Range shown to players",
+      "RangePenalty": "Range {pen}",
+      "KindSpell": "Spell",
+      "KindStrike": "Strike",
+      "RollTitle": "Click to roll {label} (Shift/Ctrl for dialog)",
+      "AttackerTitle": "Active attacker",
+      "FuzzyChipTitle": "Fuzzy odds enabled by GM",
+      "FuzzyChip": "Range +/-{half}%",
+      "ExactChip": "Exact",
+      "CloseTitle": "Close target lock (Esc)"
+    },
+    "Pause": {
+      "Subtitle": "PAUSED // STANDBY",
+      "Status": "PAUSED"
+    },
+    "HealthTier": {
+      "Dead": "Defeated",
+      "Critical": "Critical",
+      "Bloodied": "Bloodied",
+      "Wounded": "Wounded",
+      "Scratched": "Scratched",
+      "Unharmed": "Unharmed"
+    }
+  }
+}

@@ -1,0 +1,413 @@
+/* ==========================================================================
+ * NYAHR Tactical UI — 02-hud-controls.css
+ * Left Scene Controls, 18-Level Scene Navigation, Players Roster & FPS/Ping,
+ * and Bottom Macro Hotbar (Foundry v14 ApplicationV2 HUD Architecture).
+ * ========================================================================== */
+
+/* ---- 1. Shared Tactical HUD Control Surface (.ui-control) ---- */
+body.nyahr-ui-active #interface .ui-control {
+  --control-bg-color: rgba(11, 16, 23, 0.88);
+  --control-border-color: var(--nui-border);
+  --control-icon-color: var(--nui-ink-secondary);
+  --control-hover-bg-color: rgba(24, 34, 48, 0.96);
+  --control-hover-border-color: var(--nui-accent-border);
+  --control-hover-icon-color: var(--nui-ink-bright);
+  --control-active-bg-color: color-mix(in srgb, var(--nui-accent) 22%, #0e1724);
+  --control-active-border-color: var(--nui-accent);
+  --control-active-icon-color: #ffffff;
+  background: var(--control-bg-color);
+  border: 1px solid var(--control-border-color);
+  border-radius: var(--nui-radius-sm);
+  color: var(--control-icon-color);
+  box-shadow: var(--nui-shadow-control);
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.14s ease, transform 0.08s ease;
+}
+
+body.nyahr-ui-active #interface .ui-control:hover {
+  background: var(--control-hover-bg-color);
+  border-color: var(--control-hover-border-color);
+  color: var(--control-hover-icon-color);
+  box-shadow: 0 0 12px var(--nui-accent-dim), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.nyahr-ui-active #interface .ui-control[aria-pressed="true"],
+body.nyahr-ui-active #interface .ui-control.active {
+  background: var(--control-active-bg-color);
+  border-color: var(--control-active-border-color);
+  color: var(--control-active-icon-color);
+  box-shadow: 0 0 14px var(--nui-accent-glow), inset 2px 0 0 var(--nui-accent);
+}
+
+body.nyahr-ui-active #interface .ui-control:active {
+  transform: scale(0.95);
+}
+
+/* ---- 2. Left Scene Controls (#scene-controls) ---- */
+body.nyahr-ui-active #scene-controls {
+  gap: 6px;
+}
+
+body.nyahr-ui-active #scene-controls #scene-controls-layers,
+body.nyahr-ui-active #scene-controls #scene-controls-tools {
+  gap: 4px;
+}
+
+body.nyahr-ui-active #scene-controls button.control.layer {
+  position: relative;
+}
+
+body.nyahr-ui-active #scene-controls button.control.layer[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--nui-accent);
+  box-shadow: 0 0 8px var(--nui-accent);
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool.toggle[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--nui-brass) 22%, #131922);
+  border-color: var(--nui-brass);
+  color: var(--nui-brass-bright);
+  box-shadow: 0 0 12px var(--nui-brass-dim), inset 2px 0 0 var(--nui-brass);
+}
+
+body.nyahr-ui-active #scene-controls .notification-pip {
+  background: var(--nui-crimson);
+  box-shadow: 0 0 6px var(--nui-crimson);
+}
+
+/* Dedicated NYAHR Tactical Command Deck Category Emblem & Subsystem Accents */
+body.nyahr-ui-active #scene-controls button.control.layer[data-control="nyahr-command"] {
+  border-color: var(--nui-brass-border);
+  background:
+    url("../assets/img/tactical-crest.webp") center / 24px 24px no-repeat,
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--nui-brass) 16%, transparent) 0%, rgba(11, 16, 23, 0.94) 72%);
+  box-shadow: var(--nui-shadow-control), inset 0 0 8px rgba(224, 164, 59, 0.14);
+}
+
+body.nyahr-ui-active #scene-controls button.control.layer[data-control="nyahr-command"]::before,
+body.nyahr-ui-active #scene-controls button.control.layer[data-control="nyahr-command"] > i {
+  opacity: 0;
+}
+
+body.nyahr-ui-active #scene-controls button.control.layer[data-control="nyahr-command"]:hover {
+  border-color: var(--nui-brass-bright);
+  background:
+    url("../assets/img/tactical-crest.webp") center / 25px 25px no-repeat,
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--nui-brass) 28%, transparent) 0%, rgba(20, 30, 44, 0.96) 72%);
+  box-shadow: 0 0 14px var(--nui-brass-dim), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+body.nyahr-ui-active #scene-controls button.control.layer[data-control="nyahr-command"][aria-pressed="true"] {
+  border-color: var(--nui-brass-bright);
+  background:
+    url("../assets/img/tactical-crest.webp") center / 25px 25px no-repeat,
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--nui-brass) 34%, transparent) 0%, color-mix(in srgb, var(--nui-accent) 18%, #0e1724) 78%);
+  box-shadow: 0 0 16px var(--nui-brass-dim), inset 2px 0 0 var(--nui-brass-bright);
+}
+
+body.nyahr-ui-active #scene-controls button.control.layer[data-control="nyahr-command"][aria-pressed="true"]::after {
+  background: var(--nui-brass-bright);
+  box-shadow: 0 0 8px var(--nui-brass);
+}
+
+/* Subtle left subsystem telemetry ticks inside NYAHR Command Deck tools (all 36 ecosystem modules) */
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-hub-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #e2e8f0;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-holo-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #22d3ee;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-mkt-"],
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-armory-"],
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-inv-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #e0a43b;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-loot-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #f59e0b;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-rations-"],
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-survival-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #fbbf24;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-trauma-"],
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-med-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #ef4444;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-shields-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #38bdf8;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-spell-walls-"],
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-arcane-"],
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-focus-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #a78bfa;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-stratagems-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #f87171;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-gear-"],
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-crew-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #fb923c;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-terrain-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #34d399;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-rts-"],
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-auto-resolve-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #84cc16;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-ai-"],
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-tactical-ai-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #60a5fa;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool="clusterInitiative"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #f2c56b;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-netrunner-"],
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-hack-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #00f0ff;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-patrol-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #10b981;
+}
+
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-cond-"],
+body.nyahr-ui-active #scene-controls button.control.tool[data-tool^="nyahr-condition-"] {
+  box-shadow: var(--nui-shadow-control), inset 2px 0 0 #e879f9;
+}
+
+/* ---- 3. Scene Navigation & 18-Level Elevation Stack (#scene-navigation) ---- */
+body.nyahr-ui-active #scene-navigation {
+  gap: 4px;
+}
+
+body.nyahr-ui-active #scene-navigation .scene.ui-control {
+  background: linear-gradient(90deg, rgba(11, 16, 23, 0.92) 0%, rgba(18, 26, 37, 0.88) 100%);
+  border: 1px solid var(--nui-border);
+  border-left: 2px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-primary);
+  font-family: var(--nui-font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 9px;
+}
+
+body.nyahr-ui-active #scene-navigation .scene.ui-control:hover {
+  border-color: var(--nui-accent-border);
+  border-left-color: var(--nui-accent);
+  color: #ffffff;
+}
+
+body.nyahr-ui-active #scene-navigation .scene.ui-control.view,
+body.nyahr-ui-active #scene-navigation .scene.ui-control.active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--nui-accent) 22%, #0e1622) 0%, rgba(14, 21, 31, 0.94) 100%);
+  border-color: var(--nui-accent-border);
+  border-left: 3px solid var(--nui-accent);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.52), 0 0 10px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active #scene-navigation .scene-level.ui-control {
+  font-size: 11.5px;
+  background: rgba(11, 16, 23, 0.86);
+  border-left: 2px solid var(--nui-border);
+}
+
+body.nyahr-ui-active #scene-navigation .scene-level.ui-control.active,
+body.nyahr-ui-active #scene-navigation .scene-level.ui-control.view {
+  border-left: 3px solid var(--nui-brass);
+  border-color: var(--nui-brass-border);
+  background: linear-gradient(90deg, rgba(224, 164, 59, 0.18) 0%, rgba(13, 19, 28, 0.94) 100%);
+  color: var(--nui-brass-bright);
+}
+
+body.nyahr-ui-active #scene-navigation .scene-player {
+  font-family: var(--nui-font-mono);
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+/* ---- 4. Players List & Latency / FPS Readout (#players) ---- */
+/* CRITICAL (Foundry v14): outer #players flexcol anchor is 72px wide while #players-active /
+   #players-inactive expand to 200px; keep outer wrapper transparent and paint cards onto panels! */
+body.nyahr-ui-active #players {
+  --background-color: var(--nui-bg-glass);
+  --border-color: var(--nui-border-strong);
+  --text-color: var(--nui-ink-primary);
+  --player-name-color: var(--nui-ink-primary);
+  --player-name-idle-color: var(--nui-ink-muted);
+  --player-name-self-color: var(--nui-accent-bright);
+  --color-rating-good: var(--nui-emerald);
+  --color-rating-ok: var(--nui-brass);
+  --color-rating-bad: var(--nui-crimson);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-family: var(--nui-font-ui);
+}
+
+body.nyahr-ui-active #players #players-active,
+body.nyahr-ui-active #players #players-inactive {
+  background: var(--nui-bg-glass);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-accent);
+  border-radius: var(--nui-radius-sm);
+  box-shadow: var(--nui-shadow-panel);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active #players .players-list .player {
+  font-size: 12px;
+  border-radius: var(--nui-radius-xs);
+  padding: 2px 6px;
+}
+
+body.nyahr-ui-active #players .players-list .player:hover {
+  background: rgba(56, 189, 248, 0.10);
+}
+
+body.nyahr-ui-active #players #performance-stats {
+  font-family: var(--nui-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--nui-border-subtle);
+  padding-top: 3px;
+  color: var(--nui-ink-secondary);
+}
+
+/* ---- 5. Bottom Macro Hotbar (#hotbar) ---- */
+body.nyahr-ui-active #hotbar {
+  --slot-color: rgba(11, 16, 23, 0.90);
+  --key-bg-color-empty: rgba(7, 11, 17, 0.85);
+  --key-bg-color-full: rgba(7, 11, 17, 0.92);
+  --key-text-color: var(--nui-brass-bright);
+  --page-control-color: var(--nui-ink-secondary);
+  height: auto !important;
+  min-height: 60px;
+  gap: 5px;
+  padding: 5px 8px;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(13, 19, 28, 0.92) 0%, rgba(8, 12, 18, 0.96) 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-top: 2px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-md);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(180, 210, 245, 0.08);
+}
+
+body.nyahr-ui-active #hotbar #action-bar {
+  height: auto !important;
+  align-items: center;
+  gap: 4px;
+}
+
+body.nyahr-ui-active #hotbar #action-bar .slot {
+  position: relative;
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  transition: border-color 0.12s ease, box-shadow 0.14s ease, transform 0.1s ease;
+}
+
+body.nyahr-ui-active #hotbar #action-bar .slot.open {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(15, 22, 32, 0.78),
+    rgba(15, 22, 32, 0.78) 6px,
+    rgba(10, 15, 22, 0.78) 6px,
+    rgba(10, 15, 22, 0.78) 12px
+  );
+  border-color: var(--nui-border-subtle);
+}
+
+body.nyahr-ui-active #hotbar #action-bar .slot.full {
+  border-color: var(--nui-border-strong);
+}
+
+body.nyahr-ui-active #hotbar #action-bar .slot.full::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--nui-accent), transparent);
+  opacity: 0.45;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+
+body.nyahr-ui-active #hotbar #action-bar .slot:hover {
+  border-color: var(--nui-accent);
+  box-shadow: 0 0 14px var(--nui-accent-glow), inset 0 0 8px var(--nui-accent-dim);
+  transform: translateY(-2px);
+}
+
+body.nyahr-ui-active #hotbar #action-bar .slot:hover::after {
+  opacity: 1;
+}
+
+body.nyahr-ui-active #hotbar #action-bar .slot:active {
+  transform: translateY(0) scale(0.95);
+}
+
+body.nyahr-ui-active #hotbar #action-bar .slot .slot-icon {
+  border-radius: 2px;
+}
+
+body.nyahr-ui-active #hotbar #action-bar .slot .key {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 11, 17, 0.90);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: 2px;
+  font-family: var(--nui-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--nui-brass-bright);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+body.nyahr-ui-active #hotbar #action-bar .slot.open .key {
+  color: var(--nui-ink-muted);
+  border-color: var(--nui-border-subtle);
+}
+
+body.nyahr-ui-active #hotbar #hotbar-page-controls,
+body.nyahr-ui-active #hotbar .page-number {
+  font-family: var(--nui-font-mono);
+  font-weight: 700;
+  color: var(--nui-accent-bright);
+}

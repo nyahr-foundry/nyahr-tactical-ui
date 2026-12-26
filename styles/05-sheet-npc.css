@@ -1,0 +1,352 @@
+/* ==========================================================================
+ * NYAHR Tactical UI — 05-sheet-npc.css
+ * Complete PF2e NPC Sheet Tactical Threat Dossier Overhaul
+ * (Replaces parchment/crimson statblock with dark gunmetal intelligence sheet)
+ * ========================================================================== */
+
+body.nyahr-ui-active .app.actor.npc.sheet .window-content,
+body.nyahr-ui-active .app.actor.npc.sheet form {
+  background-color: var(--nui-bg-chassis);
+  background-image: var(--nui-backdrop-grid);
+  background-size: var(--nui-backdrop-grid-size);
+  color: var(--nui-ink-primary);
+  font-family: var(--nui-font-body);
+}
+
+/* ---- 1. Left Threat Sidebar ---- */
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar {
+  background: linear-gradient(180deg, #101824 0%, #0a0f17 100%);
+  border-right: 1px solid var(--nui-border-strong);
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .image-container {
+  background: var(--nui-bg-void);
+  border-bottom: 1px solid var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .section-header,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar h4,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar label {
+  color: var(--nui-ink-secondary);
+  font-family: var(--nui-font-ui);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .armor-class,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .health,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .initiative,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .saves,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .speeds,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .immunities,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .weaknesses,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .resistances {
+  border-bottom: 1px solid var(--nui-border-subtle);
+  padding-bottom: 5px;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .armor-class input,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .health input,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .saves .save a,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .initiative a {
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .armor-class .ac-value input {
+  color: var(--nui-emerald);
+  font-weight: 700;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .health .hp-max input {
+  color: var(--nui-accent-bright);
+  font-weight: 700;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .saves .save {
+  background: var(--nui-bg-panel);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-xs);
+  padding: 3px 2px;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .saves .save:hover {
+  border-color: var(--nui-accent);
+  background: var(--nui-bg-elevated);
+}
+
+/* Ensure clickable roll links on NPC sidebar & senses are bright & crisp (override dark crimson) */
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .initiative a.roll,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .initiative a.roll span,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .saves a.roll,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .saves a.roll span,
+body.nyahr-ui-active .app.actor.npc.sheet form .senses .perception a.attribute-label.roll {
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .initiative a.roll:hover,
+body.nyahr-ui-active .app.actor.npc.sheet form .sidebar .saves a.roll:hover,
+body.nyahr-ui-active .app.actor.npc.sheet form .senses .perception a.attribute-label.roll:hover {
+  color: var(--nui-accent-bright);
+  text-shadow: 0 0 8px var(--nui-accent-glow);
+}
+
+/* Deepen NPC rarity/trait pills for WCAG AA contrast with white ink */
+body.nyahr-ui-active .app.actor.npc.sheet form .tags.paizo-style select.tag.rarity.unique {
+  background: #67238a;
+  color: #f3f7fc;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form tagify-tags .tagify__tag > div {
+  background: #1c3a32;
+  color: #f3f7fc;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form tagify-tags .tagify__tag .tagify__tag-text {
+  color: #f3f7fc;
+}
+
+/* ---- 2. NPC Header, Level Badge, Elite/Weak Controls & Traits ---- */
+body.nyahr-ui-active .app.actor.npc.sheet form .npc-body > header {
+  background: linear-gradient(180deg, #131d2c 0%, #0d1520 100%);
+  border-bottom: 1px solid var(--nui-border-strong);
+  padding: 6px 10px;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .npc-body > header .name input {
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .npc-body > header .level {
+  font-family: var(--nui-font-mono);
+  color: var(--nui-brass-bright);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .adjustments .adjustment {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-secondary);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .adjustments .adjustment:hover {
+  border-color: var(--nui-accent);
+  color: #ffffff;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .adjustments .adjustment.active {
+  background: color-mix(in srgb, var(--nui-brass) 28%, #1a1510);
+  border-color: var(--nui-brass);
+  color: var(--nui-brass-bright);
+}
+
+/* Traits bar stays color-coded and readable */
+body.nyahr-ui-active .app.actor.npc.sheet form .trait {
+  border-radius: var(--nui-radius-xs);
+  border: 1px solid var(--nui-brass-border);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+/* ---- 3. NPC Navigation Tabs ---- */
+body.nyahr-ui-active .app.actor.npc.sheet form nav.sheet-tabs {
+  background: var(--nui-bg-deep);
+  border-top: 1px solid var(--nui-border-subtle);
+  border-bottom: 1px solid var(--nui-border-strong);
+  margin: 0;
+  padding: 0 8px;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form nav.sheet-tabs a.item {
+  color: var(--nui-ink-secondary);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+  padding: 5px 10px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form nav.sheet-tabs a.item:hover {
+  color: var(--nui-ink-bright);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form nav.sheet-tabs a.item.active {
+  color: var(--nui-accent-bright);
+  border-bottom-color: var(--nui-accent);
+  background: var(--nui-accent-dim);
+  text-shadow: none;
+}
+
+/* ---- 4. Section Containers (Recall Knowledge, Abilities, Senses, Languages, Skills, Strikes, Actions) ---- */
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .section-container {
+  background: transparent;
+  margin-bottom: 8px;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .section-container .section-header {
+  background: linear-gradient(90deg, #162334 0%, #1e2e45 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-brass);
+  border-radius: var(--nui-radius-sm) var(--nui-radius-sm) 0 0;
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .section-container .section-header h4 {
+  color: var(--nui-ink-bright);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .section-container .section-body {
+  background: rgba(13, 19, 28, 0.88);
+  border: 1px solid var(--nui-border);
+  border-top: none;
+  border-radius: 0 0 var(--nui-radius-sm) var(--nui-radius-sm);
+  padding: 6px 8px;
+}
+
+/* Recall Knowledge, Skills Pills & Attribute Badges */
+body.nyahr-ui-active .app.actor.npc.sheet form .recall-knowledge .section-body .tag,
+body.nyahr-ui-active .app.actor.npc.sheet form .skills .skill-entry,
+body.nyahr-ui-active .app.actor.npc.sheet form .skills .tag {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-mono);
+  font-size: 11.5px;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .skills .skill-entry:hover,
+body.nyahr-ui-active .app.actor.npc.sheet form .skills .tag:hover {
+  border-color: var(--nui-accent);
+  background: var(--nui-accent-dim);
+}
+
+/* NPC Strikes & Actions Buttons (Attack +22 / MAP -5 / MAP -10 / Damage / Crit) */
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .actions-list li.action {
+  background: rgba(16, 24, 35, 0.85);
+  border: 1px solid var(--nui-border-subtle);
+  border-radius: var(--nui-radius-xs);
+  padding: 5px 7px;
+  margin-bottom: 5px;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .actions-list li.action .button-group button {
+  background: linear-gradient(180deg, #1b2c44 0%, #121f32 100%);
+  border: 1px solid var(--nui-accent-border);
+  border-radius: var(--nui-radius-xs);
+  color: #e8f5ff;
+  font-family: var(--nui-font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .actions-list li.action .button-group button:hover {
+  background: linear-gradient(180deg, #254063 0%, #172a45 100%);
+  border-color: var(--nui-accent-bright);
+  box-shadow: 0 0 8px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .actions-list li.action .button-group .subsection.damage button {
+  background: linear-gradient(180deg, #4b1d24 0%, #2e1116 100%);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fee2e2;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .actions-list li.action .button-group .subsection.damage button:hover {
+  background: linear-gradient(180deg, #65252f 0%, #40161d 100%);
+  border-color: #f87171;
+}
+
+/* NPC Spell List & Notes */
+body.nyahr-ui-active .app.actor.npc.sheet form ol.spell-list > li:nth-child(odd) {
+  background: rgba(18, 26, 38, 0.72);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form ol.spell-list > li.header-row {
+  background: linear-gradient(90deg, #172334 0%, #1f2e44 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-accent);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .notes.active .notes-section > h4 {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .notes.active .notes-section > .notes-text {
+  background: var(--nui-bg-panel);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-xs);
+  padding: 6px 8px;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .entries-list .spellcasting-entry .header .attribute select {
+  background: var(--nui-bg-input);
+  color: var(--nui-ink-bright);
+  border: 1px solid var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .entries-list .spellcasting-entry .header .inline-field .attack-input,
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .entries-list .spellcasting-entry .header .inline-field .dc-input,
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .entries-list .spellcasting-entry .spell-level-header input {
+  background: var(--nui-bg-input);
+  color: var(--nui-brass-bright);
+  border: 1px solid var(--nui-border-strong);
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .entries-list .spellcasting-entry .header .inline-field span.modifier {
+  color: var(--nui-accent-bright);
+  font-family: var(--nui-font-mono);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form ol.spell-list .item-name .action-glyph,
+body.nyahr-ui-active .app.actor.npc.sheet form .actions-list .action-glyph {
+  color: var(--nui-brass-bright) !important;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form [style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.actor.npc.sheet form [style*="color:#212121"],
+body.nyahr-ui-active .app.actor.npc.sheet form [style*="color: #212121"],
+body.nyahr-ui-active .app.actor.npc.sheet form [style*="color:rgb(33,33,33)"],
+body.nyahr-ui-active .app.actor.npc.sheet form [style*="color: rgb(33,33,33)"],
+body.nyahr-ui-active .app.actor.npc.sheet form [style*="color:rgb(33, 33, 33)"] {
+  color: var(--nui-ink-bright) !important;
+}
+
+/* Crisp legibility shadow for colored trait & rarity badges on dark themes (preserves third-party colors) */
+body.nyahr-ui-active .app.actor.npc.sheet form .tags .tag:not(.tag_transparent),
+body.nyahr-ui-active .app.actor.npc.sheet form .tags.paizo-style select.tag,
+body.nyahr-ui-active .app.actor.npc.sheet form .trait,
+body.nyahr-ui-active .app.actor.npc.sheet form tagify-tags .tagify__tag-text {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .effects .effects-list .item .item-name h4,
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .effects .effects-list .item .item-name h4[style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .effects .effects-list .item .item-name h4[style*="color:rgb(33,33,33)"],
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .effects .effects-list .item .item-name h4[style*="color:#212121"],
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .effects .effects-list .item .item-name h4[style*="color: #212121"] {
+  color: var(--nui-brass-bright) !important;
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form .sheet-body .effects .effects-list .item .item-name h4 > a {
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.actor.npc.sheet form.dead .profile {
+  background-color: var(--nui-bg-void);
+  border-color: var(--nui-crimson-border);
+}

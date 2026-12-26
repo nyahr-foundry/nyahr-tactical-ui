@@ -1,0 +1,712 @@
+/* ==========================================================================
+ * NYAHR Tactical UI — 01-core-chrome.css
+ * Foundry v14 ApplicationV2 & AppV1 Windows, Dialogs, Roll Modifiers,
+ * Form Controls, Scrollbars, Tooltips, Context Menus, Notifications & Pause.
+ * ========================================================================== */
+
+/* ---- 1. Scrollbars ---- */
+/* Override PF2e's dark crimson-brown standard scrollbar-color across all dark tactical sheets */
+body.nyahr-ui-active * {
+  scrollbar-color: var(--nui-border-strong) transparent;
+}
+
+body.nyahr-ui-active ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+body.nyahr-ui-active ::-webkit-scrollbar-track {
+  background: var(--nui-bg-void);
+}
+
+body.nyahr-ui-active ::-webkit-scrollbar-thumb {
+  background: var(--nui-border-strong);
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+body.nyahr-ui-active ::-webkit-scrollbar-thumb:hover {
+  background: var(--nui-accent);
+}
+
+/* ---- 2. Generic Window Shells (Preserve Specialized NYAHR Apps) ---- */
+body.nyahr-ui-active .application:not(.nyahr-tp-window):not(.nyahr-gunsmith-window):not(.nvm-sheet-app):not(.nyahr-holo-sandtable-app):not(.nyahr-holo-director-app):not(.nyahr-arm-app):not(.nyahr-ar-studio-window):not(.nyahr-st-app):not(.nyahr-mkt-app):not(.nyahr-ai-config-window):not(.nyahr-tactical-window):not(.nyahr-hub-app):not(.nyahr-cond-director-app):not(.nyahr-rts-app):not(.nyahr-netrunner-app):not(.nyahr-loot-app):not(.nyahr-trauma-app):not(.nyahr-crew-app):not(.nyahr-auto-resolve-app):not(.nyahr-patrol-app):not(#sidebar):not(#hotbar):not(#scene-controls):not(#scene-navigation):not(#players):not(#pause),
+body.nyahr-ui-active .app.window-app:not(.nyahr-tp-window):not(.nyahr-gunsmith-window):not(.nvm-sheet-app) {
+  --background: var(--nui-bg-chassis);
+  --color-header-background: var(--nui-bg-void);
+  --color-border: var(--nui-border-strong);
+  background: var(--nui-bg-chassis);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-md);
+  box-shadow: var(--nui-shadow-window);
+  color: var(--nui-ink-primary);
+  color-scheme: dark;
+}
+
+/* Precision top telemetry rail across all standard windows */
+body.nyahr-ui-active .application:not(.nyahr-tp-window):not(.nyahr-gunsmith-window):not(.nvm-sheet-app):not(.nyahr-holo-sandtable-app):not(.nyahr-holo-director-app):not(.nyahr-arm-app):not(.nyahr-ar-studio-window):not(.nyahr-st-app):not(.nyahr-mkt-app):not(.nyahr-ai-config-window):not(.nyahr-tactical-window):not(.nyahr-hub-app):not(.nyahr-cond-director-app):not(.nyahr-rts-app):not(.nyahr-netrunner-app):not(.nyahr-loot-app):not(.nyahr-trauma-app):not(.nyahr-crew-app):not(.nyahr-auto-resolve-app):not(.nyahr-patrol-app):not(#sidebar):not(#hotbar):not(#scene-controls):not(#scene-navigation):not(#players):not(#pause) > .window-header,
+body.nyahr-ui-active .app.window-app:not(.nyahr-tp-window):not(.nyahr-gunsmith-window):not(.nvm-sheet-app) > .window-header {
+  position: relative;
+  background: linear-gradient(90deg, #090e16 0%, #121c2a 52%, #0a1018 100%);
+  border-bottom: 1px solid var(--nui-border);
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  min-height: 32px;
+  padding: 0 10px;
+}
+
+body.nyahr-ui-active .application:not(.nyahr-tp-window):not(.nyahr-gunsmith-window):not(.nvm-sheet-app):not(.nyahr-holo-sandtable-app):not(.nyahr-holo-director-app):not(.nyahr-arm-app):not(.nyahr-ar-studio-window):not(.nyahr-st-app):not(.nyahr-mkt-app):not(.nyahr-ai-config-window):not(.nyahr-tactical-window):not(.nyahr-hub-app):not(.nyahr-cond-director-app):not(.nyahr-rts-app):not(.nyahr-netrunner-app):not(.nyahr-loot-app):not(.nyahr-trauma-app):not(.nyahr-crew-app):not(.nyahr-auto-resolve-app):not(.nyahr-patrol-app):not(#sidebar):not(#hotbar):not(#scene-controls):not(#scene-navigation):not(#players):not(#pause) > .window-header::before,
+body.nyahr-ui-active .app.window-app:not(.nyahr-tp-window):not(.nyahr-gunsmith-window):not(.nvm-sheet-app) > .window-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--nui-accent) 0%, var(--nui-brass) 35%, transparent 78%);
+  pointer-events: none;
+}
+
+body.nyahr-ui-active .window-header .window-title {
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .window-header .header-control,
+body.nyahr-ui-active .window-header a.header-button,
+body.nyahr-ui-active .window-header button.header-control {
+  color: var(--nui-ink-secondary);
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+body.nyahr-ui-active .window-header .header-control:hover,
+body.nyahr-ui-active .window-header a.header-button:hover,
+body.nyahr-ui-active .window-header button.header-control:hover {
+  color: var(--nui-accent-bright);
+  text-shadow: 0 0 8px var(--nui-accent-glow);
+}
+
+body.nyahr-ui-active .window-header [data-action="close"]:hover,
+body.nyahr-ui-active .window-header a.close:hover {
+  color: var(--nui-crimson-soft);
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.45);
+}
+
+body.nyahr-ui-active .application:not(.nyahr-tp-window):not(.nyahr-gunsmith-window):not(.nvm-sheet-app):not(.nyahr-holo-sandtable-app):not(.nyahr-holo-director-app):not(.nyahr-arm-app):not(.nyahr-ar-studio-window):not(.nyahr-st-app):not(.nyahr-mkt-app):not(.nyahr-ai-config-window):not(.nyahr-tactical-window):not(.nyahr-hub-app):not(.nyahr-cond-director-app):not(.nyahr-rts-app):not(.nyahr-netrunner-app):not(.nyahr-loot-app):not(.nyahr-trauma-app):not(.nyahr-crew-app):not(.nyahr-auto-resolve-app):not(.nyahr-patrol-app):not(#sidebar):not(#hotbar):not(#scene-controls):not(#scene-navigation):not(#players):not(#pause) > .window-content,
+body.nyahr-ui-active .app.window-app:not(.nyahr-tp-window):not(.nyahr-gunsmith-window):not(.nvm-sheet-app) > .window-content {
+  background-color: var(--nui-bg-chassis);
+  background-image: var(--nui-backdrop-grid);
+  background-size: var(--nui-backdrop-grid-size);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .window-resizable-handle {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-accent-bright);
+}
+
+/* ---- 3. Form Controls, Inputs, Selects, Buttons ---- */
+body.nyahr-ui-active .window-content input[type="text"],
+body.nyahr-ui-active .window-content input[type="number"],
+body.nyahr-ui-active .window-content input[type="search"],
+body.nyahr-ui-active .window-content input[type="password"],
+body.nyahr-ui-active .window-content input[type="url"],
+body.nyahr-ui-active .window-content select:not(.pf-rank):not(.tag),
+body.nyahr-ui-active .window-content textarea,
+body.nyahr-ui-active #sidebar input[type="text"],
+body.nyahr-ui-active #sidebar input[type="search"],
+body.nyahr-ui-active #sidebar select:not(.pf-rank):not(.tag),
+body.nyahr-ui-active #sidebar textarea {
+  background: var(--nui-bg-input);
+  color: var(--nui-ink-bright);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+body.nyahr-ui-active .window-content input:focus,
+body.nyahr-ui-active .window-content select:focus,
+body.nyahr-ui-active .window-content textarea:focus,
+body.nyahr-ui-active #sidebar input:focus,
+body.nyahr-ui-active #sidebar select:focus,
+body.nyahr-ui-active #sidebar textarea:focus {
+  border-color: var(--nui-accent);
+  box-shadow: 0 0 0 1px var(--nui-accent-border), 0 0 10px var(--nui-accent-dim);
+  outline: none;
+}
+
+body.nyahr-ui-active select option,
+body.nyahr-ui-active select optgroup {
+  background: #0d131c;
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active input[type="checkbox"],
+body.nyahr-ui-active .themed input[type="checkbox"],
+body.nyahr-ui-active .application input[type="checkbox"],
+body.nyahr-ui-active input[type="radio"],
+body.nyahr-ui-active .themed input[type="radio"],
+body.nyahr-ui-active .application input[type="radio"] {
+  accent-color: var(--nui-brass);
+  --checkbox-background-color: color-mix(in srgb, var(--nui-border-strong) 72%, var(--nui-ink-secondary));
+  --checkbox-disabled-color: var(--nui-border);
+  --checkbox-checked-color: var(--nui-brass);
+  --checkbox-checkmark-color: #080c12;
+  --checkbox-font-weight: 900;
+}
+
+/* Unchecked ApplicationV2 checkboxes & radios: crisp hollow outline instead of dark filled block */
+body.nyahr-ui-active input[type="checkbox"]:not(:checked):not(:indeterminate)::before,
+body.nyahr-ui-active .themed input[type="checkbox"]:not(:checked):not(:indeterminate)::before,
+body.nyahr-ui-active .application input[type="checkbox"]:not(:checked):not(:indeterminate)::before,
+body.nyahr-ui-active input[type="radio"]:not(:checked)::before,
+body.nyahr-ui-active .themed input[type="radio"]:not(:checked)::before,
+body.nyahr-ui-active .application input[type="radio"]:not(:checked)::before {
+  font-weight: 400;
+  color: color-mix(in srgb, var(--nui-ink-secondary) 84%, var(--nui-border-strong));
+  transition: color 0.12s ease, filter 0.12s ease;
+}
+
+body.nyahr-ui-active input[type="checkbox"]:not(:checked):not(:indeterminate):not(:disabled):hover::before,
+body.nyahr-ui-active .themed input[type="checkbox"]:not(:checked):not(:indeterminate):not(:disabled):hover::before,
+body.nyahr-ui-active .application input[type="checkbox"]:not(:checked):not(:indeterminate):not(:disabled):hover::before,
+body.nyahr-ui-active input[type="radio"]:not(:checked):not(:disabled):hover::before,
+body.nyahr-ui-active .themed input[type="radio"]:not(:checked):not(:disabled):hover::before,
+body.nyahr-ui-active .application input[type="radio"]:not(:checked):not(:disabled):hover::before {
+  color: var(--nui-brass-bright);
+  filter: drop-shadow(0 0 4px var(--nui-brass-dim));
+}
+
+body.nyahr-ui-active input[type="checkbox"]:disabled::before,
+body.nyahr-ui-active .themed input[type="checkbox"]:disabled::before,
+body.nyahr-ui-active .application input[type="checkbox"]:disabled::before,
+body.nyahr-ui-active input[type="radio"]:disabled::before,
+body.nyahr-ui-active .themed input[type="radio"]:disabled::before,
+body.nyahr-ui-active .application input[type="radio"]:disabled::before {
+  opacity: 0.48;
+}
+
+body.nyahr-ui-active input[type="range"] {
+  accent-color: var(--nui-accent);
+}
+
+/* Standard buttons inside dialogs, settings, and forms (avoid breaking specialized NYA or icon-font controls) */
+body.nyahr-ui-active .dialog button,
+body.nyahr-ui-active dialog.application button:not(.header-control),
+body.nyahr-ui-active .application.form button:not(.header-control),
+body.nyahr-ui-active .roll-modifiers-dialog button,
+body.nyahr-ui-active .check-modifiers-dialog button,
+body.nyahr-ui-active .damage-modifier-dialog button,
+body.nyahr-ui-active .settings-config button:not(.header-control),
+body.nyahr-ui-active #settings-config button:not(.header-control):not(.plain),
+body.nyahr-ui-active .filepicker button:not(.header-control) {
+  background: linear-gradient(180deg, #1b2738 0%, #121b28 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-sm);
+  color: var(--nui-ink-bright);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease, transform 0.08s ease;
+}
+
+body.nyahr-ui-active .dialog button:not(.icon):not([class*="fa-"]),
+body.nyahr-ui-active dialog.application button:not(.header-control):not(.icon):not([class*="fa-"]),
+body.nyahr-ui-active .application.form button:not(.header-control):not(.icon):not([class*="fa-"]),
+body.nyahr-ui-active .roll-modifiers-dialog button:not(.icon):not([class*="fa-"]),
+body.nyahr-ui-active .check-modifiers-dialog button:not(.icon):not([class*="fa-"]),
+body.nyahr-ui-active .damage-modifier-dialog button:not(.icon):not([class*="fa-"]),
+body.nyahr-ui-active .settings-config button:not(.header-control):not(.icon):not([class*="fa-"]),
+body.nyahr-ui-active #settings-config button:not(.header-control):not(.plain):not(.icon):not([class*="fa-"]),
+body.nyahr-ui-active .filepicker button:not(.header-control):not(.icon):not([class*="fa-"]) {
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+/* Defensive icon-font guard: preserve Pathfinder2eActions & Font Awesome glyph rendering on buttons */
+body.nyahr-ui-active .action-glyph {
+  font-family: "Pathfinder2eActions", sans-serif !important;
+  font-weight: normal !important;
+}
+
+body.nyahr-ui-active .dialog button:hover:not(:disabled),
+body.nyahr-ui-active dialog.application button:not(.header-control):hover:not(:disabled),
+body.nyahr-ui-active .application.form button:not(.header-control):hover:not(:disabled),
+body.nyahr-ui-active .roll-modifiers-dialog button:hover:not(:disabled),
+body.nyahr-ui-active .check-modifiers-dialog button:hover:not(:disabled),
+body.nyahr-ui-active .damage-modifier-dialog button:hover:not(:disabled),
+body.nyahr-ui-active .settings-config button:not(.header-control):hover:not(:disabled),
+body.nyahr-ui-active #settings-config button:not(.header-control):not(.plain):hover:not(:disabled),
+body.nyahr-ui-active .filepicker button:not(.header-control):hover:not(:disabled) {
+  background: linear-gradient(180deg, #24354c 0%, #182536 100%);
+  border-color: var(--nui-accent-border);
+  box-shadow: 0 0 12px var(--nui-accent-dim), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+body.nyahr-ui-active .dialog button.default,
+body.nyahr-ui-active dialog.application button.default,
+body.nyahr-ui-active .roll-modifiers-dialog button.roll,
+body.nyahr-ui-active .check-modifiers-dialog button.roll,
+body.nyahr-ui-active .damage-modifier-dialog button.roll,
+body.nyahr-ui-active .application button[type="submit"]:not(.header-control) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--nui-accent) 30%, #142233) 0%, color-mix(in srgb, var(--nui-accent) 18%, #0d1825) 100%);
+  border-color: var(--nui-accent);
+  color: #f4fbff;
+}
+
+/* ---- 4. PF2e Roll / Check / Damage Modifiers Dialogs ---- */
+body.nyahr-ui-active .roll-modifiers-dialog .window-content,
+body.nyahr-ui-active .check-modifiers-dialog .window-content,
+body.nyahr-ui-active .damage-modifier-dialog .window-content {
+  border-image: none;
+  border: none;
+  background-color: var(--nui-bg-chassis);
+  background-image: var(--nui-backdrop-grid);
+  background-size: var(--nui-backdrop-grid-size);
+  padding: 10px 12px;
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .roll-modifiers-dialog .dialog-row,
+body.nyahr-ui-active .check-modifiers-dialog .dialog-row,
+body.nyahr-ui-active .damage-modifier-dialog .dialog-row {
+  background: var(--nui-bg-panel);
+  border: 1px solid var(--nui-border-subtle);
+  border-radius: var(--nui-radius-xs);
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+
+body.nyahr-ui-active .roll-modifiers-dialog .modifier,
+body.nyahr-ui-active .check-modifiers-dialog .modifier,
+body.nyahr-ui-active .damage-modifier-dialog .modifier {
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+body.nyahr-ui-active .roll-modifiers-dialog .modifier.enabled,
+body.nyahr-ui-active .check-modifiers-dialog .modifier.enabled {
+  border-left: 2px solid var(--nui-emerald);
+}
+
+body.nyahr-ui-active .roll-modifiers-dialog .modifier.disabled,
+body.nyahr-ui-active .check-modifiers-dialog .modifier.disabled {
+  opacity: 0.55;
+}
+
+body.nyahr-ui-active .roll-modifiers-dialog hr,
+body.nyahr-ui-active .check-modifiers-dialog hr,
+body.nyahr-ui-active .damage-modifier-dialog hr {
+  border-color: var(--nui-border);
+}
+
+/* ---- 5. Tooltips & Locked Tooltips (PF2e & Core) ---- */
+body.nyahr-ui-active #tooltip,
+body.nyahr-ui-active aside.locked-tooltip,
+body.nyahr-ui-active #tooltip.pf2e,
+body.nyahr-ui-active aside.locked-tooltip.pf2e,
+body.nyahr-ui-active .crb-hover .tooltipster-box {
+  border-image: none;
+  background: var(--nui-bg-glass-strong);
+  border: 1px solid var(--nui-border-strong);
+  border-top: 2px solid var(--nui-accent);
+  border-radius: var(--nui-radius-sm);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(56, 189, 248, 0.12);
+  color: var(--nui-ink-primary);
+  font-family: var(--nui-font-body);
+  padding: 6px 10px;
+}
+
+body.nyahr-ui-active #tooltip .toolclip,
+body.nyahr-ui-active aside.locked-tooltip .toolclip {
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active #tooltip .toolclip .heading,
+body.nyahr-ui-active aside.locked-tooltip .heading {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+}
+
+/* ---- 6. Context Menu ---- */
+body.nyahr-ui-active #context-menu {
+  --background-color: var(--nui-bg-deep);
+  --border-color: var(--nui-border-strong);
+  --text-color: var(--nui-ink-primary);
+  --hover-text-color: #ffffff;
+  background: var(--nui-bg-glass-strong);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 2px solid var(--nui-accent);
+  border-radius: var(--nui-radius-sm);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+  padding: 3px;
+}
+
+body.nyahr-ui-active #context-menu li.context-item {
+  border-radius: var(--nui-radius-xs);
+  padding: 4px 10px;
+  color: var(--nui-ink-primary);
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+body.nyahr-ui-active #context-menu li.context-item:hover {
+  background: var(--nui-accent-dim);
+  color: #ffffff;
+  text-shadow: none;
+}
+
+body.nyahr-ui-active #context-menu li.context-item i {
+  color: var(--nui-accent);
+}
+
+/* ---- 7. Notifications Toast Banner ---- */
+body.nyahr-ui-active #notifications .notification {
+  background: var(--nui-bg-glass-strong);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-accent);
+  border-radius: var(--nui-radius-sm);
+  color: var(--nui-ink-bright);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  font-family: var(--nui-font-body);
+}
+
+body.nyahr-ui-active #notifications .notification.warning {
+  border-left-color: var(--nui-brass);
+  background: linear-gradient(90deg, rgba(224, 164, 59, 0.16) 0%, rgba(10, 15, 23, 0.96) 45%);
+}
+
+body.nyahr-ui-active #notifications .notification.error {
+  border-left-color: var(--nui-crimson);
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.22) 0%, rgba(10, 15, 23, 0.96) 45%);
+}
+
+body.nyahr-ui-active #notifications .notification.info {
+  border-left-color: var(--nui-accent);
+  background: linear-gradient(90deg, var(--nui-accent-dim) 0%, rgba(10, 15, 23, 0.96) 45%);
+}
+
+/* ---- 8. Tactical Standby Pause Overlay (#pause, pause-text Harmonized) ---- */
+/* CRITICAL: Never override Foundry's #pause { display: none } when unpaused!
+   All visible layout rules MUST be strictly scoped to #pause.paused. */
+body.nyahr-ui-active.nyahr-ui-custom-pause #pause:not(.paused) {
+  display: none;
+}
+
+body.nyahr-ui-active.nyahr-ui-custom-pause #pause.paused {
+  border: none;
+  box-shadow: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(7, 11, 17, 0.72) 24%,
+    rgba(11, 18, 28, 0.88) 50%,
+    rgba(7, 11, 17, 0.72) 76%,
+    transparent 100%
+  );
+  gap: 7px;
+}
+
+body.nyahr-ui-active.nyahr-ui-custom-pause #pause.paused:has(.nyahr-pause-logo) {
+  height: 216px;
+}
+
+/* Sleek centered 520px fade-out telemetry rules (never span harshly across the entire viewport) */
+body.nyahr-ui-active.nyahr-ui-custom-pause #pause.paused::before,
+body.nyahr-ui-active.nyahr-ui-custom-pause #pause.paused::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, 68vw);
+  height: 1px;
+  pointer-events: none;
+}
+
+body.nyahr-ui-active.nyahr-ui-custom-pause #pause.paused::before {
+  top: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--nui-accent-border) 35%, var(--nui-accent) 50%, var(--nui-accent-border) 65%, transparent 100%);
+}
+
+body.nyahr-ui-active.nyahr-ui-custom-pause #pause.paused::after {
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--nui-brass-border) 35%, var(--nui-brass) 50%, var(--nui-brass-border) 65%, transparent 100%);
+}
+
+body.nyahr-ui-active.nyahr-ui-custom-pause #pause.paused > img:not(.nyahr-pause-logo) {
+  content: url("../assets/img/tactical-crest.webp");
+  width: 68px;
+  height: 68px;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 12px var(--nui-accent-glow));
+}
+
+body.nyahr-ui-active.nyahr-ui-custom-pause #pause.paused > figcaption {
+  font-family: var(--nui-font-ui) !important;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--nui-ink-bright) !important;
+  text-shadow: 0 0 14px var(--nui-accent-glow), 0 2px 6px rgba(0, 0, 0, 0.96) !important;
+  line-height: 1.25 !important;
+}
+
+body.nyahr-ui-active.nyahr-ui-custom-pause #pause.paused .nyahr-pause-logo {
+  height: 44px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px var(--nui-accent-glow));
+  pointer-events: none;
+}
+
+body.nyahr-ui-active.nyahr-ui-custom-pause #pause.paused .nyahr-pause-meta {
+  font-family: var(--nui-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--nui-brass-bright);
+  opacity: 0.88;
+}
+
+/* ---- 9. Inline Checks, Inline Rolls & Content Links ---- */
+body.nyahr-ui-active a.content-link,
+body.nyahr-ui-active a.inline-roll,
+body.nyahr-ui-active a.inline-check,
+body.nyahr-ui-active span[data-pf2-action] {
+  background: rgba(20, 31, 46, 0.92);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+  padding: 1px 5px;
+  text-decoration: none;
+  transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+body.nyahr-ui-active a.content-link:hover,
+body.nyahr-ui-active a.inline-roll:hover,
+body.nyahr-ui-active a.inline-check:hover,
+body.nyahr-ui-active span[data-pf2-action]:hover {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  box-shadow: 0 0 8px var(--nui-accent-dim);
+  text-shadow: none;
+}
+
+body.nyahr-ui-active a.content-link i,
+body.nyahr-ui-active a.inline-roll i,
+body.nyahr-ui-active a.inline-check i {
+  color: var(--nui-accent);
+}
+
+/* ---- 10. Visibility Blocks, ProseMirror Editors & Cross-Sheet Edit Controls ---- */
+/* Prevent PF2e theme-light GM/Owner visibility blocks from rendering pale white under dark ink */
+body.nyahr-ui-active [data-visibility="gm"]:not(.dice-result > *),
+body.nyahr-ui-active .ProseMirror [data-visibility="gm"] {
+  background: var(--visibility-gm-bg);
+  color: var(--nui-ink-primary);
+  outline: 1px dashed var(--nui-accent-border);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active [data-visibility="owner"]:not(.dice-result > *),
+body.nyahr-ui-active .ProseMirror [data-visibility="owner"] {
+  background: var(--visibility-owner-bg);
+  color: var(--nui-ink-primary);
+  outline: 1px dashed var(--nui-emerald-border);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active section.secret {
+  background: var(--color-secret-bg);
+  border-top: 1px solid var(--color-secret-border);
+  border-bottom: 1px solid var(--color-secret-border);
+  color: var(--nui-ink-primary);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active section.secret.revealed {
+  background: var(--color-revealed-bg);
+  border-color: var(--nui-emerald-border);
+}
+
+body.nyahr-ui-active section.secret button.reveal {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  color: var(--nui-ink-bright);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active section.secret button.reveal:hover {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+}
+
+body.nyahr-ui-active [data-visibility="gm"]:not(.dice-result > *) p,
+body.nyahr-ui-active [data-visibility="gm"]:not(.dice-result > *) li,
+body.nyahr-ui-active [data-visibility="owner"]:not(.dice-result > *) p,
+body.nyahr-ui-active [data-visibility="owner"]:not(.dice-result > *) li {
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active [data-visibility="gm"]:not(.dice-result > *) strong,
+body.nyahr-ui-active [data-visibility="owner"]:not(.dice-result > *) strong {
+  color: var(--nui-ink-bright);
+}
+
+/* Global high-contrast override for Foundry v14 ProseMirror toggle & AppV1 .editor-edit buttons */
+body.nyahr-ui-active.game .app prose-mirror button.toggle,
+body.nyahr-ui-active.game .application prose-mirror button.toggle,
+body.nyahr-ui-active .app prose-mirror button.toggle,
+body.nyahr-ui-active .application prose-mirror button.toggle,
+body.nyahr-ui-active.game .app .editor-edit,
+body.nyahr-ui-active.game .application .editor-edit,
+body.nyahr-ui-active .app .editor-edit,
+body.nyahr-ui-active .application .editor-edit {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+  box-shadow: var(--nui-shadow-control);
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+body.nyahr-ui-active.game .app prose-mirror button.toggle:hover,
+body.nyahr-ui-active.game .application prose-mirror button.toggle:hover,
+body.nyahr-ui-active .app prose-mirror button.toggle:hover,
+body.nyahr-ui-active .application prose-mirror button.toggle:hover,
+body.nyahr-ui-active.game .app prose-mirror button.toggle:focus-visible,
+body.nyahr-ui-active.game .application prose-mirror button.toggle:focus-visible,
+body.nyahr-ui-active.game .app .editor-edit:hover,
+body.nyahr-ui-active.game .application .editor-edit:hover,
+body.nyahr-ui-active .app .editor-edit:hover,
+body.nyahr-ui-active .application .editor-edit:hover,
+body.nyahr-ui-active.game .app .editor-edit:focus-visible,
+body.nyahr-ui-active.game .application .editor-edit:focus-visible {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  color: var(--nui-ink-bright);
+  box-shadow: 0 0 10px var(--nui-accent-dim);
+  outline: none;
+}
+
+body.nyahr-ui-active .app prose-mirror button.toggle i,
+body.nyahr-ui-active .application prose-mirror button.toggle i,
+body.nyahr-ui-active .app .editor-edit i,
+body.nyahr-ui-active .application .editor-edit i {
+  color: inherit;
+}
+
+/* Override Foundry v14 .themed.theme-light ProseMirror toolbar & dropdown tokens */
+body.nyahr-ui-active .themed.theme-light prose-mirror,
+body.nyahr-ui-active .themed.theme-light .prosemirror,
+body.nyahr-ui-active .themed.theme-light #prosemirror-dropdown,
+body.nyahr-ui-active .themed.theme-dark prose-mirror,
+body.nyahr-ui-active .themed.theme-dark .prosemirror,
+body.nyahr-ui-active .themed.theme-dark #prosemirror-dropdown,
+body.nyahr-ui-active prose-mirror,
+body.nyahr-ui-active .prosemirror,
+body.nyahr-ui-active #prosemirror-dropdown,
+body.nyahr-ui-active .menu-dialog.prosemirror {
+  --color-control-hover: var(--nui-bg-hover);
+  --color-control-bg: var(--nui-bg-elevated);
+  --color-control-border: var(--nui-border-strong);
+  --color-control-icon: var(--nui-ink-bright);
+  --dropdown-background: var(--nui-bg-deep);
+  --dialog-background: var(--nui-bg-panel);
+  --color-form-label-hover: var(--nui-ink-bright);
+  --color-text-primary: var(--nui-ink-primary);
+  --color-text-emphatic: var(--nui-ink-bright);
+  --color-text-secondary: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active prose-mirror menu,
+body.nyahr-ui-active .prosemirror menu {
+  background: var(--nui-bg-deep);
+  border-bottom: 1px solid var(--nui-border);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active prose-mirror menu button,
+body.nyahr-ui-active .prosemirror menu button,
+body.nyahr-ui-active prose-mirror menu .pm-dropdown,
+body.nyahr-ui-active .prosemirror menu .pm-dropdown {
+  background: var(--nui-bg-elevated);
+  border-color: var(--nui-border);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active prose-mirror menu button:hover,
+body.nyahr-ui-active .prosemirror menu button:hover,
+body.nyahr-ui-active prose-mirror menu button.active,
+body.nyahr-ui-active .prosemirror menu button.active,
+body.nyahr-ui-active prose-mirror menu .pm-dropdown:hover,
+body.nyahr-ui-active .prosemirror menu .pm-dropdown:hover {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent-border);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active #prosemirror-dropdown,
+body.nyahr-ui-active prose-mirror .pm-dropdown ul,
+body.nyahr-ui-active .prosemirror .pm-dropdown ul,
+body.nyahr-ui-active .menu-dialog.prosemirror {
+  background: var(--nui-bg-glass-strong);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-sm);
+  box-shadow: var(--nui-shadow-panel);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active #prosemirror-dropdown li,
+body.nyahr-ui-active #prosemirror-dropdown li button,
+body.nyahr-ui-active prose-mirror .pm-dropdown ul li,
+body.nyahr-ui-active .prosemirror .pm-dropdown ul li {
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active #prosemirror-dropdown li:hover,
+body.nyahr-ui-active #prosemirror-dropdown li button:hover,
+body.nyahr-ui-active prose-mirror .pm-dropdown ul li:hover,
+body.nyahr-ui-active .prosemirror .pm-dropdown ul li:hover {
+  background: var(--nui-accent-dim);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active prose-mirror .editor-container .ProseMirror,
+body.nyahr-ui-active .prosemirror .editor-container .ProseMirror {
+  background: var(--nui-bg-input);
+  color: var(--nui-ink-primary);
+  caret-color: var(--nui-accent-bright);
+}
+
+/* ---- 11. Module Management (#module-management) Compatibility Status Badges ---- */
+/* Deepen amber warning badge background (#d69600 -> #855600, CR 6.31:1 with #fff) and add
+   crisp text-shadow across status pills in dark presets while preserving status semantics. */
+body.nyahr-ui-active #module-management li.package .package-overview.tags span.tag.flexrow.badge {
+  --color-level-warning: #855600;
+  --color-level-warning-bg: #855600;
+  --color-level-warning-border: #d4961a;
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+body.nyahr-ui-active #module-management li.package.warning .package-overview.tags span.tag.flexrow.badge:not(.error):not(.danger):not(.incompatible):not(.verified):not(.success):not(.info),
+body.nyahr-ui-active #module-management li.package.unverified .package-overview.tags span.tag.flexrow.badge:not(.error):not(.danger):not(.incompatible):not(.verified):not(.success):not(.info),
+body.nyahr-ui-active #module-management li.package .package-overview.tags span.tag.flexrow.badge.warning,
+body.nyahr-ui-active #module-management li.package .package-overview.tags span.tag.flexrow.badge.unverified,
+body.nyahr-ui-active #module-management li.package .package-overview.tags span.tag.flexrow.badge:has(i.fa-triangle-exclamation, i.fa-exclamation-triangle) {
+  background-color: #855600;
+  border-color: #d4961a;
+  color: #ffffff;
+}
+
+body.nyahr-ui-active #module-management li.package .package-overview.tags span.tag.flexrow.badge[style*="214, 150, 0"],
+body.nyahr-ui-active #module-management li.package .package-overview.tags span.tag.flexrow.badge[style*="#d69600" i] {
+  background-color: #855600 !important;
+  border-color: #d4961a !important;
+  color: #ffffff !important;
+}

@@ -1,0 +1,190 @@
+name: Release Foundry VTT Module
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Optional version tag override (e.g. v1.2.1). Defaults to module.json version."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate JS syntax and JSON files
+        shell: bash
+        run: |
+          node --input-type=module - <<'EOF'
+          import fs from "node:fs";
+          import path from "node:path";
+          import { execFileSync } from "node:child_process";
+
+          function walk(dir, list = []) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              if ([".git", ".github", "node_modules", "release-artifacts", "dist-public"].includes(entry.name)) continue;
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) walk(full, list);
+              else list.push(full);
+            }
+            return list;
+          }
+
+          const files = walk(process.cwd());
+          let jsCount = 0;
+          let jsonCount = 0;
+          for (const file of files) {
+            if (/\.(js|mjs)$/i.test(file)) {
+              execFileSync(process.execPath, ["--check", file], { stdio: "inherit" });
+              jsCount += 1;
+            } else if (/\.json$/i.test(file)) {
+              JSON.parse(fs.readFileSync(file, "utf8"));
+              jsonCount += 1;
+            }
+          }
+          console.log(`Validated ${jsCount} JS/MJS file(s) and ${jsonCount} JSON file(s).`);
+          EOF
+
+      - name: Resolve release metadata and update module.json
+        id: meta
+        shell: bash
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          node --input-type=module - <<'EOF'
+          import fs from "node:fs";
+          import path from "node:path";
+
+          const manifestPath = path.resolve("module.json");
+          if (!fs.existsSync(manifestPath)) {
+            throw new Error("module.json not found at repository root.");
+          }
+
+          const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+          const rawInput = (process.env.INPUT_VERSION || "").trim();
+          const refName = (process.env.GITHUB_REF_NAME || "").trim();
+
+          let tag = rawInput;
+          if (!tag && refName.startsWith("v")) {
+            tag = refName;
+          }
+          if (!tag) {
+            const fallbackVer = String(manifest.version || "1.0.0").replace(/^v/i, "");
+            tag = `v${fallbackVer}`;
+          }
+          if (!tag.startsWith("v")) {
+            tag = `v${tag}`;
+          }
+
+          const version = tag.slice(1);
+          const repo = process.env.GITHUB_REPOSITORY;
+          if (!repo) {
+            throw new Error("GITHUB_REPOSITORY environment variable is not set.");
+          }
+
+          const repoUrl = `https://github.com/${repo}`;
+          manifest.version = version;
+          manifest.url = repoUrl;
+          manifest.manifest = `${repoUrl}/releases/latest/download/module.json`;
+          manifest.download = `${repoUrl}/releases/download/${tag}/module.zip`;
+          manifest.bugs = `${repoUrl}/issues`;
+          manifest.readme = `${repoUrl}#readme`;
+          manifest.license = `${repoUrl}/blob/main/LICENSE`;
+          manifest.changelog = `${repoUrl}/releases`;
+
+          fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+
+          const stagingDir = path.resolve("release-artifacts");
+          fs.mkdirSync(stagingDir, { recursive: true });
+          fs.writeFileSync(
+            path.join(stagingDir, "module.json"),
+            `${JSON.stringify(manifest, null, 2)}\n`,
+            "utf8"
+          );
+
+          const outFile = process.env.GITHUB_OUTPUT;
+          if (outFile) {
+            fs.appendFileSync(outFile, `tag=${tag}\n`);
+            fs.appendFileSync(outFile, `version=${version}\n`);
+            fs.appendFileSync(outFile, `module_id=${manifest.id || "module"}\n`);
+          }
+          console.log(`Prepared module.json for ${manifest.id} ${tag}`);
+          EOF
+
+      - name: Package clean module.zip
+        shell: bash
+        run: |
+          mkdir -p release-artifacts
+          rm -f release-artifacts/module.zip
+          zip -r release-artifacts/module.zip . \
+            -x ".git/*" \
+            -x ".git" \
+            -x ".github/*" \
+            -x ".github" \
+            -x ".gitignore" \
+            -x "dist-public/*" \
+            -x "dist-public" \
+            -x "release-artifacts/*" \
+            -x "release-artifacts" \
+            -x "tests/*" \
+            -x "tests" \
+            -x "tools/*" \
+            -x "tools" \
+            -x "packs/*" \
+            -x "packs" \
+            -x "node_modules/*" \
+            -x "node_modules" \
+            -x "package.json" \
+            -x "package-lock.json" \
+            -x "HANDOFF.md" \
+            -x "PLAN.md" \
+            -x "CONTRACT.md" \
+            -x "preview-*.html" \
+            -x "publish-profile.json" \
+            -x "*.zip" \
+            -x "*.bak" \
+            -x "*.tmp" \
+            -x "*.log" \
+            -x ".DS_Store" \
+            -x "*/.DS_Store" \
+            -x "Thumbs.db" \
+            -x "*/Thumbs.db" \
+            -x ".env" \
+            -x ".env.*"
+          ls -lh release-artifacts/module.zip release-artifacts/module.json
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+          MODULE_ID: ${{ steps.meta.outputs.module_id }}
+        run: |
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" \
+              release-artifacts/module.zip \
+              release-artifacts/module.json \
+              --clobber
+          else
+            gh release create "${RELEASE_TAG}" \
+              release-artifacts/module.zip \
+              release-artifacts/module.json \
+              --title "${MODULE_ID} ${RELEASE_TAG}" \
+              --generate-notes
+          fi

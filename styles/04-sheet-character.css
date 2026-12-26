@@ -1,0 +1,904 @@
+/* ==========================================================================
+ * NYAHR Tactical UI — 04-sheet-character.css
+ * Complete PF2e Character Sheet ("crb-style") Tactical Overhaul:
+ * - Replaces parchment & crimson art with NYA gunmetal chassis + blueprint grid
+ * - Replaces default banner with NYAHR Tactical vector wordmark
+ * - Transforms sidebar vitals, AC/Shield badges, saves, level crest, circular nav,
+ *   and all tabs (Character, Actions, Inventory, Spellcasting, Crafting,
+ *   Proficiencies, Feats, Effects, Biography, PFS) while preserving NYA embeds.
+ * ========================================================================== */
+
+/* ---- 1. Sheet Root, Parchment Removal & Tactical Chassis ---- */
+body.nyahr-ui-active .app.actor.sheet.character .window-content,
+body.nyahr-ui-active .app.actor.sheet .crb-style.sheet .window-content,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content {
+  background-color: var(--nui-bg-chassis);
+  background-image: var(--nui-backdrop-grid);
+  background-size: var(--nui-backdrop-grid-size);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content form.crb-style {
+  background: transparent;
+  background-image: none;
+  color: var(--nui-ink-primary);
+  font-family: var(--nui-font-body);
+  grid-template-columns: 230px minmax(0, 1fr);
+  max-width: 100%;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content form.crb-style > header.char-header,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content form.crb-style > nav.sheet-navigation,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content form.crb-style > section.sheet-body {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ---- 2. Custom Tactical Title Logo ---- */
+body.nyahr-ui-active.nyahr-ui-custom-logo .app.actor.sheet.character section.window-content .crb-style {
+  --logo: url("../assets/img/tactical-wordmark.svg");
+}
+
+body.nyahr-ui-active.nyahr-ui-custom-logo .app.actor.sheet.character section.window-content .crb-style aside .logo {
+  position: relative;
+  background-image: var(--logo);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  width: calc(100% - 10px);
+  height: 64px;
+  margin: 6px 5px 4px 5px;
+  padding: 0;
+  filter: drop-shadow(0 0 8px var(--nui-accent-glow)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.92));
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+body.nyahr-ui-active.nyahr-ui-custom-logo .app.actor.sheet.character section.window-content .crb-style aside .logo::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -2px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--nui-accent) 28%, var(--nui-brass) 72%, transparent 100%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+body.nyahr-ui-active.nyahr-ui-custom-logo .app.actor.sheet.character section.window-content .crb-style aside .logo:hover {
+  filter: drop-shadow(0 0 12px var(--nui-accent)) drop-shadow(0 0 4px rgba(255, 255, 255, 0.35));
+}
+
+/* ---- 3. Left Tactical Vitals Sidebar (Replaces Red Ornate Sidebar) ---- */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside {
+  background:
+    linear-gradient(180deg, rgba(16, 25, 38, 0.98) 0%, rgba(10, 15, 23, 0.98) 55%, rgba(8, 12, 18, 0.99) 100%);
+  background-image:
+    linear-gradient(180deg, rgba(16, 25, 38, 0.98) 0%, rgba(10, 15, 23, 0.98) 55%, rgba(8, 12, 18, 0.99) 100%);
+  border-right: 1px solid var(--nui-border-strong);
+  box-shadow: inset -1px 0 0 rgba(56, 189, 248, 0.10), 4px 0 18px rgba(0, 0, 0, 0.35);
+  margin-left: 0;
+  padding-bottom: 8px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar {
+  margin-bottom: 0;
+  padding: 2px 10px 10px 10px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar header {
+  border-bottom: 1px solid var(--nui-border);
+  padding-bottom: 3px;
+  margin: 10px 0 6px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar header h2 {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-bottom: none;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar header button {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  box-shadow: none;
+  color: var(--nui-ink-secondary);
+  font-family: var(--nui-font-ui);
+  font-size: 10px;
+  padding: 1px 6px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar header button:hover:not(:disabled) {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+  box-shadow: 0 0 8px var(--nui-accent-dim);
+}
+
+/* HP / Stamina / Resolve Boxes */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .hitpoints .hp-big,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .stamina .hp-big {
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  padding: 4px;
+  gap: 2px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .hitpoints .hp-big .container,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .stamina .hp-big .container {
+  background: rgba(16, 24, 36, 0.72);
+  border: 1px solid var(--nui-border-subtle);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .hitpoints .hp-big .current-hp {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: var(--nui-emerald-border);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .hitpoints input,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .stamina input,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .armor-class .data-value,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .roll-data .modifier,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .saves .save .modifier {
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* AC & Shield Tactical Plates (Replaces Fantasy Shield WebPs) */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .armor-class .ac,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .armor-class .shield.hp {
+  background: linear-gradient(165deg, #16263b 0%, #0d1624 100%);
+  border: 1px solid var(--nui-accent-border);
+  border-radius: var(--nui-radius-sm);
+  clip-path: polygon(0 0, 100% 0, 100% 74%, 50% 100%, 0 74%);
+  box-shadow: inset 0 1px 0 rgba(56, 189, 248, 0.25);
+  color: var(--nui-ink-bright);
+  padding-bottom: 6px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .armor-class .shield.hp {
+  background: linear-gradient(165deg, #271f17 0%, #151210 100%);
+  border-color: var(--nui-brass-border);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .armor-class .shield-stats ul li .data-value {
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-border);
+  box-shadow: none;
+  color: var(--nui-ink-bright);
+}
+
+/* Sidebar Selects, Perception, Initiative, Saves, IWR Tags */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside select {
+  background-color: var(--nui-bg-input);
+  border: 1px solid var(--nui-border-strong);
+  box-shadow: none;
+  color: var(--nui-ink-bright);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .saves .save {
+  background: rgba(15, 22, 32, 0.84);
+  border: 1px solid var(--nui-border-subtle);
+  border-radius: var(--nui-radius-xs);
+  padding: 4px 2px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .saves .save:hover {
+  border-color: var(--nui-accent-border);
+  background: rgba(22, 34, 50, 0.92);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .senses .sense,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .tags .tag {
+  background: linear-gradient(90deg, #162438 0%, #111b2b 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 2px solid var(--nui-accent);
+  color: var(--nui-ink-bright);
+  border-radius: var(--nui-radius-xs);
+  font-family: var(--nui-font-ui);
+}
+
+/* High-contrast sidebar dying/wounded/rest pips & header hero point pips */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .pips,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .pips i,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .dots i,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .rest i,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header.char-header .dots .pips i {
+  color: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header.char-header .dots .pips i.fa-solid,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style aside .sidebar .pips i.fa-solid {
+  color: var(--nui-brass-bright);
+}
+
+/* ---- 4. Top Character Header Bar (Replaces Red Header WebP) ---- */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header.char-header {
+  background:
+    linear-gradient(180deg, #131e2e 0%, #0d1521 100%);
+  border-bottom: 1px solid var(--nui-border-strong);
+  padding: 6px 12px;
+  min-width: 0;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header.char-header .char-details,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header.char-header .char-details h1.char-name {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header.char-header .char-level {
+  flex: 0 0 auto;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header.char-header .char-details h1.char-name input {
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header.char-header .char-details h1.char-name input:hover,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header.char-header .char-details h1.char-name input:focus {
+  border-bottom: 1px solid var(--nui-accent);
+  background: rgba(9, 14, 21, 0.6);
+}
+
+/* Character Level Badge (Tactical Chamfered Hex/Shield Plate) */
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style header.char-header .char-level .level {
+  background: linear-gradient(165deg, #1c2d42 0%, #0e1826 100%);
+  border: 1px solid var(--nui-brass);
+  clip-path: var(--nui-chamfer-sm);
+  box-shadow: 0 0 12px var(--nui-brass-dim);
+  height: 44px;
+  width: 44px;
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style header.char-header .char-level .level label {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style header.char-header .char-level .level input {
+  color: #ffffff;
+  font-family: var(--nui-font-mono);
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header.char-header .char-level .exp-data progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--nui-accent) 0%, var(--nui-emerald) 100%);
+}
+
+/* ---- 5. Primary Sheet Navigation Rail (Replaces Ornate Border Pattern & Medallions) ---- */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style nav.sheet-navigation {
+  background: linear-gradient(90deg, #0d141f 0%, #141f2f 50%, #0d141f 100%);
+  border-top: 1px solid var(--nui-border-subtle);
+  border-bottom: 1px solid var(--nui-border-strong);
+  box-shadow: inset 0 1px 0 rgba(180, 210, 245, 0.05);
+  min-height: 36px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px 6px;
+  gap: clamp(3px, 0.55vw, 6px);
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style nav.sheet-navigation::-webkit-scrollbar {
+  display: none;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style nav.sheet-navigation .panel-title {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  flex: 0 0 auto;
+  margin-right: auto;
+  padding-right: 6px;
+  white-space: nowrap;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style nav.sheet-navigation .item,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style nav.sheet-navigation .manage-tabs {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style nav.sheet-navigation .item {
+  background: var(--nui-bg-elevated);
+  background-image: none;
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  color: var(--nui-ink-secondary);
+  fill: var(--nui-ink-secondary);
+  box-shadow: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.12s ease, box-shadow 0.14s ease;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style nav.sheet-navigation .item:hover {
+  background: var(--nui-bg-hover);
+  border-color: var(--nui-accent-border);
+  color: #ffffff;
+  fill: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 0 10px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style nav.sheet-navigation .item.active {
+  background: color-mix(in srgb, var(--nui-accent) 24%, #101b2b);
+  background-image: none;
+  border-color: var(--nui-accent);
+  color: #ffffff;
+  fill: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 0 12px var(--nui-accent-glow), inset 0 -2px 0 var(--nui-accent);
+}
+
+/* Sub-Nav Bars Inside Tabs */
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style nav.sub-nav {
+  background: var(--nui-bg-deep);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-xs);
+  box-shadow: none;
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style nav.sub-nav::before,
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style nav.sub-nav::after {
+  display: none;
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style nav.sub-nav a {
+  color: var(--nui-ink-secondary);
+  font-family: var(--nui-font-ui);
+  border-color: var(--nui-border-subtle);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style nav.sub-nav a:hover,
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style nav.sub-nav a.active {
+  color: var(--nui-accent-bright);
+  background: var(--nui-accent-dim);
+}
+
+/* ---- 6. Main Sheet Content, Section Headers, Currency, Inventory & Actions ---- */
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style .sheet-body .sheet-content {
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style section.major > header,
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style section.major > .subsection > header {
+  color: var(--nui-brass-bright);
+  border-bottom: 1px solid var(--nui-border-strong);
+  font-family: var(--nui-font-ui);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style .directory-list .action-header,
+body.nyahr-ui-active .app.actor.sheet section.window-content .inventory header {
+  background: linear-gradient(90deg, #172233 0%, #1f2d42 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-brass);
+  border-radius: var(--nui-radius-sm);
+  box-shadow: none;
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .inventory ul.items > li {
+  background: rgba(15, 22, 32, 0.76);
+  border-bottom: 1px solid var(--nui-border-subtle);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .inventory ul.items > li:nth-child(even) {
+  background: rgba(19, 27, 40, 0.72);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .inventory ul.items > li:hover {
+  background: rgba(28, 40, 58, 0.90);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .inventory ul.items > li .item-summary,
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style .item-summary {
+  background: var(--nui-bg-deep);
+  border: 1px solid var(--nui-border);
+  border-left: 2px solid var(--nui-accent);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-primary);
+}
+
+/* Currency & Wealth Strip */
+body.nyahr-ui-active .app.actor.sheet section.window-content .currency,
+body.nyahr-ui-active .app.actor.sheet section.window-content .wealth {
+  background: var(--nui-bg-panel);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .currency li {
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-border-subtle);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .currency li > button {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .currency li > button:hover:not(:disabled) {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+}
+
+/* Encumbrance Bar */
+body.nyahr-ui-active .app.actor.sheet section.window-content .encumbrance {
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-sm);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .encumbrance .bar-bg {
+  background: rgba(8, 12, 19, 0.85);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .encumbrance .encumbrance-bar {
+  background: linear-gradient(90deg, var(--nui-accent) 0%, color-mix(in srgb, var(--nui-accent) 72%, #0e1e30) 100%);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .encumbrance.encumbered .encumbrance-bar {
+  background: linear-gradient(90deg, var(--nui-brass) 0%, #c97f24 100%);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .encumbrance.over-limit .encumbrance-bar {
+  background: linear-gradient(90deg, var(--nui-crimson) 0%, #b91c1c 100%);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content .encumbrance .encumbrance-label,
+body.nyahr-ui-active .app.actor.sheet section.window-content .encumbrance .bar-bg span {
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-mono);
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+}
+
+/* PF2e Runesmith Assistant Embedded Fieldset */
+body.nyahr-ui-active .app.actor.sheet section.window-content fieldset.runes-fieldset {
+  background: var(--nui-bg-panel);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-accent);
+  border-radius: var(--nui-radius-sm);
+  padding: 8px 10px;
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content fieldset.runes-fieldset .runes-buttons button,
+body.nyahr-ui-active .app.actor.sheet section.window-content fieldset.runes-fieldset button.invoke-runes-btn {
+  background: linear-gradient(180deg, #1b283a 0%, #121c29 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content fieldset.runes-fieldset .runes-buttons button:hover,
+body.nyahr-ui-active .app.actor.sheet section.window-content fieldset.runes-fieldset button.invoke-runes-btn:hover {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+}
+
+/* Character Sheet Buttons, Strikes, Option Toggles, Spells, Skills & Feats */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active ul.option-toggles {
+  border-image: none;
+  background: var(--nui-bg-panel);
+  border: 1px solid var(--nui-border);
+  border-left: 3px solid var(--nui-accent);
+  border-radius: var(--nui-radius-sm);
+  padding: 6px 8px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions ol.actions-list li.strike,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions ol.actions-list li.action {
+  background: rgba(15, 22, 32, 0.84);
+  border: 1px solid var(--nui-border-subtle);
+  border-radius: var(--nui-radius-sm);
+  margin-bottom: 4px;
+  padding: 5px 7px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions ol.actions-list li.strike:hover,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions ol.actions-list li.action:hover {
+  border-color: var(--nui-border-strong);
+  background: rgba(20, 30, 44, 0.92);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions button.variant-strike,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions button.damage,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions button.critical,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions button.use-action,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions .auxiliary-actions button,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style ol.spell-list button.cast-spell {
+  background: linear-gradient(180deg, #1b283a 0%, #121c29 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions button.damage,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions button.critical {
+  background: linear-gradient(180deg, #3c1b22 0%, #241015 100%);
+  border-color: rgba(239, 68, 68, 0.50);
+  color: #fecaca;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .item-controls a,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .item-controls button {
+  color: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .item-controls a:hover,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .item-controls button:hover {
+  color: var(--nui-accent-bright);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions button:hover:not(:disabled),
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style ol.spell-list button.cast-spell:hover:not(:disabled) {
+  border-color: var(--nui-accent);
+  box-shadow: 0 0 8px var(--nui-accent-dim);
+  color: #ffffff;
+}
+
+/* Character Sheet Detail Cards (Ancestry, Heritage, Background, Class, Abilities, Skills) */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.character .pc,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.character .ability-scores .ability,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.proficiencies ol.skills-list li,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.feats ol.feats-list li.slot {
+  background: rgba(15, 22, 32, 0.80);
+  border-color: var(--nui-border);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.character .pc .value,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .details-label {
+  color: var(--nui-brass-bright);
+}
+
+/* Section Header Action Buttons (Edit / Create Action / Add / Search / Free Craft) */
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style section.major > header button,
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style section.major > .subsection > header button,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header .controls button,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.feats header button,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.effects > header > button,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.crafting button#clear-search {
+  background: linear-gradient(180deg, #1b2738 0%, #121b28 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+  padding: 0 7px;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style section.major > header button:hover:not(:disabled),
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style section.major > .subsection > header button:hover:not(:disabled),
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style header .controls button:hover:not(:disabled),
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.feats header button:hover:not(:disabled),
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.effects > header > button:hover:not(:disabled),
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.crafting button#clear-search:hover:not(:disabled) {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+  box-shadow: 0 0 8px var(--nui-accent-dim);
+}
+
+/* Spellcasting Prepare / Create Entry Buttons */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.spellcasting button.prepare-spells.blue,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.spellcasting button.blue.create-entry {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--nui-accent) 26%, #142233) 0%, #101b29 100%);
+  border: 1px solid var(--nui-accent-border);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.spellcasting button.prepare-spells.blue:hover,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.spellcasting button.blue.create-entry:hover {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+  box-shadow: 0 0 10px var(--nui-accent-dim);
+}
+
+/* Languages Pills (ul.tags.light) */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .subsection.languages ul.tags.light > li.tag,
+body.nyahr-ui-active .app.actor.sheet section.window-content form.crb-style ul.tags.light > li.tag {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+  padding: 2px 7px;
+}
+
+/* Trait Tags on Character Details (Beat PF2e .subsection.details .abcd bright green .tag rule & adapt to dark tactical tokens) */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.character .subsection.details .abcd ul.tags.traits.paizo-style > li.tag,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.character ul.tags.traits.paizo-style > li.tag,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.character ul.tags.traits.paizo-style > li.tag {
+  background-color: var(--color-bg-trait);
+  border-color: var(--color-border-trait);
+  color: var(--color-text-trait);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.character .subsection.details .abcd ul.tags.traits.paizo-style > li.tag.size,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.character ul.tags.traits.paizo-style > li.tag.size,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.character ul.tags.traits.paizo-style > li.tag.size {
+  background-color: var(--color-bg-size);
+  border-color: var(--nui-emerald-border);
+  color: var(--color-text-trait);
+}
+
+/* Speeds Strip (Land / Swim / Climb / Fly / Burrow) */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .subsection.speeds .speeds {
+  background: rgba(13, 20, 30, 0.72);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  padding: 6px 4px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .subsection.speeds .speeds .speed {
+  border-color: var(--nui-border);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .subsection.speeds .speeds .speed .label {
+  color: var(--nui-ink-secondary);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .subsection.speeds .speeds .speed .value,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .subsection.speeds .speeds .speed .value .number,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .subsection.speeds .speeds .speed .value .unit {
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .subsection.speeds .speeds .speed .value i {
+  color: var(--nui-accent-bright);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .subsection.speeds .speeds .speed .value.rollable {
+  color: var(--nui-accent-bright);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .subsection.speeds .speeds .speed .value.rollable:hover {
+  color: #ffffff;
+  filter: drop-shadow(0 0 6px var(--nui-accent-glow));
+}
+
+/* Attribute Modifiers Grid (Str / Dex / Con / Int / Wis / Cha + Key Icon + Frame) */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.character .subsection.attributes ul {
+  background: rgba(12, 18, 28, 0.72);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  padding: 8px 6px 6px;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.character .subsection.attributes ul .abbreviation {
+  color: var(--nui-accent-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+  opacity: 0.95;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.character .subsection.attributes ul .abbreviation i.key {
+  color: var(--nui-brass-bright);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.character .subsection.attributes ul .abbreviation i.apex {
+  color: var(--nui-accent);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.character .subsection.attributes ul h3.modifier {
+  border-image: none;
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-sm);
+  color: #ffffff;
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.character .subsection.attributes ul .label {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+  opacity: 0.92;
+}
+
+/* Item, Strike, Action, Feat, Effect & Formula Names + Size Labels */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content h4.name,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content h4.name > a,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content .tab.actions ol.actions-list li.strike h4.name,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content .tab.actions ol.actions-list li.strike h4.name > a,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content .tab.feats ol.feats-list li.slot h4.name,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content .tab.feats ol.feats-list li.slot h4.name > a,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .item-name > h3,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .item-name > h3 > a,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .item-name > h4,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .item-name > h4 > a {
+  color: var(--nui-ink-bright);
+}
+
+/* Override dark #212121 / rgb(33, 33, 33) inline common-rarity text from workbench/rarity colorers
+   while preserving custom uncommon/rare/unique inline rarity colors */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style [style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style [style*="color:#212121"],
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style [style*="color: #212121"],
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.feats h4.name.xdy-pf2e-workbench-rarity-common,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.feats h4.name.xdy-pf2e-workbench-rarity-common > a,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style [style*="color:rgb(33,33,33)"],
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style [style*="color: rgb(33,33,33)"],
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style [style*="color:rgb(33, 33, 33)"] {
+  color: var(--nui-ink-bright) !important;
+}
+
+/* Crisp legibility shadow for colored trait & rarity badges on dark themes (preserves third-party colors) */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tags .tag:not(.tag_transparent),
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tags.paizo-style .tag,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style tagify-tags .tagify__tag-text {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+/* Spellcasting Tab: Spell DC, Attack Bonus, d20 SVG, Focus Pool & Action Glyphs */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.spellcasting .spellcasting-entry .spell-ability-data .skill-score,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content .spellcasting-entry .spell-ability-data .skill-score {
+  color: var(--nui-accent-bright);
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.spellcasting .spellcasting-entry .spell-ability-data .skill-score.spellcasting,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content .spellcasting-entry .spell-ability-data .skill-score.spellcasting {
+  color: var(--nui-brass-bright);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.spellcasting .spellcasting-entry .spell-ability-data a.rollable:hover .skill-score,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content .spellcasting-entry .spell-ability-data a.rollable:hover .skill-score {
+  color: #ffffff;
+  text-shadow: 0 0 8px var(--nui-accent-glow);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.spellcasting .spellcasting-entry .rollable .d20-svg,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .d20-svg,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .d20-svg svg {
+  color: var(--nui-accent-bright);
+  fill: var(--nui-accent-bright);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.spellcasting .spellcasting-entry .rollable .d20-svg path,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .d20-svg svg path {
+  fill: var(--nui-accent-bright);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.spellcasting .spellcasting-entry .rollable:hover .d20-svg path,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .rollable:hover .d20-svg,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .rollable:hover .d20-svg svg {
+  color: #ffffff;
+  fill: #ffffff;
+  filter: drop-shadow(0 0 6px var(--nui-accent-glow));
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style ol.spell-list .item-name .action-glyph,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.actions .item-name .action-glyph,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.feats .item-name .action-glyph,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.effects .item-name .action-glyph {
+  color: var(--nui-brass-bright) !important;
+}
+
+/* Effects Tab: Crisp tactical dividers & highlighted effect badge/value text (e.g. "(15 ft.)") */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.effects .effects-list .item {
+  border-image: none;
+  border-bottom: 1px solid var(--nui-border-subtle);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.effects .effects-list .item .item-name h4,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.effects .effects-list .item .item-name h4[style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.effects .effects-list .item .item-name h4[style*="color:#212121"],
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.effects .effects-list .item .item-name h4[style*="color: #212121"] {
+  color: var(--nui-brass-bright) !important;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.effects .effects-list .item .item-name h4 > a {
+  color: var(--nui-ink-bright);
+}
+
+/* Vivid Tactical Proficiency Rank Colors */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .pf-rank[data-rank="0"] {
+  background: #1a2330;
+  color: var(--nui-ink-secondary);
+}
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .pf-rank[data-rank="1"] {
+  background: #1b4682;
+  color: #f3f7fc;
+}
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .pf-rank[data-rank="2"] {
+  background: #5b2582;
+  color: #f3f7fc;
+}
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .pf-rank[data-rank="3"] {
+  background: #875a12;
+  color: #fff8e6;
+}
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .pf-rank[data-rank="4"] {
+  background: #921e24;
+  color: #fff2f2;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style h4.name > a:hover,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .item-name > h3 > a:hover,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .item-name > h4 > a:hover {
+  color: var(--nui-accent-bright);
+  text-shadow: 0 0 8px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .inventory span.size {
+  color: var(--nui-ink-secondary);
+}
+
+/* Proficiencies Tab (Skills / Combat / Class DC Modifiers & DCs) */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.proficiencies ul.proficiencies-list li a.modifier,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.proficiencies ul.proficiencies-list li span.modifier,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.proficiencies ul.proficiencies-list li a.dc {
+  color: var(--nui-accent-bright);
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.proficiencies ul.proficiencies-list li a.modifier:hover,
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.proficiencies ul.proficiencies-list li a.dc:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px var(--nui-accent-glow);
+}
+
+/* Feats Tab Level Slot Numbers */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .tab.feats ol.feats-list li.slot .feat-slot-title {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-mono);
+  font-weight: 700;
+}
+
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .pf-rank {
+  border-radius: var(--nui-radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--nui-font-ui);
+}
+
+/* Framed portraits & item thumbnails (Eliminate bright yellow tertiary square behind transparent icons) */
+body.nyahr-ui-active .app.actor.sheet.character section.window-content .crb-style .sheet-body .sheet-content .item-image.framed {
+  background-color: var(--nui-bg-void) !important;
+  box-shadow: 0 0 0 1px var(--nui-border-strong), 0 4px 10px rgba(0, 0, 0, 0.55);
+  border-radius: var(--nui-radius-xs);
+}

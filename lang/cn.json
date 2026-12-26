@@ -1,0 +1,455 @@
+{
+  "NYAHR_UI": {
+    "Title": "NYAHR 界面主题",
+    "SettingsMenu": {
+      "Name": "NYAHR UI 配置中心",
+      "Label": "打开 NYAHR UI 配置中心",
+      "Hint": "打开分组设置面板，调整深色配色主题、界面音效、战术 HUD、目标命中率、Boss 血条与聊天布局。",
+      "WindowTitle": "NYAHR UI 配置中心",
+      "WindowSubtitle": "深色主题、界面音效、HUD、目标命中率、Boss 血条与聊天布局"
+    },
+    "SettingsPanel": {
+      "Tabs": {
+        "Theme": "界面与主题",
+        "HudClock": "战术 HUD 与时钟",
+        "OddsBoss": "命中率与 Boss 血条",
+        "ChatAutoHide": "聊天与隐藏边框",
+        "Audio": "界面音效"
+      },
+      "TabDesc": {
+        "Theme": "控制总开关、配色预设、标志、暂停画面与左侧工具栏分组。",
+        "HudClock": "设置世界时钟、悬停测距、血量标签、技能统计与进度钟。",
+        "OddsBoss": "配置按 T 目标命中率面板与 Boss 血条。",
+        "ChatAutoHide": "将小组件停靠进聊天栏、设置左侧消息弹出与边缘自动隐藏。",
+        "Audio": "调整界面提示音、悬停音效与音量。"
+      },
+      "Sections": {
+        "CoreTheme": "主题与外观",
+        "Audio": "界面音效",
+        "TacticalHud": "HUD 与进度钟",
+        "HitOdds": "目标命中率 (T)",
+        "BossBar": "Boss 血条",
+        "ChatLayout": "聊天与自动隐藏"
+      }
+    },
+    "SettingsSections": {
+      "Theme": "界面与主题",
+      "Layout": "聊天与自动隐藏",
+      "TacticalHud": "HUD、技能与命中率",
+      "BossBar": "Boss 血条",
+      "Audio": "界面音效",
+      "Other": "其他设置"
+    },
+    "SettingsOrganizer": {
+      "ResetItem": "恢复默认"
+    },
+    "Settings": {
+      "Enabled": {
+        "Name": "启用 NYAHR 界面主题",
+        "Hint": "在本机客户端应用所选的 NYAHR 深色战术界面样式。"
+      },
+      "AccentPreset": {
+        "Name": "配色预设",
+        "Hint": "免刷新即时切换 6 套原创深色战术配色主题。",
+        "Choices": {
+          "arkenstar": "深蓝（默认）",
+          "field-olive": "军绿",
+          "crimson-ops": "深红",
+          "cyber-netrunner": "赛博青",
+          "bastion-abyss": "琥珀金",
+          "arcane-astral": "奥术紫"
+        }
+      },
+      "MotionQuality": {
+        "Name": "动效档位",
+        "Hint": "完整档启用窗口动效与扫描过渡；轻量档保留轻度动效；关闭档停用全部动画。",
+        "Choices": {
+          "full": "完整",
+          "lite": "轻量",
+          "off": "关闭"
+        }
+      },
+      "EnableAudio": {
+        "Name": "启用界面音效",
+        "Hint": "点击、切换页签与提示时播放对应主题的音效。"
+      },
+      "AudioVolume": {
+        "Name": "界面音效音量",
+        "Hint": "在 Foundry 系统界面音量基础上调节本模组音效响度。"
+      },
+      "EnableHoverTick": {
+        "Name": "悬停提示音",
+        "Hint": "鼠标移过工具栏按钮或快捷栏时播放轻微提示音。"
+      },
+      "CustomLogo": {
+        "Name": "显示主题标志",
+        "Hint": "在角色卡侧边栏顶部显示战术标志。"
+      },
+      "CustomPause": {
+        "Name": "自定义暂停画面",
+        "Hint": "将 Foundry 暂停横幅替换为与当前主题一致的样式。"
+      },
+      "GridBackdrop": {
+        "Name": "背景底纹",
+        "Hint": "在面板底板叠加轻度网格或点阵底纹。"
+      },
+      "ConsolidateControls": {
+        "Name": "收纳左侧工具栏按钮",
+        "Hint": "将 NYAHR 左侧按钮收进同一分类图标（nyahr-hub 接管时自动让位）。"
+      },
+      "SyncSiblingThemes": {
+        "Name": "同步其他 NYAHR 模组配色",
+        "Hint": "让兼容的 NYAHR 模组自动跟随当前界面配色。"
+      },
+      "HudTimeEnabled": {
+        "Name": "世界时钟",
+        "Hint": "显示可拖拽世界时钟及 GM 推进按钮（自动避让 pf2e-hud）。"
+      },
+      "HudDistanceEnabled": {
+        "Name": "悬停测距",
+        "Hint": "悬停指示物时显示 5-10-5 格距（自动避让 pf2e-hud）。"
+      },
+      "HudHealthEnabled": {
+        "Name": "血量状态标签",
+        "Hint": "以粗略状态显示血量而不暴露精确数值（自动避让 pf2e-hud）。"
+      },
+      "HudOverridePf2eHud": {
+        "Name": "强制使用内置 HUD",
+        "Hint": "即使已启用 pf2e-hud 也显示本模组的时钟、测距与血量标签。"
+      },
+      "XcomTargetEnabled": {
+        "Name": "目标命中率面板 (T)",
+        "Hint": "锁定目标时显示打击与法术攻击的命中率列表。"
+      },
+      "XcomHideExactOdds": {
+        "Name": "模糊玩家端命中率",
+        "Hint": "向玩家显示波动区间而非精确命中率，避免暴露目标 AC。"
+      },
+      "XcomFuzzyBandWidth": {
+        "Name": "模糊区间宽度 (%)",
+        "Hint": "玩家端命中率模糊区间的总宽度（10%–80%）。"
+      },
+      "XcomAntiReverseJitter": {
+        "Name": "固定偏移防反推",
+        "Hint": "为每个目标应用固定偏移，防止玩家通过中点反推 AC。"
+      },
+      "XcomGmSeeExact": {
+        "Name": "GM 显示精确命中率",
+        "Hint": "开启模糊模式后，GM 仍可同时看到精确数值与玩家区间。"
+      },
+      "SheetSkillCounterEnabled": {
+        "Name": "技能熟练度统计",
+        "Hint": "在角色卡显示技能点预算（启用双职业模组时自动让位）。"
+      },
+      "DockWidgetsToChat": {
+        "Name": "小组件停靠进聊天栏",
+        "Hint": "将世界时钟与进度钟收纳进聊天栏顶部折叠条。"
+      },
+      "HudClocksEnabled": {
+        "Name": "进度钟折叠抽屉",
+        "Hint": "在聊天栏底部显示默认折叠的点数与进度钟抽屉。"
+      },
+      "HudClocksData": {
+        "Name": "进度钟数据",
+        "Hint": "世界级内置计数与进度钟存储数据。"
+      },
+      "ChatLeftPopout": {
+        "Name": "聊天左侧弹出消息",
+        "Hint": "有新聊天消息时在侧栏左侧短暂弹出消息卡片。"
+      },
+      "ChatLeftPopoutSec": {
+        "Name": "弹出消息停留秒数",
+        "Hint": "左侧弹出卡片自动淡出前的停留时间（3–20 秒）。"
+      },
+      "AutoHideChrome": {
+        "Name": "自动隐藏屏幕边缘",
+        "Hint": "平时自动收起边缘工具栏，悬停展开，按 Alt+U 可临时固定。"
+      },
+      "AutoHideDelayMs": {
+        "Name": "自动隐藏延迟 (ms)",
+        "Hint": "鼠标离开边缘面板后等待多少毫秒再收起（600–6000ms）。"
+      },
+      "BossBarEnabled": {
+        "Name": "Boss 血条",
+        "Hint": "显示多层 Boss 血条、充能格与可见状态图标。"
+      },
+      "BossBarDefaultColor": {
+        "Name": "默认 Boss 血条颜色",
+        "Hint": "新增 Boss 血条时默认使用的颜色。",
+        "Choices": {
+          "blue": "蓝色",
+          "yellow": "黄色",
+          "red": "红色",
+          "purple": "紫色"
+        }
+      },
+      "BossBarPlayerHpMode": {
+        "Name": "玩家端 Boss 血量显示",
+        "Hint": "控制非 GM 玩家在 Boss 血条上看到的数字形式。",
+        "Choices": {
+          "exact": "精确数值",
+          "percent": "仅百分比",
+          "hidden": "隐藏数字"
+        }
+      },
+      "BossBarShowBuffs": {
+        "Name": "显示状态图标栏",
+        "Hint": "在血条附近显示公开状态并屏蔽隐藏状态。"
+      },
+      "BossBarOverrideLegacy": {
+        "Name": "接管旧版 Boss 血条模组",
+        "Hint": "隐藏旧版血条模组并使用本模组的 Boss 血条。"
+      },
+      "BossBarData": {
+        "Name": "Boss 血条数据",
+        "Hint": "世界级 Boss 血条与充能状态存储数据。"
+      }
+    },
+    "SkillCounter": {
+      "Header": "技能熟练度预算",
+      "PointsRatio": "已用 <strong>{spent}</strong> / {budget} 点",
+      "AllTrainedRatio": "<strong>{actual}</strong> / {total} 项全受训",
+      "AllTrainedWhy": "当前构筑已使全部核心技能达到受训，职业自由选取点数不再单独统计。",
+      "BadgeOk": "预算已满",
+      "BadgeUnspent": "剩余 {count} 点",
+      "BadgeOver": "超出 {count} 点",
+      "BadgeAllTrained": "全技能覆盖",
+      "OverCapPrefix": "越级熟练：",
+      "CapItem": "<strong>{skill}</strong>（{rank}，需 {level} 级）",
+      "ChipGranted": "赠送 <strong>{count}</strong>（{list}）",
+      "ChipRedirected": "重复转选 <strong>{count}</strong>",
+      "RedirectedHint": "多个来源重复赠送同一技能受训时，自动转为自由技能受训点",
+      "ChipFree": "自由选取 <strong>{count}</strong>（{additional} + 智力 {int}）",
+      "ChipIncreases": "升级提升 <strong>{count}</strong>",
+      "ChipExtra": "专长额外 <strong>{count}</strong>（{list}）",
+      "ChipLore": "学识 <strong>{count}</strong>：{list}（计入 <strong>{spent}</strong> 点）",
+      "RulesSummary": "计分规则与学识说明",
+      "HowCounted": "受训 1 点 · 专家 2 点 · 大师 3 点 · 传奇 4 点；每项赠送来源按授予等阶计点，每次技能提升计 1 点。",
+      "LoreNote": "学识技能的「受训」不计入预算消耗（可能来自背景、专长或 GM 授予）；高于受训的等阶（专家/大师/传奇）按常规技能提升计入。",
+      "Rank0": "未受训",
+      "Rank1": "受训",
+      "Rank2": "专家",
+      "Rank3": "大师",
+      "Rank4": "传奇"
+    },
+    "CommandDeck": {
+      "Title": "NYAHR 工具栏"
+    },
+    "ControlRoom": {
+      "ToolTitle": "打开 NYAHR UI 配置中心",
+      "WindowTitle": "NYAHR UI 配置中心",
+      "FooterNote": "修改立即保存（世界设置仅 GM 可改）。",
+      "ResetTab": "恢复当前分组默认",
+      "ResetAll": "恢复全部默认",
+      "Done": "完成",
+      "ThemeTitle": "配色预设",
+      "ThemeHelp": "免刷新即时生效。",
+      "DisplayTitle": "外观与集成",
+      "AudioTitle": "界面音效",
+      "HudTitle": "HUD、时钟与聊天布局",
+      "XcomTitle": "目标命中率面板 (T)",
+      "BossBarTitle": "Boss 血条",
+      "PresetDesc": {
+        "arkenstar": "默认深蓝配色搭配暖金强调。",
+        "field-olive": "深灰底色搭配战术军绿强调。",
+        "crimson-ops": "深黑底色搭配深红警戒强调。",
+        "cyber-netrunner": "深海蓝底色搭配霓虹青强调。",
+        "bastion-abyss": "暗炭底色搭配琥珀金强调。",
+        "arcane-astral": "深靛蓝底色搭配奥术紫强调。"
+      },
+      "XcomBlurredNote": "当前世界已由 GM 启用命中率模糊区间（总宽度 {width}%）。",
+      "XcomExactNote": "当前世界已由 GM 开放精确命中率。",
+      "VolumeLabel": "音量",
+      "SoundClick": "点击",
+      "SoundTab": "页签",
+      "SoundOpen": "开窗",
+      "SoundTurn": "回合提示",
+      "SoundCrit": "大成功",
+      "DualClassYieldNote": "已检测到双职业模组（pf2e-dual-class-items），技能统计已自动让位。",
+      "ExternalClocksNote": "已将启用的 global-progress-clocks 面板收进折叠抽屉。",
+      "ResumeAutoHide": "恢复自动隐藏（已固定）",
+      "PinUi": "固定显示界面 (Alt+U)",
+      "OverrideLegacyLabel": "接管 {mods}",
+      "AddSelectedBoss": "将选中指示物设为 Boss",
+      "ClearBossBars": "清空 Boss 血条 ({count})",
+      "CloseBtn": "关闭",
+      "Tabs": {
+        "Appearance": "界面主题",
+        "Hud": "HUD 与 Boss 血条",
+        "Audio": "音效"
+      }
+    },
+    "ChatDock": {
+      "Toggle": "折叠或展开聊天工具条"
+    },
+    "ChatPopout": {
+      "AriaLabel": "实时聊天弹出消息",
+      "Close": "关闭弹出消息"
+    },
+    "AutoHide": {
+      "PinnedNotify": "已固定显示界面（再按 Alt+U 恢复自动隐藏）。",
+      "UnpinnedNotify": "已恢复自动隐藏（鼠标移至边缘展开，按 Alt+U 可固定）。"
+    },
+    "TimeTracker": {
+      "StepBack10m": "-10分",
+      "StepBack10mTitle": "回退 10 分钟",
+      "Step6s": "+1轮",
+      "Step6sTitle": "推进 1 轮（6 秒）",
+      "Step1m": "+1分",
+      "Step1mTitle": "推进 1 分钟",
+      "Step10m": "+10分",
+      "Step10mTitle": "推进 10 分钟",
+      "Step1h": "+1时",
+      "Step1hTitle": "推进 1 小时",
+      "Step1d": "+1日",
+      "Step1dTitle": "推进 1 天（24 小时）",
+      "YearFormat": "{year}年",
+      "MonthFormat": "{month}月",
+      "DayOfMonthFormat": "{day}日",
+      "DayNumber": "第 {day} 日",
+      "DragHint": "拖拽移动位置，双击恢复默认",
+      "DragAria": "移动时钟",
+      "AriaLabel": "世界时钟",
+      "OpenClock": "打开 PF2e 世界时钟",
+      "ToggleControls": "展开或收起 GM 时间控制",
+      "Dawn": "黎明",
+      "Noon": "正午",
+      "Dusk": "黄昏",
+      "Midnight": "午夜",
+      "JumpTo": "推进至下一个{target}"
+    },
+    "Clocks": {
+      "Untitled": "未命名计数",
+      "AriaLabel": "进度与统计",
+      "ToggleTitle": "展开或折叠进度与统计面板",
+      "Title": "进度与统计",
+      "NewPoints": "新点数",
+      "NewTracker": "新追踪",
+      "NewClock": "新进度钟",
+      "FieldName": "名称",
+      "FieldType": "类型",
+      "TypePoints": "点数",
+      "TypeTracker": "追踪条",
+      "TypeClock": "进度钟",
+      "FieldValueMax": "当前值 / 上限",
+      "FieldColor": "颜色",
+      "FieldPrivate": "仅 GM 可见",
+      "EditTitle": "编辑条目",
+      "AddTitle": "新增条目",
+      "SaveBtn": "保存",
+      "CreateBtn": "创建",
+      "CancelBtn": "取消",
+      "DeleteTitle": "删除条目",
+      "DeleteConfirm": "确认删除 <strong>{name}</strong>？",
+      "EmptyGm": "暂无条目，点击下方按钮添加。",
+      "EmptyPlayer": "暂无公开条目。",
+      "StepHint": "左键 +1 · 右键 -1",
+      "ValueStepHint": "{value}/{max}（左键 +1 · 右键 -1）",
+      "MoveUp": "上移",
+      "EditBtn": "编辑",
+      "DeleteBtnHint": "删除（按住 Shift 免确认）",
+      "AddTracker": "+ 追踪条",
+      "AddPoints": "+ 点数",
+      "AddClock": "+ 进度钟"
+    },
+    "BossBar": {
+      "Colors": {
+        "blue": "蓝色",
+        "yellow": "黄色",
+        "red": "红色",
+        "purple": "紫色"
+      },
+      "GroggyLabel": "失衡",
+      "AriaLabel": "Boss 血条",
+      "ChargeMaxTitle": "充能已满",
+      "HiddenBuffsGm": "对玩家隐藏的状态（{count}）：{names}",
+      "UnknownBuff": "未知状态",
+      "MoreBuffs": "另有 {count} 项可见状态",
+      "PortraitDragTitle": "拖拽对齐 X/Y · 滚轮缩放 · 双击重置",
+      "PortraitHint": "拖拽头像对齐 X/Y，滚轮或滑条缩放。",
+      "PortraitActor": "角色头像",
+      "PortraitToken": "指示物图标",
+      "PortraitPopout": "顶部出框",
+      "ResetPortrait": "重置",
+      "Scale": "缩放",
+      "FieldName": "Boss 名称",
+      "FieldBadge": "铭牌文字",
+      "FieldColor": "血条颜色",
+      "FieldHpPerLayer": "每层血量（0 = 单层）",
+      "FieldHpMode": "玩家端血量显示",
+      "HpModeInherit": "跟随世界默认",
+      "HpModeExact": "精确数值",
+      "HpModePercent": "仅百分比",
+      "HpModeHidden": "隐藏数字",
+      "FieldCharge": "充能样式与数值",
+      "ChargePips": "分段格 (Pips)",
+      "ChargeBar": "进度条 (Bar)",
+      "ChargeOff": "关闭",
+      "ChargeValueTitle": "当前充能",
+      "ChargeMaxFieldTitle": "充能上限",
+      "FieldAutoCharge": "自动充能规则与步进",
+      "AutoChargeManual": "仅 GM 手动",
+      "AutoChargeRound": "每轮开始",
+      "AutoChargeTurn": "Boss 回合开始",
+      "AutoChargeDamage": "受击扣血时",
+      "AutoChargeStepTitle": "每次步进",
+      "FieldGroggy": "显示失衡条",
+      "GroggyValueTitle": "当前失衡",
+      "GroggyMaxTitle": "失衡上限",
+      "FieldShowBuffs": "显示状态图标栏",
+      "FieldSceneScoped": "仅限当前场景",
+      "SaveBtn": "保存 Boss 血条",
+      "CreateBtn": "启用 Boss 血条",
+      "RemoveBtn": "移除血条",
+      "CancelBtn": "取消",
+      "DialogTitle": "Boss 血条设置 · {name}",
+      "SelectTokenFirst": "请先在画布上选中一个指示物。",
+      "ChargeDecTitle": "充能 -1",
+      "ChargeIncTitle": "充能 +1",
+      "ChargeReleaseTitle": "清空充能",
+      "GroggyIncTitle": "失衡 +10",
+      "GroggyIncLabel": "+失衡",
+      "ConfigTitle": "配置 Boss 血条",
+      "ShowToPlayers": "对玩家公开",
+      "HideFromPlayers": "对玩家隐藏",
+      "HudBtnEdit": "Boss 血条（左键编辑 · 右键显隐）",
+      "HudBtnAdd": "添加到 Boss 血条"
+    },
+    "Xcom": {
+      "UnknownTarget": "未知目标",
+      "HiddenDc11": "隐藏 DC11",
+      "ConcealedDc5": "隐蔽 DC5",
+      "OffGuard": "措手不及",
+      "ModeThrown": "投掷",
+      "ModeRanged": "远程",
+      "ModeMelee": "近战",
+      "Cantrip": "戏法",
+      "SpellRank": "{rank}环",
+      "SelectAttacker": "选中我方指示物以查看命中率",
+      "NoActions": "暂无可用的打击或法术攻击",
+      "CritShort": "暴 {pct}%",
+      "GmPlayerBandTitle": "玩家端可见模糊区间",
+      "RangePenalty": "射程 {pen}",
+      "KindSpell": "法攻",
+      "KindStrike": "打击",
+      "RollTitle": "点击投掷 {label}（Shift/Ctrl 打开检定窗）",
+      "AttackerTitle": "当前攻击者",
+      "FuzzyChipTitle": "GM 已启用模糊区间",
+      "FuzzyChip": "区间 ±{half}%",
+      "ExactChip": "精确",
+      "CloseTitle": "关闭锁定（Esc）"
+    },
+    "Pause": {
+      "Subtitle": "已暂停 // 待机",
+      "Status": "已暂停"
+    },
+    "HealthTier": {
+      "Dead": "已倒下",
+      "Critical": "濒死危殆",
+      "Bloodied": "重伤流血",
+      "Wounded": "轻伤挂彩",
+      "Scratched": "微损擦伤",
+      "Unharmed": "完好无损"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+# OS Artifacts
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Build & Release Artifacts
+dist/
+dist-public/
+release-artifacts/
+*.zip
+*.tgz
+
+# Local Environment & Foundry Runtime Files
+.env
+.env.*
+!.env.example
+*.local.json
+*.bak
+*.tmp
+*.log
+user-calibrations.json
+
+# Editor Caches
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo

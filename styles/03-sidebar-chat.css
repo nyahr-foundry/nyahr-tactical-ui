@@ -1,0 +1,759 @@
+/* ==========================================================================
+ * NYAHR Tactical UI — 03-sidebar-chat.css
+ * Right Sidebar, Tab Rail, Tactical Comms Chat Log, PF2e Check/Attack/Damage
+ * Chat Cards, PF2e-HUD Time & Dice Tray, Polyglot, Character Chat Selector,
+ * Combat Tracker, and Sidebar Directories.
+ * ========================================================================== */
+
+/* ---- 1. Right Sidebar Frame & Tab Rail (#sidebar, #sidebar-tabs) ---- */
+body.nyahr-ui-active #sidebar {
+  --sidebar-background: var(--nui-bg-glass-strong);
+}
+
+body.nyahr-ui-active #sidebar-tabs menu {
+  gap: 3px;
+}
+
+body.nyahr-ui-active #sidebar-tabs button.ui-control {
+  background: rgba(10, 15, 22, 0.90);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  color: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active #sidebar-tabs button.ui-control[aria-pressed="true"],
+body.nyahr-ui-active #sidebar-tabs button.ui-control.active {
+  background: color-mix(in srgb, var(--nui-accent) 22%, #0d1624);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--nui-accent-glow), inset -2px 0 0 var(--nui-accent);
+}
+
+body.nyahr-ui-active #sidebar-content {
+  background-color: rgba(9, 14, 21, 0.94);
+  background-image: var(--nui-backdrop-grid);
+  background-size: var(--nui-backdrop-grid-size);
+  border-left: 1px solid var(--nui-border-strong);
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.62);
+}
+
+/* ---- 2. PF2e-HUD World Clock & Dice Tray in Sidebar ---- */
+body.nyahr-ui-active #pf2e-hud-time {
+  background: linear-gradient(180deg, #101824 0%, #0a1018 100%);
+  border-bottom: 1px solid var(--nui-border-strong);
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+}
+
+body.nyahr-ui-active #pf2e-hud-time .date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nui-ink-secondary);
+  letter-spacing: 0.02em;
+}
+
+body.nyahr-ui-active #pf2e-hud-time .time {
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--nui-accent-bright);
+  text-shadow: 0 0 8px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active #pf2e-hud-time .controls a {
+  color: var(--nui-ink-secondary);
+  transition: color 0.12s ease;
+}
+
+body.nyahr-ui-active #pf2e-hud-time .controls a:hover {
+  color: var(--nui-brass-bright);
+}
+
+body.nyahr-ui-active #pf2e-hud-dice {
+  background: rgba(11, 16, 24, 0.94);
+  border-top: 1px solid var(--nui-border);
+  border-bottom: 1px solid var(--nui-border-subtle);
+  padding: 4px 6px;
+}
+
+body.nyahr-ui-active #pf2e-hud-dice a.die,
+body.nyahr-ui-active #pf2e-hud-dice a.flat {
+  color: var(--nui-ink-secondary);
+  transition: color 0.12s ease, transform 0.1s ease, filter 0.12s ease;
+}
+
+body.nyahr-ui-active #pf2e-hud-dice a.die svg,
+body.nyahr-ui-active #pf2e-hud-dice a.die svg *,
+body.nyahr-ui-active #pf2e-hud-dice a.flat svg,
+body.nyahr-ui-active #pf2e-hud-dice a.flat svg * {
+  fill: currentColor;
+}
+
+body.nyahr-ui-active #pf2e-hud-dice a.flat span {
+  color: var(--nui-bg-void);
+  font-weight: 800;
+}
+
+body.nyahr-ui-active #pf2e-hud-dice a.die:hover,
+body.nyahr-ui-active #pf2e-hud-dice a.flat:hover {
+  color: var(--nui-accent-bright);
+  filter: drop-shadow(0 0 6px var(--nui-accent-glow));
+  transform: translateY(-1px);
+}
+
+/* ---- 3. Dark Tactical Comms Chat Log (#chat, .chat-log, .chat-message) ---- */
+/* Foundry v14 marks .chat-log with .themed.theme-light by default; override cleanly */
+body.nyahr-ui-active .chat-log,
+body.nyahr-ui-active .chat-log.themed.theme-light,
+body.nyahr-ui-active #chat-notifications {
+  --color-text-primary: var(--nui-ink-primary);
+  --color-text-secondary: var(--nui-ink-secondary);
+  --color-text-emphatic: var(--nui-ink-bright);
+  --color-text-subtle: var(--nui-ink-muted);
+  --color-text-dark-primary: var(--nui-ink-primary);
+  --color-text-dark-secondary: var(--nui-ink-secondary);
+  --color-text-dark-header: var(--nui-ink-bright);
+  --color-border-light-primary: var(--nui-border);
+  --color-border-light-2: var(--nui-border);
+  --background: var(--nui-bg-panel);
+  background: transparent;
+  padding: 6px;
+  gap: 6px;
+}
+
+body.nyahr-ui-active .chat-message,
+body.nyahr-ui-active li.chat-message.message,
+body.nyahr-ui-active #chat-notifications .chat-message {
+  background: linear-gradient(180deg, #131c28 0%, #0e1520 100%);
+  background-image: linear-gradient(180deg, #131c28 0%, #0e1520 100%);
+  border: 1px solid var(--nui-border);
+  border-left: 3px solid var(--ccs-chat-border-color, var(--nui-accent));
+  border-radius: var(--nui-radius-sm);
+  color: var(--nui-ink-primary);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(180, 210, 245, 0.05);
+  padding: 7px 9px;
+  margin: 0;
+  font-family: var(--nui-font-body);
+}
+
+body.nyahr-ui-active .chat-message.whisper,
+body.nyahr-ui-active li.chat-message.whisper {
+  background: linear-gradient(180deg, rgba(22, 37, 56, 0.96) 0%, rgba(13, 22, 35, 0.96) 100%);
+  border-color: var(--nui-accent-border);
+  border-left: 3px solid var(--nui-accent);
+}
+
+body.nyahr-ui-active .chat-message.blind,
+body.nyahr-ui-active li.chat-message.blind {
+  background: linear-gradient(180deg, rgba(35, 22, 56, 0.96) 0%, rgba(20, 14, 34, 0.96) 100%);
+  border-color: rgba(167, 139, 250, 0.45);
+  border-left: 3px solid var(--nui-violet);
+}
+
+body.nyahr-ui-active .chat-message .message-header {
+  border-bottom: 1px solid var(--nui-border-subtle);
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+  color: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active .chat-message .message-header .message-sender {
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Prevent multi-line player handle (.user) from colliding vertically with actor name (.message-sender) */
+body.nyahr-ui-active .chat-message .message-header.with-image {
+  grid-template-rows: auto auto var(--space-4, 4px) min-content 1fr;
+  row-gap: 1px;
+}
+
+body.nyahr-ui-active .chat-message .message-header.with-image .user {
+  align-self: start;
+  color: var(--nui-ink-muted);
+  font-size: 11px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.nyahr-ui-active .chat-message .message-header .message-metadata {
+  font-family: var(--nui-font-mono);
+  font-size: 10.5px;
+  color: var(--nui-ink-muted);
+}
+
+body.nyahr-ui-active .chat-message .message-header .chat-portrait {
+  border-radius: var(--nui-radius-xs);
+  border: 1px solid var(--nui-border-strong);
+  background: var(--nui-bg-void);
+}
+
+body.nyahr-ui-active .chat-message .message-header .flavor-text {
+  color: var(--nui-ink-secondary);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+body.nyahr-ui-active .chat-message .message-header .flavor-text h4.action,
+body.nyahr-ui-active .chat-message .message-header .flavor-text strong {
+  color: var(--nui-ink-bright) !important;
+}
+
+/* PF2e Chat Cards Inside Messages */
+body.nyahr-ui-active .chat-message .pf2e.chat-card .card-header {
+  border-top: 1px solid var(--nui-border);
+  border-bottom: 1px solid var(--nui-border-subtle);
+  padding: 5px 0;
+}
+
+body.nyahr-ui-active .chat-message .pf2e.chat-card .card-header h3 {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+}
+
+/* Crisp dark-mode readability for chat card headers & near-black inline styles (e.g. pf2e-aztecs-precious common rarity) */
+body.nyahr-ui-active .chat-message .pf2e.chat-card .card-header :is(h3, h4),
+body.nyahr-ui-active .chat-message .chat-card .card-header :is(h3, h4) {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+}
+
+body.nyahr-ui-active .chat-message .pf2e.chat-card .card-header h4 {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+}
+
+body.nyahr-ui-active .chat-message :is(.message-content, .flavor-text) :is(
+  [style*="color: rgb(33, 33, 33)"],
+  [style*="color:rgb(33,33,33)"],
+  [style*="color: #212121"],
+  [style*="color:#212121"],
+  [style*="color: #000"],
+  [style*="color:#000"],
+  [style*="color: black"],
+  [style*="color:black"],
+  [style*="color: rgb(0, 0, 0)"],
+  [style*="color:rgb(0,0,0)"],
+  [style*="color: rgb(25, 24, 19)"],
+  [style*="color:rgb(25,24,19)"],
+  [style*="color: #191813"],
+  [style*="color:#191813"]
+),
+body.nyahr-ui-active .chat-message :is(.message-content, .flavor-text) :is(
+  [style*="color: rgb(33, 33, 33)"],
+  [style*="color:rgb(33,33,33)"],
+  [style*="color: #212121"],
+  [style*="color:#212121"],
+  [style*="color: #000"],
+  [style*="color:#000"],
+  [style*="color: black"],
+  [style*="color:black"],
+  [style*="color: rgb(0, 0, 0)"],
+  [style*="color:rgb(0,0,0)"],
+  [style*="color: rgb(25, 24, 19)"],
+  [style*="color:rgb(25,24,19)"],
+  [style*="color: #191813"],
+  [style*="color:#191813"]
+) .action-glyph {
+  color: var(--nui-ink-bright) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+body.nyahr-ui-active .chat-message .pf2e.chat-card .card-header :is(h3, h4, h3 *, h4 *):is(
+  [style*="color: rgb(33, 33, 33)"],
+  [style*="color:rgb(33,33,33)"],
+  [style*="color: #212121"],
+  [style*="color:#212121"],
+  [style*="color: #000"],
+  [style*="color:#000"],
+  [style*="color: black"],
+  [style*="color:black"],
+  [style*="color: rgb(0, 0, 0)"],
+  [style*="color:rgb(0,0,0)"],
+  [style*="color: rgb(25, 24, 19)"],
+  [style*="color:rgb(25,24,19)"],
+  [style*="color: #191813"],
+  [style*="color:#191813"]
+),
+body.nyahr-ui-active .chat-message .pf2e.chat-card .card-header :is(h3, h4):is(
+  [style*="color: rgb(33, 33, 33)"],
+  [style*="color:rgb(33,33,33)"],
+  [style*="color: #212121"],
+  [style*="color:#212121"],
+  [style*="color: #000"],
+  [style*="color:#000"],
+  [style*="color: black"],
+  [style*="color:black"],
+  [style*="color: rgb(0, 0, 0)"],
+  [style*="color:rgb(0,0,0)"],
+  [style*="color: rgb(25, 24, 19)"],
+  [style*="color:rgb(25,24,19)"],
+  [style*="color: #191813"],
+  [style*="color:#191813"]
+) :is(span, a, .action-glyph),
+body.nyahr-ui-active .chat-message .chat-card .card-header :is(h3, h4, h3 *, h4 *):is(
+  [style*="color: rgb(33, 33, 33)"],
+  [style*="color:rgb(33,33,33)"],
+  [style*="color: #212121"],
+  [style*="color:#212121"],
+  [style*="color: #000"],
+  [style*="color:#000"],
+  [style*="color: black"],
+  [style*="color:black"],
+  [style*="color: rgb(0, 0, 0)"],
+  [style*="color:rgb(0,0,0)"],
+  [style*="color: rgb(25, 24, 19)"],
+  [style*="color:rgb(25,24,19)"],
+  [style*="color: #191813"],
+  [style*="color:#191813"]
+),
+body.nyahr-ui-active .chat-message .chat-card .card-header :is(h3, h4):is(
+  [style*="color: rgb(33, 33, 33)"],
+  [style*="color:rgb(33,33,33)"],
+  [style*="color: #212121"],
+  [style*="color:#212121"],
+  [style*="color: #000"],
+  [style*="color:#000"],
+  [style*="color: black"],
+  [style*="color:black"],
+  [style*="color: rgb(0, 0, 0)"],
+  [style*="color:rgb(0,0,0)"],
+  [style*="color: rgb(25, 24, 19)"],
+  [style*="color:rgb(25,24,19)"],
+  [style*="color: #191813"],
+  [style*="color:#191813"]
+) :is(span, a, .action-glyph) {
+  color: var(--nui-brass-bright) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+}
+
+body.nyahr-ui-active .chat-message .pf2e.chat-card .card-header img {
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  background: var(--nui-bg-void);
+}
+
+body.nyahr-ui-active .chat-message .pf2e.chat-card .tags,
+body.nyahr-ui-active .chat-message .pf2e.chat-card footer {
+  border-color: var(--nui-border-subtle);
+}
+
+body.nyahr-ui-active .chat-message .pf2e.chat-card footer span {
+  border-right-color: var(--nui-border);
+  color: var(--nui-ink-muted);
+}
+
+body.nyahr-ui-active .chat-message .message-content .addendum {
+  border-image: none;
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-brass);
+  background: rgba(11, 16, 24, 0.72);
+  border-radius: var(--nui-radius-xs);
+  padding: 6px 8px;
+}
+
+/* Dice Rolls, Totals, Tooltips, and PF2e Damage / Save Buttons */
+body.nyahr-ui-active .chat-message .dice-roll .dice-formula,
+body.nyahr-ui-active .chat-message .dice-roll .dice-total {
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-xs);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.5);
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+body.nyahr-ui-active .chat-message .dice-roll .dice-formula {
+  color: var(--nui-ink-bright);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Crisp dark-mode readability for PF2e typed damage instances inside .dice-formula & tooltips */
+body.nyahr-ui-active .chat-message .damage.instance.color,
+body.nyahr-ui-active .chat-message .dice-formula .damage.instance {
+  padding: 1px 6px;
+  border-radius: var(--nui-radius-xs);
+  border: 1px solid var(--nui-border-strong);
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.88);
+}
+
+body.nyahr-ui-active .chat-message .damage.instance.color.bludgeoning,
+body.nyahr-ui-active .chat-message .damage.instance.color.piercing,
+body.nyahr-ui-active .chat-message .damage.instance.color.slashing,
+body.nyahr-ui-active .chat-message .damage.instance.color.untyped {
+  background-color: rgba(15, 24, 38, 0.86);
+  border-color: rgba(160, 192, 224, 0.55);
+  color: #f3f7fc;
+}
+
+body.nyahr-ui-active .chat-message .damage.instance.color.bludgeoning i,
+body.nyahr-ui-active .chat-message .damage.instance.color.piercing i,
+body.nyahr-ui-active .chat-message .damage.instance.color.slashing i,
+body.nyahr-ui-active .chat-message .damage.instance.color.untyped i {
+  color: var(--nui-brass-bright);
+}
+
+/* Ensure dice-tooltip damage sub-totals, headers, icons & dice faces are razor-sharp too */
+body.nyahr-ui-active .chat-message .damage.instance,
+body.nyahr-ui-active .chat-message .tooltip-part.damage.instance > header,
+body.nyahr-ui-active .chat-message .damage.instance i[class^="fa-"],
+body.nyahr-ui-active .chat-message .tooltip-part.damage.instance > header i[class^="fa-"] {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+body.nyahr-ui-active .chat-message .dice-tooltip .instance-header,
+body.nyahr-ui-active .chat-message .dice-tooltip .part-formula,
+body.nyahr-ui-active .chat-message .dice-tooltip .dice-rolls li.roll {
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .chat-message .dice-tooltip .dice-rolls li.roll {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+}
+
+/* Override PF2e's dark --color-dark-2 asterisk on modified damage roll totals */
+body.nyahr-ui-active .chat-message .message-content .damage-roll .dice-result .dice-total .total .increased-from,
+body.nyahr-ui-active .chat-message .dice-roll .dice-total .increased-from {
+  color: var(--nui-brass-bright);
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+}
+
+body.nyahr-ui-active .chat-message .message-content .damage-roll .dice-result .dice-total .total .decreased-from,
+body.nyahr-ui-active .chat-message .dice-roll .dice-total .decreased-from {
+  color: var(--nui-accent-bright);
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+}
+
+body.nyahr-ui-active .chat-message .dice-roll .dice-total.success,
+body.nyahr-ui-active .chat-message .dice-roll .dice-total.critical {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.55);
+  text-shadow: 0 0 10px rgba(74, 222, 128, 0.35);
+}
+
+body.nyahr-ui-active .chat-message .dice-roll .dice-total.failure,
+body.nyahr-ui-active .chat-message .dice-roll .dice-total.fumble {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.55);
+  text-shadow: 0 0 10px rgba(248, 113, 113, 0.35);
+}
+
+body.nyahr-ui-active .chat-message .dice-tooltip {
+  background: var(--nui-bg-deep);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-xs);
+  padding: 4px 6px;
+}
+
+body.nyahr-ui-active .chat-message .dice-tooltip .part-header {
+  border-bottom-color: var(--nui-border-subtle);
+  color: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active .chat-message .dice-tooltip .part-total {
+  background: var(--nui-bg-elevated);
+  border-color: var(--nui-border-strong);
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-mono);
+}
+
+body.nyahr-ui-active .chat-message button:not(.message-delete):not(.ui-control),
+body.nyahr-ui-active .chat-message .card-buttons button,
+body.nyahr-ui-active .chat-message .message-buttons button,
+body.nyahr-ui-active .chat-message .damage-application button {
+  background: linear-gradient(180deg, #1b2636 0%, #121a26 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+  font-size: 12px;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+body.nyahr-ui-active .chat-message button:not(.message-delete):not(.ui-control):not(.icon):not([class*="fa-"]),
+body.nyahr-ui-active .chat-message .card-buttons button:not(.icon):not([class*="fa-"]),
+body.nyahr-ui-active .chat-message .message-buttons button:not(.icon):not([class*="fa-"]),
+body.nyahr-ui-active .chat-message .damage-application button:not(.icon):not([class*="fa-"]) {
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+body.nyahr-ui-active .chat-message button:not(.message-delete):not(.ui-control):hover,
+body.nyahr-ui-active .chat-message .card-buttons button:hover,
+body.nyahr-ui-active .chat-message .message-buttons button:hover,
+body.nyahr-ui-active .chat-message .damage-application button:hover {
+  background: linear-gradient(180deg, #25364d 0%, #182436 100%);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+  box-shadow: 0 0 10px var(--nui-accent-dim);
+}
+
+/* PF2e Chat Tag Pills (Modifiers, Traits, Degree Badges) */
+body.nyahr-ui-active .chat-message .tags .tag,
+body.nyahr-ui-active .chat-message .flavor-text .tags .tag {
+  border-radius: var(--nui-radius-xs);
+  font-family: var(--nui-font-ui);
+}
+
+body.nyahr-ui-active .chat-message .tags .tag_transparent,
+body.nyahr-ui-active .chat-message .tags .tag.tag_transparent {
+  background: rgba(20, 30, 44, 0.85);
+  border: 1px solid var(--nui-border);
+  color: var(--nui-ink-secondary);
+}
+
+/* ---- 4. Chat Input Area, Roll Mode Controls, Character Selector & Polyglot ---- */
+body.nyahr-ui-active #chat .chat-form {
+  background: linear-gradient(180deg, #0d141e 0%, #080d14 100%);
+  border-top: 1px solid var(--nui-border-strong);
+  padding: 6px;
+  gap: 5px;
+}
+
+body.nyahr-ui-active #chat .chat-controls,
+body.nyahr-ui-active #chat .roll-type-select,
+body.nyahr-ui-active #chat .polyglot-lang-select,
+body.nyahr-ui-active #chat #polyglot,
+body.nyahr-ui-active #chat .ccs-bar,
+body.nyahr-ui-active #chat .character-chat-selector {
+  background: transparent;
+  color: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active #chat #chat-message,
+body.nyahr-ui-active #chat textarea.chat-input,
+body.nyahr-ui-active #chat .chat-form textarea,
+body.nyahr-ui-active #chat .chat-form .prosemirror {
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-sm);
+  color: var(--nui-ink-bright);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+body.nyahr-ui-active #chat #chat-message:focus,
+body.nyahr-ui-active #chat .chat-form textarea:focus {
+  border-color: var(--nui-accent);
+  box-shadow: 0 0 0 1px var(--nui-accent-border), 0 0 12px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active #chat .chat-form .prosemirror menu {
+  background: #111824;
+  border-bottom: 1px solid var(--nui-border);
+}
+
+/* High-contrast floating Jump-to-Bottom button in dark chat log */
+body.nyahr-ui-active #interface #chat button.jump-to-bottom,
+body.nyahr-ui-active #chat button.jump-to-bottom,
+body.nyahr-ui-active .chat-sidebar button.jump-to-bottom,
+body.nyahr-ui-active button.jump-to-bottom {
+  --control-bg-color: rgba(20, 30, 44, 0.96);
+  --control-border-color: var(--nui-accent-border);
+  --control-icon-color: var(--nui-ink-bright);
+  --button-text-color: var(--nui-ink-bright);
+  background: linear-gradient(180deg, #1b283a 0%, #111926 100%);
+  border: 1px solid var(--nui-accent-border);
+  border-radius: var(--nui-radius-sm);
+  color: var(--nui-ink-bright);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.72), 0 0 10px var(--nui-accent-dim), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+body.nyahr-ui-active #interface #chat button.jump-to-bottom i,
+body.nyahr-ui-active #chat button.jump-to-bottom i,
+body.nyahr-ui-active button.jump-to-bottom i {
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active #interface #chat button.jump-to-bottom:hover,
+body.nyahr-ui-active #chat button.jump-to-bottom:hover,
+body.nyahr-ui-active .chat-sidebar button.jump-to-bottom:hover,
+body.nyahr-ui-active button.jump-to-bottom:hover {
+  --control-border-color: var(--nui-accent);
+  --control-icon-color: #ffffff;
+  background: linear-gradient(180deg, #253852 0%, #172436 100%);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.80), 0 0 14px var(--nui-accent-glow);
+}
+
+/* ---- 5. Combat Tracker & All Directories (Sidebar + Popout Compendium Packs) ---- */
+body.nyahr-ui-active .directory .directory-header {
+  border-bottom: 1px solid var(--nui-border);
+  padding-bottom: 6px;
+}
+
+body.nyahr-ui-active .directory .header-actions button {
+  background: linear-gradient(180deg, #1b2738 0%, #121b28 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+body.nyahr-ui-active .directory .header-actions button:hover {
+  border-color: var(--nui-accent);
+  box-shadow: 0 0 10px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active .directory .directory-list .directory-item {
+  border-color: var(--nui-border-subtle);
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+body.nyahr-ui-active .directory .directory-list .directory-item.entry:hover {
+  background: rgba(56, 189, 248, 0.10);
+}
+
+body.nyahr-ui-active .directory .directory-list .directory-item.entry .entry-name,
+body.nyahr-ui-active .directory .directory-list .directory-item.entry a {
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .directory .directory-list li.folder > .folder-header {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--sidebar-folder-color, var(--folder-color, #1d2a3d)) 28%, #0c121c) 0%,
+    color-mix(in srgb, var(--sidebar-folder-color, var(--folder-color, #151f2e)) 16%, #0a0f18) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--sidebar-folder-color, var(--folder-color, #394e6a)) 42%, #27364a);
+  border-left: 3px solid var(--sidebar-folder-color, var(--folder-color, var(--nui-brass)));
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+}
+
+/* Dark-mode contrast guard for bright custom user folder colors (overrides inline background-color cleanly) */
+body.nyahr-ui-active .directory .directory-list li.folder > .folder-header,
+body.nyahr-ui-active .directory .directory-list .folder > .folder-header {
+  background-color: color-mix(in srgb, var(--sidebar-folder-color, var(--folder-color, #1d2a3d)) 26%, #0c121c) !important;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--sidebar-folder-color, var(--folder-color, #1d2a3d)) 28%, #0c121c) 0%,
+    color-mix(in srgb, var(--sidebar-folder-color, var(--folder-color, #151f2e)) 16%, #0a0f18) 100%
+  ) !important;
+  border-color: color-mix(in srgb, var(--sidebar-folder-color, var(--folder-color, #394e6a)) 42%, #27364a);
+  border-left: 3px solid var(--sidebar-folder-color, var(--folder-color, var(--nui-brass)));
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .directory .directory-list li.folder > .folder-header .folder-name,
+body.nyahr-ui-active .directory .directory-list li.folder > .folder-header h3 {
+  color: var(--nui-ink-bright);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+}
+
+body.nyahr-ui-active .directory .directory-list li.folder > .folder-header .folder-name,
+body.nyahr-ui-active .directory .directory-list li.folder > .folder-header h3,
+body.nyahr-ui-active .directory .directory-list li.folder > .folder-header i,
+body.nyahr-ui-active .directory .directory-list li.folder > .folder-header a,
+body.nyahr-ui-active .directory .directory-list li.folder > .folder-header button {
+  color: var(--nui-ink-bright);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+body.nyahr-ui-active .directory .directory-list li.folder > .subdirectory {
+  border-left: 3px solid color-mix(in srgb, var(--sidebar-folder-color, var(--folder-color, #394e6a)) 60%, #1c2635);
+}
+
+/* Compendium Pack Banner Cards — dark tactical scrim & readable footer pill */
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium {
+  background: linear-gradient(100deg, var(--nui-bg-deep) 0%, var(--nui-bg-elevated) 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-accent-border);
+  border-radius: var(--nui-radius-sm);
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium:hover {
+  border-color: var(--nui-accent);
+  border-left-color: var(--nui-accent-bright);
+  box-shadow: 0 0 0 1px var(--nui-accent-dim), 0 4px 14px rgba(0, 0, 0, 0.58);
+}
+
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium img.compendium-banner {
+  opacity: 0.36;
+  filter: saturate(0.85) brightness(0.74);
+  transition: opacity 0.14s ease, filter 0.14s ease;
+}
+
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium:hover img.compendium-banner {
+  opacity: 0.48;
+  filter: saturate(0.95) brightness(0.84);
+}
+
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium .compendium-name,
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium .compendium-name strong,
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium .compendium-name i,
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium .status-icons,
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium .status-icons i {
+  color: var(--nui-ink-bright);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.94), 0 0 10px rgba(0, 0, 0, 0.65);
+}
+
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium:hover .compendium-name,
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium:hover .compendium-name strong {
+  color: var(--nui-accent-bright);
+}
+
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium .compendium-footer {
+  background: rgba(7, 11, 17, 0.84);
+  border-top: 1px solid var(--nui-border-subtle);
+  border-right: 1px solid var(--nui-border-subtle);
+  border-top-right-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium .compendium-footer .source {
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .directory .directory-list .directory-item.entry.compendium .compendium-footer i {
+  color: var(--nui-brass-bright);
+}
+
+/* Combat Tracker Active Turn Highlight */
+body.nyahr-ui-active #combat .combat-tracker-header {
+  background: linear-gradient(180deg, #121b28 0%, #0c121b 100%);
+  border-bottom: 1px solid var(--nui-border-strong);
+}
+
+body.nyahr-ui-active #combat .combat-tracker .combatant {
+  background: rgba(15, 22, 32, 0.85);
+  border: 1px solid var(--nui-border-subtle);
+  border-radius: var(--nui-radius-xs);
+  margin: 3px 6px;
+  padding: 4px 6px;
+}
+
+body.nyahr-ui-active #combat .combat-tracker .combatant.active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--nui-accent) 22%, #0f1824) 0%, #121c29 100%);
+  border-color: var(--nui-accent);
+  border-left: 3px solid var(--nui-accent);
+  box-shadow: 0 0 14px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active #combat .combat-tracker .combatant .token-initiative {
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--nui-brass-bright);
+  font-weight: 700;
+}
+
+body.nyahr-ui-active #combat .combat-tracker .combatant.defeated {
+  opacity: 0.48;
+  filter: grayscale(0.7);
+}

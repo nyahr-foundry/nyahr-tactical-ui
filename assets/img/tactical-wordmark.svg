@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" width="360" height="88" role="img" aria-label="NYAHR Tactical UI">
+  <defs>
+    <linearGradient id="nyahrWordGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e4ecf6" />
+      <stop offset="55%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#f2c56b" />
+    </linearGradient>
+    <linearGradient id="nyahrRuleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="25%" stop-color="#38bdf8" stop-opacity="0.95" />
+      <stop offset="75%" stop-color="#e0a43b" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#e0a43b" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.82">
+    <path d="M 16 14 L 8 14 L 8 28" />
+    <path d="M 344 14 L 352 14 L 352 28" />
+    <path d="M 16 74 L 8 74 L 8 60" />
+    <path d="M 344 74 L 352 74 L 352 60" />
+  </g>
+  <g transform="translate(36, 44)" fill="none" stroke-linecap="round">
+    <circle cx="0" cy="0" r="16" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="14 6" opacity="0.88" />
+    <circle cx="0" cy="0" r="9.5" stroke="#e0a43b" stroke-width="1.4" opacity="0.9" />
+    <path d="M 0 -20 L 0 -12 M 0 12 L 0 20 M -20 0 L -12 0 M 12 0 L 20 0" stroke="#7dd3fc" stroke-width="1.5" />
+    <polygon points="0,-5 4,0 0,5 -4,0" fill="#f2c56b" />
+  </g>
+  <text x="68" y="45" fill="url(#nyahrWordGrad)" font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', system-ui, sans-serif" font-size="30" font-weight="800" letter-spacing="5">NYAHR</text>
+  <rect x="68" y="52" width="268" height="1.8" fill="url(#nyahrRuleGrad)" />
+  <text x="70" y="68" fill="#9fb0c5" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="4.2">TACTICAL INTERFACE // V14</text>
+</svg>

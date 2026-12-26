@@ -1,0 +1,2784 @@
+/* ==========================================================================
+ * NYAHR Tactical UI — 12-tactical-hud-xcom.css
+ * Dark Tactical HUD Styles (All 6 Original Dark Presets):
+ *   1. Built-in PF2e World Clock Time Tracker (#nyahr-hud-time)
+ *   2. Built-in Token Hover Distance & Semantic Health Status (#nyahr-hud-token-intel)
+ *   3. Tactical Target Lock Reticle + Hit-Odds Callout (#nyahr-xcom-overlay)
+ * Strictly zero infinite animations, zero backdrop-filter blur lag on pan.
+ * ========================================================================== */
+
+/* ==========================================================================
+ * 1. PF2e Built-in World Clock Pill (#nyahr-hud-time)
+ * ========================================================================== */
+
+.nyahr-hud-time {
+  position: fixed;
+  z-index: 64;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 264px;
+  max-width: 344px;
+  padding: 6px 9px;
+  border-radius: var(--nui-radius-sm, 4px);
+  background: rgba(11, 16, 24, 0.86);
+  border: 1px solid var(--nui-border-strong, rgba(130, 155, 190, 0.34));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--nui-ink-primary, #e4ecf6);
+  font-family: var(--nui-font-ui, sans-serif);
+  user-select: none;
+  pointer-events: auto;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nyahr-hud-time:hover {
+  background: rgba(11, 16, 24, 0.94);
+}
+
+.nyahr-hud-time::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--nui-accent, #38bdf8);
+  border-radius: 2px;
+}
+
+.nyahr-hud-time.is-dragging {
+  cursor: grabbing;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.68), 0 0 0 1px var(--nui-accent, #38bdf8);
+}
+
+.nyahr-hud-time__main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nyahr-hud-time__grip,
+.nyahr-hud-time__toggle,
+.nyahr-hud-time__readout {
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.nyahr-hud-time__grip {
+  width: 16px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nui-ink-muted, #8a9bb2);
+  cursor: grab;
+  flex: 0 0 16px;
+}
+
+.nyahr-hud-time__grip:hover {
+  color: var(--nui-ink-bright, #ffffff);
+}
+
+.nyahr-hud-time__readout {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  padding: 2px 4px;
+  border-radius: 3px;
+  transition: background-color 0.12s ease;
+}
+
+.nyahr-hud-time__readout:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nyahr-hud-time__phase-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--nui-brass-bright, #f4c872);
+  flex: 0 0 auto;
+}
+
+.nyahr-hud-time[data-phase="night"] .nyahr-hud-time__phase-icon {
+  color: var(--nui-accent-bright, #7dd3fc);
+}
+
+.nyahr-hud-time[data-phase="dusk"] .nyahr-hud-time__phase-icon {
+  color: #fb923c;
+}
+
+.nyahr-hud-time__clock {
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--nui-ink-bright, #ffffff);
+  flex: 0 0 auto;
+}
+
+.nyahr-hud-time__date {
+  font-size: 11px;
+  color: var(--nui-ink-secondary, #b2c2d6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nyahr-hud-time__toggle {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  color: var(--nui-ink-secondary, #b2c2d6);
+  flex: 0 0 22px;
+  transition: transform 0.14s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.nyahr-hud-time__toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--nui-ink-bright, #ffffff);
+}
+
+.nyahr-hud-time.is-expanded .nyahr-hud-time__toggle i {
+  transform: rotate(180deg);
+}
+
+.nyahr-hud-time__drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 5px;
+  border-top: 1px solid var(--nui-border, rgba(130, 155, 190, 0.22));
+}
+
+.nyahr-hud-time__drawer[hidden] {
+  display: none;
+}
+
+.nyahr-hud-time__steps,
+.nyahr-hud-time__jumps {
+  display: grid;
+  gap: 4px;
+}
+
+.nyahr-hud-time__steps {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.nyahr-hud-time__jumps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.nyahr-hud-time__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 24px;
+  min-height: 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1px solid var(--nui-border, rgba(130, 155, 190, 0.24));
+  background: var(--nui-bg-elevated, #152030);
+  color: var(--nui-ink-primary, #e4ecf6);
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.nyahr-hud-time__btn:hover {
+  background: var(--nui-accent-dim, rgba(56, 189, 248, 0.22));
+  border-color: var(--nui-accent-border, rgba(56, 189, 248, 0.6));
+  color: #ffffff;
+}
+
+.nyahr-hud-time__btn--jump {
+  font-family: var(--nui-font-ui, sans-serif);
+}
+
+/* ==========================================================================
+ * 2. Token Hover Distance & Health Status Intel Pill (#nyahr-hud-token-intel)
+ * ========================================================================== */
+
+.nyahr-hud-token-intel {
+  position: fixed;
+  z-index: 62;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(10, 14, 22, 0.86);
+  border: 1px solid var(--nui-border-strong, rgba(130, 155, 190, 0.36));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.46);
+  color: var(--nui-ink-bright, #f3f7fc);
+  font-family: var(--nui-font-ui, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.nyahr-hud-token-intel[hidden] {
+  display: none;
+}
+
+.nyahr-ti-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nyahr-ti-chip--dist {
+  font-family: var(--nui-font-mono, monospace);
+  color: var(--nui-accent-bright, #7dd3fc);
+}
+
+.nyahr-ti-chip--dist i {
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.nyahr-ti-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 7px;
+  background: #34d399;
+}
+
+.nyahr-ti-hp-num {
+  font-style: normal;
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 10px;
+  color: var(--nui-ink-secondary, #b2c2d6);
+}
+
+.nyahr-ti-hp-temp {
+  font-style: normal;
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 10px;
+  color: #7dd3fc;
+}
+
+/* 6-Tier Semantic Health Colors */
+.nyahr-ti-tier--unharmed { color: #6ee7b7; }
+.nyahr-ti-tier--unharmed .nyahr-ti-dot { background: #34d399; }
+.nyahr-ti-tier--scratched { color: #bef264; }
+.nyahr-ti-tier--scratched .nyahr-ti-dot { background: #a3e635; }
+.nyahr-ti-tier--wounded { color: #fde047; }
+.nyahr-ti-tier--wounded .nyahr-ti-dot { background: #facc15; }
+.nyahr-ti-tier--bloodied { color: #fdba74; }
+.nyahr-ti-tier--bloodied .nyahr-ti-dot { background: #fb923c; }
+.nyahr-ti-tier--critical { color: #fca5a5; }
+.nyahr-ti-tier--critical .nyahr-ti-dot { background: #ef4444; }
+.nyahr-ti-tier--dead { color: #9ca3af; }
+.nyahr-ti-tier--dead .nyahr-ti-dot { background: #6b7280; }
+
+/* ==========================================================================
+ * 3. Tactical Target Lock Overlay (#nyahr-xcom-overlay)
+ * ========================================================================== */
+
+@keyframes nyahrXcomLockIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-6px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes nyahrXcomLockInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(6px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes nyahrXcomRingSnap {
+  0% {
+    opacity: 0;
+    transform: scale(1.24) rotate(-22deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes nyahrXcomBracketCinch {
+  0% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes nyahrXcomBeamDraw {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes nyahrXcomHeaderSweep {
+  0% {
+    transform: translateX(-120%) skewX(-24deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.nyahr-xcom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 66;
+  pointer-events: none;
+}
+
+.nyahr-xcom-overlay[hidden],
+.nyahr-xcom-overlay.is-offscreen {
+  display: none;
+}
+
+.nyahr-xcom-svg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+
+.nyahr-xcom-ring-glow {
+  fill: none;
+  stroke: var(--nui-accent, #38bdf8);
+  stroke-width: 5.5;
+  opacity: 0.22;
+}
+
+.nyahr-xcom-ring-outer {
+  fill: none;
+  stroke: var(--nui-accent-bright, #7dd3fc);
+  stroke-width: 1.6;
+  opacity: 0.88;
+}
+
+.nyahr-xcom-ring-inner {
+  fill: none;
+  stroke: var(--nui-brass-bright, #f4c872);
+  stroke-width: 1.1;
+  opacity: 0.52;
+}
+
+.nyahr-xcom-bracket-glow {
+  fill: none;
+  stroke: var(--nui-accent, #38bdf8);
+  stroke-width: 5.5;
+  opacity: 0.22;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.nyahr-xcom-bracket {
+  fill: none;
+  stroke: var(--nui-accent-bright, #7dd3fc);
+  stroke-width: 2.3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.nyahr-xcom-tick {
+  stroke: var(--nui-brass-bright, #f4c872);
+  stroke-width: 1.6;
+  opacity: 0.9;
+}
+
+.nyahr-xcom-reticle-tag {
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  fill: var(--nui-accent-bright, #7dd3fc);
+  paint-order: stroke;
+  stroke: rgba(7, 11, 18, 0.88);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.nyahr-xcom-line-glow {
+  fill: none;
+  stroke: var(--nui-accent, #38bdf8);
+  stroke-width: 5;
+  opacity: 0.24;
+  stroke-linejoin: miter;
+}
+
+.nyahr-xcom-line {
+  fill: none;
+  stroke: var(--nui-accent-bright, #7dd3fc);
+  stroke-width: 1.8;
+  stroke-linejoin: miter;
+}
+
+.nyahr-xcom-line-sub {
+  fill: none;
+  stroke: var(--nui-brass-bright, #f4c872);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  opacity: 0.65;
+  stroke-linejoin: miter;
+}
+
+.nyahr-xcom-diamond {
+  fill: var(--nui-brass-bright, #f4c872);
+  stroke: rgba(8, 12, 18, 0.92);
+  stroke-width: 1.2;
+}
+
+.nyahr-xcom-chevron {
+  fill: none;
+  stroke: var(--nui-accent-bright, #7dd3fc);
+  stroke-width: 1.8;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.nyahr-xcom-overlay.is-locked .nyahr-xcom-ring-group {
+  animation: nyahrXcomRingSnap 0.30s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+.nyahr-xcom-overlay.is-locked .nyahr-xcom-reticle {
+  animation: nyahrXcomBracketCinch 0.24s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+.nyahr-xcom-overlay.is-locked .nyahr-xcom-line,
+.nyahr-xcom-overlay.is-locked .nyahr-xcom-line-glow {
+  stroke-dasharray: 100;
+  animation: nyahrXcomBeamDraw 0.26s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+/* Floating Translucent Holographic Tactical Callout Card */
+.nyahr-xcom-card {
+  position: fixed;
+  width: 312px;
+  max-height: min(460px, calc(100vh - 110px));
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  border-radius: 3px;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  background:
+    linear-gradient(180deg, rgba(12, 19, 30, 0.86) 0%, rgba(8, 12, 20, 0.82) 100%);
+  border: 1px solid var(--nui-accent-border, rgba(56, 189, 248, 0.56));
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.54),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 18px var(--nui-accent-dim, rgba(56, 189, 248, 0.08));
+  color: var(--nui-ink-primary, #e4ecf6);
+  font-family: var(--nui-font-ui, sans-serif);
+  overflow: hidden;
+  user-select: none;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nyahr-xcom-card:hover {
+  background:
+    linear-gradient(180deg, rgba(13, 21, 33, 0.94) 0%, rgba(9, 14, 23, 0.92) 100%);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.64),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 22px var(--nui-accent-dim, rgba(56, 189, 248, 0.12));
+}
+
+.nyahr-xcom-overlay.is-locked .nyahr-xcom-card {
+  animation: nyahrXcomLockIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+.nyahr-xcom-overlay.is-locked .nyahr-xcom-card[data-side="left"] {
+  animation: nyahrXcomLockInLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+body.nyahr-ui-motion-off .nyahr-xcom-overlay.is-locked .nyahr-xcom-card,
+body.nyahr-ui-motion-off .nyahr-xcom-overlay.is-locked .nyahr-xcom-ring-group,
+body.nyahr-ui-motion-off .nyahr-xcom-overlay.is-locked .nyahr-xcom-reticle,
+body.nyahr-ui-motion-off .nyahr-xcom-overlay.is-locked .nyahr-xcom-line,
+body.nyahr-ui-motion-off .nyahr-xcom-overlay.is-locked .nyahr-xcom-line-glow,
+body.nyahr-ui-motion-off .nyahr-xcom-overlay.is-locked .nyahr-xcom-head::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nyahr-xcom-overlay.is-locked .nyahr-xcom-card,
+  .nyahr-xcom-overlay.is-locked .nyahr-xcom-ring-group,
+  .nyahr-xcom-overlay.is-locked .nyahr-xcom-reticle,
+  .nyahr-xcom-overlay.is-locked .nyahr-xcom-line,
+  .nyahr-xcom-overlay.is-locked .nyahr-xcom-line-glow,
+  .nyahr-xcom-overlay.is-locked .nyahr-xcom-head::after {
+    animation: none;
+  }
+}
+
+.nyahr-xcom-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 10px;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--nui-accent-bright, #7dd3fc) 0%, var(--nui-brass-bright, #f4c872) 62%, transparent 100%);
+  pointer-events: none;
+}
+
+.nyahr-xcom-head {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px 7px;
+  background: linear-gradient(135deg, rgba(22, 34, 52, 0.84) 0%, rgba(12, 19, 30, 0.72) 100%);
+  border-bottom: 1px solid var(--nui-border, rgba(130, 155, 190, 0.26));
+}
+
+.nyahr-xcom-head::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 36%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.nyahr-xcom-overlay.is-locked .nyahr-xcom-head::after {
+  animation: nyahrXcomHeaderSweep 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s 1 both;
+}
+
+.nyahr-xcom-head-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nyahr-xcom-kicker {
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--nui-accent-bright, #7dd3fc);
+}
+
+.nyahr-xcom-mode-chip {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 9.5px;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.nyahr-xcom-mode-chip.is-exact {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+}
+
+.nyahr-xcom-close {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--nui-ink-secondary, #b2c2d6);
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.nyahr-xcom-close:hover {
+  background: rgba(239, 68, 68, 0.22);
+  color: #ffffff;
+}
+
+.nyahr-xcom-target-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nyahr-xcom-target-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--nui-ink-bright, #ffffff);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nyahr-xcom-attacker {
+  font-size: 10px;
+  color: var(--nui-ink-secondary, #b2c2d6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 112px;
+}
+
+.nyahr-xcom-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.nyahr-xcom-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--nui-ink-primary, #e4ecf6);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.nyahr-xcom-meta--dist {
+  font-family: var(--nui-font-mono, monospace);
+  color: var(--nui-accent-bright, #7dd3fc);
+}
+
+.nyahr-xcom-meta--warn {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.nyahr-xcom-meta--tag {
+  background: rgba(52, 211, 153, 0.15);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #a7f3d0;
+}
+
+.nyahr-xcom-map-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.nyahr-xcom-map-btn {
+  height: 24px;
+  min-height: 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1px solid var(--nui-border, rgba(130, 155, 190, 0.24));
+  background: var(--nui-bg-input, #0b111b);
+  color: var(--nui-ink-secondary, #b2c2d6);
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.nyahr-xcom-map-btn:hover {
+  border-color: var(--nui-accent-border, rgba(56, 189, 248, 0.55));
+  color: #ffffff;
+}
+
+.nyahr-xcom-map-btn.is-active {
+  background: var(--nui-accent-dim, rgba(56, 189, 248, 0.24));
+  border-color: var(--nui-accent, #38bdf8);
+  color: #ffffff;
+}
+
+.nyahr-xcom-body {
+  overflow-y: auto;
+  padding: 6px 8px 8px;
+  scrollbar-width: thin;
+}
+
+.nyahr-xcom-empty {
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--nui-ink-secondary, #b2c2d6);
+}
+
+.nyahr-xcom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nyahr-xcom-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: auto !important;
+  min-height: 54px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 7px 8px 7px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--nui-border, rgba(130, 155, 190, 0.24));
+  border-left: 2.5px solid var(--nui-accent-border, rgba(56, 189, 248, 0.5));
+  background: rgba(18, 28, 42, 0.78);
+  color: inherit;
+  text-align: left;
+  line-height: 1.3;
+  white-space: normal;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+}
+
+.nyahr-xcom-row:hover {
+  background: rgba(28, 44, 66, 0.92);
+  border-color: var(--nui-accent, #38bdf8);
+  border-left-color: var(--nui-brass-bright, #f4c872);
+  transform: translateX(2px);
+}
+
+.nyahr-xcom-row.is-oor {
+  opacity: 0.72;
+}
+
+.nyahr-xcom-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  object-fit: cover;
+  flex: 0 0 28px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.nyahr-xcom-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nyahr-xcom-title-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.nyahr-xcom-kind {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+.nyahr-xcom-kind--strike {
+  background: rgba(244, 200, 114, 0.18);
+  color: var(--nui-brass-bright, #f4c872);
+  border: 1px solid rgba(244, 200, 114, 0.38);
+}
+
+.nyahr-xcom-kind--spell {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+}
+
+.nyahr-xcom-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nui-ink-bright, #ffffff);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nyahr-xcom-sub-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--nui-ink-secondary, #b2c2d6);
+}
+
+.nyahr-xcom-badge {
+  padding: 0 4px;
+  border-radius: 2px;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.nyahr-xcom-badge--oor {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.nyahr-xcom-badge--pen {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+}
+
+.nyahr-xcom-gm-pl {
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 9.5px;
+  color: var(--nui-ink-secondary, #b2c2d6);
+}
+
+.nyahr-xcom-bar-track {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 20%),
+    rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.nyahr-xcom-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--nui-accent, #38bdf8);
+}
+
+.nyahr-xcom-bar-track.is-fuzzy .nyahr-xcom-bar-fill {
+  opacity: 0.85;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.65), inset -1px 0 0 rgba(255, 255, 255, 0.65);
+}
+
+.nyahr-xcom-odds {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 60px;
+}
+
+.nyahr-xcom-pct {
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 14.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.nyahr-xcom-crit {
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--nui-brass-bright, #f4c872);
+  margin-top: 2px;
+}
+
+/* Confidence Color Coding (Dark Themes) */
+.nyahr-xcom-row--high .nyahr-xcom-pct { color: #6ee7b7; }
+.nyahr-xcom-row--high .nyahr-xcom-bar-fill { background: linear-gradient(90deg, #10b981, #34d399); }
+.nyahr-xcom-row--mid .nyahr-xcom-pct { color: #fde047; }
+.nyahr-xcom-row--mid .nyahr-xcom-bar-fill { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.nyahr-xcom-row--low .nyahr-xcom-pct { color: #fca5a5; }
+.nyahr-xcom-row--low .nyahr-xcom-bar-fill { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+/* ==========================================================================
+ * 5. Built-In Character Sheet Skill Proficiencies Budget Card (Dark Tactical)
+ * ========================================================================== */
+
+.nyahr-skill-budget {
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border-radius: var(--nui-radius-sm, 5px);
+  background: var(--nui-bg-panel, #131b26);
+  border: 1px solid var(--nui-border, #27364a);
+  border-left: 3px solid var(--nui-accent, #38bdf8);
+  color: var(--nui-ink-primary, #d5e2f0);
+  font-family: var(--nui-font-body, system-ui, sans-serif);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nyahr-skill-budget[data-state="over"] {
+  border-left-color: var(--nui-crimson, #ef4444);
+}
+
+.nyahr-skill-budget[data-state="ok"] {
+  border-left-color: var(--nui-emerald, #22c55e);
+}
+
+.nyahr-skill-budget[data-state="unspent"] {
+  border-left-color: var(--nui-brass, #e0a43b);
+}
+
+.nyahr-skill-budget__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nyahr-skill-budget__title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nyahr-skill-budget__icon {
+  color: var(--nui-accent-bright, #7dd3fc);
+  font-size: 13px;
+}
+
+.nyahr-skill-budget__title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--nui-ink-bright, #f3f7fc);
+  letter-spacing: 0.02em;
+}
+
+.nyahr-skill-budget__metrics {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.nyahr-skill-budget__ratio {
+  font-size: 12px;
+  font-family: var(--nui-font-mono, monospace);
+  color: var(--nui-ink-secondary, #9db2c9);
+}
+
+.nyahr-skill-budget__ratio strong {
+  color: var(--nui-ink-bright, #ffffff);
+  font-weight: 800;
+}
+
+.nyahr-skill-budget__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+
+.nyahr-skill-budget__badge--ok {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.42);
+  color: #86efac;
+}
+
+.nyahr-skill-budget__badge--unspent {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.46);
+  color: #fde68a;
+}
+
+.nyahr-skill-budget__badge--over {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+}
+
+.nyahr-skill-budget__badge--all-trained {
+  background: var(--nui-accent-dim, rgba(56, 189, 248, 0.18));
+  border-color: var(--nui-accent-border, rgba(56, 189, 248, 0.44));
+  color: var(--nui-accent-bright, #7dd3fc);
+}
+
+.nyahr-skill-budget__bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--nui-bg-input, #090e15);
+  border: 1px solid var(--nui-border-subtle, #1c2635);
+  overflow: hidden;
+}
+
+.nyahr-skill-budget__bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--nui-accent, #38bdf8);
+  transition: width 0.16s ease;
+}
+
+.nyahr-skill-budget[data-state="ok"] .nyahr-skill-budget__bar-fill {
+  background: var(--nui-emerald, #22c55e);
+}
+
+.nyahr-skill-budget[data-state="unspent"] .nyahr-skill-budget__bar-fill {
+  background: var(--nui-brass, #e0a43b);
+}
+
+.nyahr-skill-budget[data-state="over"] .nyahr-skill-budget__bar-fill {
+  background: var(--nui-crimson, #ef4444);
+}
+
+.nyahr-skill-budget__alert {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.42);
+  color: #fecaca;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.nyahr-skill-budget__alert strong {
+  color: #ffffff;
+}
+
+.nyahr-skill-budget__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.nyahr-skill-budget__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--nui-bg-elevated, #182230);
+  border: 1px solid var(--nui-border-subtle, #1c2635);
+  color: var(--nui-ink-secondary, #a8bdd4);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.nyahr-skill-budget__chip strong {
+  color: var(--nui-ink-bright, #f3f7fc);
+  font-weight: 700;
+}
+
+.nyahr-skill-budget__note {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--nui-ink-secondary, #a8bdd4);
+  line-height: 1.45;
+}
+
+.nyahr-skill-budget__details {
+  font-size: 11px;
+  color: var(--nui-ink-muted, #8297b0);
+  border-top: 1px dashed var(--nui-border-subtle, #1c2635);
+  padding-top: 5px;
+}
+
+.nyahr-skill-budget__details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--nui-ink-secondary, #a8bdd4);
+  user-select: none;
+}
+
+.nyahr-skill-budget__details > p {
+  margin: 4px 0 0;
+  line-height: 1.45;
+  color: var(--nui-ink-secondary, #a8bdd4);
+}
+
+/* ==========================================================================
+ * 6. Unified Chat Tactical Dock (#nyahr-chat-tactical-dock) — Dark Tactical
+ * ========================================================================== */
+
+.nyahr-chat-dock {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 6px 6px 4px;
+  padding: 6px 7px;
+  border-radius: var(--nui-radius-sm, 6px);
+  background: var(--nui-bg-panel, #131b26);
+  border: 1px solid var(--nui-border, #27364a);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+}
+
+.nyahr-chat-dock__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 22px;
+}
+
+.nyahr-chat-dock__top.is-compact-only {
+  justify-content: flex-end;
+  min-height: 18px;
+}
+
+.nyahr-chat-dock__slot {
+  width: 100%;
+  min-width: 0;
+}
+
+.nyahr-chat-dock__slot--brand {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+}
+
+.nyahr-chat-dock__collapse {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--nui-border, #27364a);
+  background: var(--nui-bg-elevated, #182230);
+  color: var(--nui-ink-secondary, #a8bdd4);
+  cursor: pointer;
+}
+
+.nyahr-chat-dock__collapse:hover {
+  border-color: var(--nui-accent, #38bdf8);
+  color: var(--nui-ink-bright, #ffffff);
+}
+
+.nyahr-chat-dock__body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Chat-docked PF2e World Clock */
+.nyahr-hud-time.is-chat-docked {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  z-index: auto !important;
+}
+
+/* Suppress floating accent pseudo-bars when docked inside the chat header card */
+.nyahr-hud-time.is-chat-docked::before {
+  display: none !important;
+  content: none !important;
+}
+
+.nyahr-hud-time.is-chat-docked .nyahr-hud-time__grip {
+  display: none !important;
+}
+
+.nyahr-hud-time.is-chat-docked .nyahr-hud-time__steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ==========================================================================
+ * 7. Full-Canvas Immersion Auto-Hide Chrome (body.nyahr-auto-hide)
+ * ========================================================================== */
+
+body.nyahr-ui-active.nyahr-auto-hide #scene-controls,
+body.nyahr-ui-active.nyahr-auto-hide #scene-navigation,
+body.nyahr-ui-active.nyahr-auto-hide #players,
+body.nyahr-ui-active.nyahr-auto-hide #hotbar,
+body.nyahr-ui-active.nyahr-auto-hide #sidebar,
+body.nyahr-ui-active.nyahr-auto-hide #chat-notifications,
+body.nyahr-ui-active.nyahr-auto-hide #effects-panel,
+body.nyahr-ui-active.nyahr-auto-hide #nyahr-holo-minimap-hud,
+body.nyahr-ui-active.nyahr-auto-hide #ui-top,
+body.nyahr-ui-active.nyahr-auto-hide #nyahr-hud-time:not(.is-chat-docked) {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease !important;
+  will-change: transform, opacity;
+}
+
+/* Collapsed Idle States (Pure Full-Canvas View) */
+body.nyahr-ui-active.nyahr-auto-hide:not(.nyahr-reveal-left) #scene-controls,
+body.nyahr-ui-active.nyahr-auto-hide:not(.nyahr-reveal-left) #scene-navigation {
+  transform: translate3d(-115%, 0, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.nyahr-ui-active.nyahr-auto-hide:not(.nyahr-reveal-bottom-left) #players {
+  transform: translate3d(-115%, 0, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.nyahr-ui-active.nyahr-auto-hide:not(.nyahr-reveal-bottom) #hotbar {
+  transform: translate3d(0, 125%, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.nyahr-ui-active.nyahr-auto-hide:not(.nyahr-reveal-right) #sidebar,
+body.nyahr-ui-active.nyahr-auto-hide:not(.nyahr-reveal-right) #chat-notifications,
+body.nyahr-ui-active.nyahr-auto-hide:not(.nyahr-reveal-right) #effects-panel,
+body.nyahr-ui-active.nyahr-auto-hide:not(.nyahr-reveal-right) #nyahr-holo-minimap-hud {
+  transform: translate3d(115%, 0, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.nyahr-ui-active.nyahr-auto-hide:not(.nyahr-reveal-top) #ui-top,
+body.nyahr-ui-active.nyahr-auto-hide:not(.nyahr-reveal-top) #nyahr-hud-time:not(.is-chat-docked) {
+  transform: translate3d(0, -135%, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Subtle Translucent Edge Indicator Cues (Zero-Clutter Visual Hints) */
+.nyahr-autohide-edges {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 65;
+}
+
+.nyahr-edge-cue {
+  position: fixed;
+  border-radius: 999px;
+  background: var(--nui-accent, #38bdf8);
+  opacity: 0.42;
+  transition: opacity 160ms ease;
+}
+
+.nyahr-edge-cue--left {
+  left: 2px;
+  top: 42%;
+  width: 3px;
+  height: 64px;
+}
+
+.nyahr-edge-cue--bottom-left {
+  left: 2px;
+  bottom: 22px;
+  width: 3px;
+  height: 36px;
+}
+
+.nyahr-edge-cue--bottom {
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 3px;
+}
+
+.nyahr-edge-cue--right {
+  right: 2px;
+  top: 45%;
+  width: 3px;
+  height: 64px;
+}
+
+body.nyahr-reveal-left .nyahr-edge-cue--left,
+body.nyahr-reveal-bottom-left .nyahr-edge-cue--bottom-left,
+body.nyahr-reveal-bottom .nyahr-edge-cue--bottom,
+body.nyahr-reveal-right .nyahr-edge-cue--right {
+  opacity: 0;
+}
+
+/* ==========================================================================
+ * 8. Integrated Right-Side Progress Clocks & Counters Drawer (#nyahr-hud-clocks)
+ * ========================================================================== */
+
+.nyahr-clocks-drawer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--nui-border, #27364a);
+  background: var(--nui-bg-elevated, #15202e);
+  box-sizing: border-box;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.nyahr-clocks-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 26px;
+  padding: 4px 8px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--nui-ink-primary, #dce8f5);
+  font-family: var(--nui-font-ui, sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.nyahr-clocks-drawer__header:hover {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--nui-ink-bright, #ffffff);
+}
+
+.nyahr-clocks-drawer__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nyahr-clocks-drawer__title i {
+  color: var(--nui-accent-bright, #7dd3fc);
+  font-size: 11px;
+}
+
+.nyahr-clocks-drawer__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.nyahr-clocks-drawer__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--nui-accent-dim, rgba(56, 189, 248, 0.18));
+  border: 1px solid var(--nui-accent-border, rgba(56, 189, 248, 0.4));
+  color: var(--nui-ink-bright, #ffffff);
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nyahr-clocks-drawer__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nui-ink-muted, #8a9bb2);
+  font-size: 10px;
+}
+
+.nyahr-clocks-drawer__body {
+  padding: 5px 6px 6px;
+  border-top: 1px solid var(--nui-border-subtle, rgba(130, 155, 190, 0.2));
+  max-height: 220px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* External global-progress-clocks (#clock-panel) cleanly docked inside drawer */
+#clock-panel.is-nyahr-docked {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+}
+
+#clock-panel.is-nyahr-docked .clock-display {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  align-items: stretch !important;
+  --vertical-offset: 0px !important;
+}
+
+#clock-panel.is-nyahr-docked .clock-list {
+  width: 100% !important;
+  max-height: 168px;
+  overflow-y: auto;
+  gap: 4px !important;
+  align-items: stretch !important;
+}
+
+#clock-panel.is-nyahr-docked .clock-entry {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+#clock-panel.is-nyahr-docked .main-controls {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px !important;
+  width: 100% !important;
+  margin-top: 5px !important;
+}
+
+#clock-panel.is-nyahr-docked .main-controls button.ui-control {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 3px 4px !important;
+  white-space: nowrap;
+}
+
+/* Built-in Native Clocks & Counters Cards */
+.nyahr-clk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nyahr-clk-empty {
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--nui-ink-muted, #8a9bb2);
+}
+
+.nyahr-clk-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--nui-border, #2a3a50);
+  border-left: 3px solid var(--nyahr-clk-color, var(--nui-accent, #38bdf8));
+  background: rgba(11, 16, 24, 0.72);
+  color: var(--nui-ink-primary, #e4ecf6);
+}
+
+.nyahr-clk-entry__info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nyahr-clk-entry__name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--nui-ink-bright, #ffffff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nyahr-clk-entry__priv {
+  font-size: 10px;
+  color: var(--nui-ink-muted, #8a9bb2);
+  flex: 0 0 auto;
+}
+
+.nyahr-clk-entry__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.nyahr-clk-points {
+  min-width: 28px;
+  height: 22px;
+  padding: 0 6px;
+  margin: 0;
+  border-radius: 4px;
+  border: 1px solid var(--nyahr-clk-color, var(--nui-accent, #38bdf8));
+  background: rgba(9, 14, 21, 0.85);
+  color: var(--nui-ink-bright, #ffffff);
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nyahr-clk-tracker {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px;
+  margin: 0;
+  border-radius: 4px;
+  border: 1px solid var(--nui-border, #2a3a50);
+  background: rgba(9, 14, 21, 0.75);
+  cursor: pointer;
+}
+
+.nyahr-clk-pip {
+  width: 7px;
+  height: 12px;
+  border-radius: 2px;
+  background: rgba(140, 165, 195, 0.24);
+  border: 1px solid rgba(140, 165, 195, 0.35);
+}
+
+.nyahr-clk-pip.is-filled {
+  background: var(--nyahr-clk-color, var(--nui-accent, #38bdf8));
+  border-color: var(--nyahr-clk-color, var(--nui-accent, #38bdf8));
+}
+
+.nyahr-clk-wheel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.nyahr-clk-svg-bg {
+  fill: rgba(9, 14, 21, 0.85);
+}
+
+.nyahr-clk-svg-spoke {
+  stroke: rgba(210, 228, 245, 0.45);
+  stroke-width: 1;
+}
+
+.nyahr-clk-svg-ring {
+  stroke: var(--nyahr-clk-color, var(--nui-accent, #38bdf8));
+  stroke-width: 1.5;
+}
+
+.nyahr-clk-entry__tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nyahr-clk-icon-btn {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--nui-ink-muted, #8a9bb2);
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.nyahr-clk-icon-btn:hover {
+  border-color: var(--nui-accent-border, rgba(56, 189, 248, 0.45));
+  background: var(--nui-accent-dim, rgba(56, 189, 248, 0.14));
+  color: var(--nui-ink-bright, #ffffff);
+}
+
+.nyahr-clk-icon-btn.is-danger:hover {
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+.nyahr-clk-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.nyahr-clk-add-btn {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 4px;
+  margin: 0;
+  border-radius: 4px;
+  border: 1px solid var(--nui-border-strong, #334863);
+  background: rgba(16, 24, 36, 0.88);
+  color: var(--nui-ink-secondary, #b5c7dc);
+  font-family: var(--nui-font-ui, sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nyahr-clk-add-btn:hover {
+  border-color: var(--nui-accent, #38bdf8);
+  background: var(--nui-accent-dim, rgba(56, 189, 248, 0.2));
+  color: var(--nui-ink-bright, #ffffff);
+}
+
+.nyahr-clk-dialog .nyahr-clk-dialog__pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nyahr-clk-dialog .nyahr-clk-dialog__pair input {
+  width: 72px;
+}
+
+.nyahr-clk-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nyahr-clk-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.nyahr-clk-swatch span {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+ * 9. Left-Flank Live Chat Message Popout (#nyahr-chat-left-popout)
+ * ========================================================================== */
+
+.nyahr-chat-popout {
+  position: fixed;
+  right: var(--nyahr-popout-right, 360px);
+  bottom: 66px;
+  width: 312px;
+  max-width: calc(100vw - 380px);
+  max-height: 68vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  z-index: 68;
+  pointer-events: none;
+  transition: right 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nyahr-chat-popout.is-edge-docked {
+  max-width: min(320px, calc(100vw - 36px));
+}
+
+.nyahr-chat-popout__item {
+  position: relative;
+  pointer-events: auto;
+  list-style: none;
+  border-radius: 8px;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: nyahr-popout-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nyahr-chat-popout__item.is-leaving {
+  opacity: 0;
+  transform: translate3d(16px, 0, 0);
+  pointer-events: none;
+}
+
+@keyframes nyahr-popout-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nyahr-chat-popout__card.chat-message {
+  list-style: none;
+  margin: 0 !important;
+  max-height: 290px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 26px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 0 1px var(--nui-border-strong, rgba(130, 155, 190, 0.35)) !important;
+}
+
+.nyahr-chat-popout__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 4;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+  border: 1px solid var(--nui-border, #2b3c52);
+  background: rgba(11, 16, 24, 0.88);
+  color: var(--nui-ink-secondary, #a8bdd4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.nyahr-chat-popout__close:hover {
+  border-color: var(--nui-accent, #38bdf8);
+  background: var(--nui-accent-dim, rgba(56, 189, 248, 0.22));
+  color: #ffffff;
+}
+
+/* ==========================================================================
+ * 10. Tactical Multi-Layer Boss Bar HUD (#nyahr-boss-bar-stage)
+ * ========================================================================== */
+
+body.nyahr-bossbar-override-legacy #bossBar,
+body.nyahr-bossbar-override-legacy #pf2e-mmo-bossbar-overlay {
+  display: none !important;
+}
+
+.nyahr-raid-stage {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(720px, calc(100vw - 420px));
+  min-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 69;
+  pointer-events: none;
+  user-select: none;
+}
+
+.nyahr-raid-stage.is-multi {
+  gap: 8px;
+}
+
+.nyahr-raid-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  pointer-events: auto;
+  font-family: var(--nui-font-ui, "Noto Sans SC", sans-serif);
+}
+
+.nyahr-raid-card.is-gm-hidden {
+  opacity: 0.56;
+}
+
+.nyahr-raid-card.is-defeated {
+  filter: grayscale(0.72) contrast(0.9);
+}
+
+.nyahr-raid-card.is-hit {
+  animation: nyahr-raid-hit-shake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 1;
+}
+
+@keyframes nyahr-raid-hit-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-5px, 1px, 0); }
+  45% { transform: translate3d(4px, -1px, 0); }
+  70% { transform: translate3d(-3px, 1px, 0); }
+  88% { transform: translate3d(2px, 0, 0); }
+}
+
+/* Left Circular Crimson Medallion Portrait (True Pop-Out Break-Frame!) + Outlined "BATTLE BOSS" */
+.nyahr-raid-emblem {
+  position: relative;
+  flex: 0 0 76px;
+  width: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2px;
+  margin-right: -22px;
+  z-index: 5;
+}
+
+.nyahr-raid-portrait {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  overflow: visible;
+  touch-action: none;
+  user-select: none;
+}
+
+.nyahr-raid-portrait.is-gm-draggable {
+  cursor: grab;
+}
+
+.nyahr-raid-portrait.is-dragging {
+  cursor: grabbing !important;
+}
+
+.nyahr-raid-portrait__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: linear-gradient(160deg, #f3f7fc 0%, #c6d0df 55%, #8b96a8 100%);
+  box-shadow:
+    0 0 0 1.5px #1e2636,
+    0 4px 12px rgba(0, 0, 0, 0.62);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.nyahr-raid-portrait__dish {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #8a1a2a 0%, #2c0911 100%);
+  border: 2.5px solid #9e1b28;
+  box-sizing: border-box;
+}
+
+/* Exact Semi-Circle Lower Mask (r=27.5 at center 62,69) + Wide-Open Upper Pop-Out Window! */
+.nyahr-raid-portrait__stage {
+  position: absolute;
+  left: -31px;
+  top: -38px;
+  width: 124px;
+  height: 100px;
+  clip-path: circle(27.5px at 62px 69px);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nyahr-raid-portrait__stage.is-popout {
+  clip-path: path("M 0 0 H 124 V 69 H 89.5 A 27.5 27.5 0 0 1 34.5 69 H 0 Z");
+}
+
+.nyahr-raid-portrait__img {
+  position: absolute;
+  left: 62px;
+  top: 69px;
+  width: 64px;
+  height: 64px;
+  max-width: none !important;
+  max-height: none !important;
+  border: none !important;
+  object-fit: contain;
+  transform: translate(-50%, -50%) translate3d(var(--nyahr-px, 0px), var(--nyahr-py, -6px), 0) scale(var(--nyahr-ps, 1.22));
+  transform-origin: center center;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+.nyahr-raid-badge {
+  position: relative;
+  z-index: 6;
+  margin-top: -5px;
+  padding: 0 2px;
+  background: transparent;
+  border: none;
+  color: #ff453a;
+  font-size: 11px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow:
+    -1.5px -1.5px 0 #38070c,
+     1.5px -1.5px 0 #38070c,
+    -1.5px  1.5px 0 #38070c,
+     1.5px  1.5px 0 #38070c,
+     0      2px   4px rgba(0, 0, 0, 0.85);
+}
+
+/* Right Main Column */
+.nyahr-raid-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Row Above Silver Chassis: Left = Status Buff Pentagons/Shields, Right = Boss Name */
+.nyahr-raid-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 24px;
+  padding: 0 12px 3px 30px;
+}
+
+.nyahr-raid-buffs {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.nyahr-raid-buff {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  cursor: default;
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.72));
+}
+
+.nyahr-raid-buff__frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 2px;
+  box-sizing: border-box;
+  transform: skewX(-10deg);
+}
+
+/* Buffs = Upward Pentagon; Conditions/Debuffs = Downward Shield */
+.nyahr-raid-buff--effect .nyahr-raid-buff__frame {
+  background: linear-gradient(180deg, #eaf1f8 0%, #c0cad6 100%);
+  clip-path: polygon(50% 0%, 100% 24%, 100% 100%, 0% 100%, 0% 24%);
+}
+
+.nyahr-raid-buff--condition .nyahr-raid-buff__frame {
+  background: linear-gradient(180deg, #50c2ff 0%, #1d7ed6 100%);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 74%, 50% 100%, 0% 74%);
+}
+
+.nyahr-raid-buff__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nyahr-raid-buff--effect .nyahr-raid-buff__frame img {
+  clip-path: polygon(50% 3%, 97% 25%, 97% 97%, 3% 97%, 3% 25%);
+}
+
+.nyahr-raid-buff--condition .nyahr-raid-buff__frame img {
+  clip-path: polygon(3% 3%, 97% 3%, 97% 73%, 50% 97%, 3% 73%);
+}
+
+.nyahr-raid-buff__val {
+  position: absolute;
+  top: -4px;
+  right: -3px;
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow:
+    -1px -1px 0 #101724,
+     1px -1px 0 #101724,
+    -1px  1px 0 #101724,
+     1px  1px 0 #101724;
+  pointer-events: none;
+}
+
+.nyahr-raid-buff--mystery {
+  width: auto;
+  min-width: 24px;
+  height: 21px;
+  padding: 0 6px;
+  transform: skewX(-10deg);
+  background: linear-gradient(180deg, #dce4ee 0%, #aeb9c9 100%);
+  clip-path: polygon(50% 0%, 100% 22%, 100% 100%, 0% 100%, 0% 22%);
+  color: #1c2c42;
+}
+
+.nyahr-raid-buff--mystery.is-gm-preview {
+  background: linear-gradient(180deg, #fff0a8 0%, #eab308 100%);
+  color: #422900;
+}
+
+.nyahr-raid-buff__q {
+  transform: skewX(10deg);
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 1;
+  padding-top: 2px;
+}
+
+.nyahr-raid-buff__more {
+  color: #e6eef8;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  padding-left: 2px;
+}
+
+/* Boss Name (Top-Right Italic White with Crisp Dark Outline) */
+.nyahr-raid-name {
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: #fff6f0;
+  text-shadow:
+    -1.2px -1.2px 0 #261616,
+     1.2px -1.2px 0 #261616,
+    -1.2px  1.2px 0 #261616,
+     1.2px  1.2px 0 #261616,
+     0      2px   4px rgba(0, 0, 0, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Unified Slanted Silver-White Metallic Chassis (Main HP + Integrated 6px Orange Sub-Channel) */
+.nyahr-raid-chassis {
+  position: relative;
+  width: 100%;
+  padding: 3.5px 4px 3.5px 24px;
+  box-sizing: border-box;
+  transform: skewX(-16deg);
+  border-radius: 3px 4px 4px 3px;
+  background: linear-gradient(180deg, #eef3fa 0%, #cfd8e4 52%, #aab6c7 100%);
+  border: 1.5px solid #232c3d;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  z-index: 3;
+}
+
+.nyahr-raid-hp {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  background: linear-gradient(180deg, #281922 0%, #170e15 100%);
+  border: 1px solid #1f2736;
+  border-radius: 2px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
+}
+
+.nyahr-raid-hp__under,
+.nyahr-raid-hp__ghost,
+.nyahr-raid-hp__fill,
+.nyahr-raid-hp__temp {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.nyahr-raid-hp__under {
+  background: var(--nyahr-raid-under, #551f7a);
+  opacity: 0.96;
+}
+
+.nyahr-raid-hp__ghost {
+  background: linear-gradient(90deg, rgba(255, 232, 196, 0.88) 0%, rgba(255, 255, 255, 0.96) 100%);
+  transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nyahr-raid-hp__fill {
+  background: var(--nyahr-raid-fill, linear-gradient(180deg, #db8cff 0%, #b359e0 52%, #8e38bd 100%));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.34), inset 0 -2px 0 rgba(0, 0, 0, 0.24);
+  transition: width 180ms ease-out;
+}
+
+.nyahr-raid-hp__temp {
+  background: linear-gradient(90deg, rgba(114, 218, 255, 0.42) 0%, rgba(190, 244, 255, 0.68) 100%);
+  border-right: 2px solid #9ae9ff;
+  transition: width 180ms ease-out;
+}
+
+.nyahr-raid-hp__ticks {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(12.5% - 1px),
+    rgba(22, 12, 18, 0.28) calc(12.5% - 1px),
+    rgba(22, 12, 18, 0.28) 12.5%
+  );
+  pointer-events: none;
+}
+
+.nyahr-raid-hp__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: skewX(16deg);
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 #1a1018,
+     1px -1px 0 #1a1018,
+    -1px  1px 0 #1a1018,
+     1px  1px 0 #1a1018,
+     0    1.5px 3px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+/* Layer Multiplier INSIDE Right End of HP Bar (e.g. ×5) */
+.nyahr-raid-layers {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%) skewX(16deg);
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 17px;
+  font-weight: 900;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow:
+    -1.2px -1.2px 0 #1b111a,
+     1.2px -1.2px 0 #1b111a,
+    -1.2px  1.2px 0 #1b111a,
+     1.2px  1.2px 0 #1b111a,
+     0      2px   3px rgba(0, 0, 0, 0.92);
+  pointer-events: none;
+}
+
+.nyahr-raid-layers__x {
+  font-size: 12px;
+  margin-right: 1px;
+}
+
+/* Integrated 6px Orange-Amber Sub-Bar Inside Metallic Chassis */
+.nyahr-raid-subtrack {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  margin-top: 2.5px;
+  background: #232a38;
+  border: 1px solid #161b25;
+  border-radius: 1.5px;
+  overflow: hidden;
+}
+
+.nyahr-raid-subtrack__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e0630b 0%, #ffa81e 65%, #ffe66b 100%);
+  box-shadow: 0 0 6px rgba(255, 168, 30, 0.55);
+  transition: width 180ms ease-out;
+}
+
+.nyahr-raid-subtrack.is-ready .nyahr-raid-subtrack__fill {
+  background: linear-gradient(90deg, #ff3b30 0%, #ffd340 100%);
+}
+
+/* Bottom Row: Hover-Only GM Bar (Left) + Seamless Lower-Right Silver ATG Pips Tray (Right) */
+.nyahr-raid-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px 0 26px;
+  min-height: 22px;
+}
+
+/* Seamless Metallic Silver ATG Pips Tray Hanging Off Bottom-Right of Chassis */
+.nyahr-raid-atg-tray {
+  margin-left: auto;
+  margin-top: -2px;
+  padding: 3px 8px 4px;
+  transform: skewX(-16deg);
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(180deg, #cbd5e2 0%, #aeb9ca 100%);
+  border: 1.5px solid #232c3d;
+  border-top: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 2;
+}
+
+.nyahr-raid-atg__pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nyahr-raid-atg__pip {
+  width: 22px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #98a3b4 0%, #838fa1 100%);
+  border: 1.2px solid #5f6b7d;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.nyahr-raid-atg__pip.is-filled {
+  background: linear-gradient(180deg, #fff099 0%, #ffb72b 58%, #e67300 100%);
+  border-color: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 183, 43, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.nyahr-raid-atg-tray.is-ready .nyahr-raid-atg__pip.is-filled {
+  background: linear-gradient(180deg, #ffe58f 0%, #ff4757 100%);
+  border-color: #fff2b2;
+  box-shadow: 0 0 8px rgba(255, 71, 87, 0.9);
+}
+
+.nyahr-raid-atg__alert {
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #d92638 0%, #ff6b35 100%);
+  border: 1px solid #ffe49c;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+/* GM Quick Control Strip: Hidden at Rest for Clean HUD Parity, Smoothly Appears on Hover */
+.nyahr-raid-gm-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.nyahr-raid-card:hover .nyahr-raid-gm-bar,
+.nyahr-raid-card:focus-within .nyahr-raid-gm-bar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nyahr-raid-gm-btn {
+  height: 19px;
+  min-height: 19px;
+  min-width: 20px;
+  padding: 0 5px;
+  margin: 0;
+  border-radius: 3px;
+  border: 1px solid rgba(205, 224, 245, 0.56);
+  background: rgba(15, 23, 36, 0.88);
+  color: #eef6ff;
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.nyahr-raid-gm-btn:hover {
+  border-color: #72daff;
+  background: #1b3654;
+  color: #ffffff;
+}
+
+.nyahr-raid-gm-btn.is-accent:hover {
+  border-color: #72daff;
+  background: #2caee3;
+  color: #0b1c2e;
+}
+
+.nyahr-raid-gm-btn.is-warn:hover {
+  border-color: #ffd340;
+  background: #f5b82e;
+  color: #1d2838;
+}
+
+.nyahr-raid-gm-btn.is-danger:hover {
+  border-color: #ff757d;
+  background: #c82333;
+  color: #ffffff;
+}
+
+/* Boss Config Dialog Swatches, Portrait Pop-Out Editor & Inline Rows */
+.nyahr-raid-portrait-editor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--nui-border, #bfd6e6);
+  background: var(--nui-bg-elevated, rgba(16, 24, 36, 0.6));
+}
+
+.nyahr-raid-portrait-editor__stage {
+  position: relative;
+  flex: 0 0 128px;
+  width: 128px;
+  height: 126px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--nui-border-strong, #8eb4cc);
+  background: radial-gradient(circle at 50% 62%, rgba(114, 218, 255, 0.14) 0%, rgba(16, 24, 38, 0.25) 100%);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.nyahr-raid-portrait-editor__zoomwrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(1.45);
+  transform-origin: center bottom;
+}
+
+.nyahr-raid-portrait-editor__zoomwrap .nyahr-raid-portrait {
+  cursor: grab;
+}
+
+.nyahr-raid-portrait-editor__controls {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nyahr-raid-portrait-editor__hint {
+  font-size: 11.5px;
+  color: var(--nui-ink-secondary, #5a6c80);
+  line-height: 1.35;
+}
+
+.nyahr-raid-check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nyahr-raid-portrait-editor input[type="range"] {
+  width: 105px;
+}
+
+.nyahr-raid-scale-out {
+  min-width: 38px;
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.nyahr-raid-dialog .nyahr-raid-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nyahr-raid-dialog .nyahr-raid-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--nui-border, #c2d7e5);
+  cursor: pointer;
+}
+
+.nyahr-raid-dialog .nyahr-raid-swatch__chip {
+  display: inline-block;
+  width: 16px;
+  height: 12px;
+  transform: skewX(-18deg);
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.nyahr-raid-dialog .nyahr-raid-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nyahr-raid-dialog .nyahr-raid-inline input[type="number"] {
+  width: 68px;
+}
+
+/* ==========================================================================
+ * 11. Categorized Settings Panel Headings & Reset Buttons (pf2e-toolbelt style)
+ * ========================================================================== */
+
+#settings-config .nyahr-settings-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 8px;
+  padding: 0 0 6px;
+  border-bottom: 2px solid var(--nui-border-strong, rgba(56, 189, 248, 0.35));
+  color: var(--nui-ink-bright, #f0f7ff);
+  font-family: var(--nui-font-ui, sans-serif);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+#settings-config .nyahr-settings-group-heading:first-of-type {
+  margin-top: 4px;
+}
+
+#settings-config .nyahr-settings-group-heading i {
+  color: var(--nui-accent-bright, #7dd3fc);
+  font-size: 14px;
+}
+
+#settings-config .nyahr-setting-reset {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  flex: 0 0 20px !important;
+  margin: 0 0 0 6px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--nui-ink-muted, #8a9bb2) !important;
+  font-size: 11px !important;
+  opacity: 0.28;
+  vertical-align: middle;
+  cursor: default;
+  transition: opacity 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+#settings-config .nyahr-setting-reset.is-modified {
+  opacity: 0.92;
+  color: var(--nui-accent-bright, #7dd3fc) !important;
+  cursor: pointer;
+}
+
+#settings-config .nyahr-setting-reset.is-modified:hover {
+  opacity: 1;
+  background: var(--nui-accent-dim, rgba(56, 189, 248, 0.2)) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+ * 12. Zero-Dependency Standalone Grouped Settings Panel (.nyahr-ui-gsp-app)
+ * ========================================================================== */
+
+.nyahr-ui-gsp-app .window-content {
+  padding: 0 !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.nyahr-ui-gsp-root,
+.nyahr-ui-gsp-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--nui-ink-primary, #e4ecf6);
+  font-family: var(--nui-font-body, system-ui, sans-serif);
+}
+
+.nyahr-ui-gsp-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+}
+
+.nyahr-ui-gsp-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 8px;
+  background: var(--nui-bg-deep, #0b1017);
+  border-right: 1px solid var(--nui-border, #27364a);
+  overflow-y: auto;
+}
+
+.nyahr-ui-gsp-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--nui-radius-sm, 4px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--nui-ink-secondary, #9fb0c5);
+  font-family: var(--nui-font-ui, sans-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.nyahr-ui-gsp-tab:hover {
+  background: var(--nui-bg-elevated, #182230);
+  color: var(--nui-ink-bright, #f3f7fc);
+}
+
+.nyahr-ui-gsp-tab.is-active {
+  background: var(--nui-accent-dim, rgba(56, 189, 248, 0.14));
+  border-color: var(--nui-accent-border, rgba(56, 189, 248, 0.48));
+  color: var(--nui-ink-bright, #f3f7fc);
+}
+
+.nyahr-ui-gsp-tab i {
+  width: 16px;
+  text-align: center;
+  color: var(--nui-accent-bright, #7dd3fc);
+}
+
+.nyahr-ui-gsp-pane {
+  padding: 14px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nyahr-ui-gsp-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--nui-ink-secondary, #9fb0c5);
+}
+
+.nyahr-ui-gsp-section {
+  background: var(--nui-bg-panel, #131b26);
+  border: 1px solid var(--nui-border, #27364a);
+  border-radius: var(--nui-radius-sm, 4px);
+  padding: 10px 12px;
+}
+
+.nyahr-ui-gsp-section-title {
+  margin: 0 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--nui-border-subtle, #1c2635);
+  font-family: var(--nui-font-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nui-ink-bright, #f3f7fc);
+  letter-spacing: 0.03em;
+}
+
+.nyahr-ui-gsp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.nyahr-ui-gsp-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: var(--nui-radius-xs, 2px);
+  background: var(--nui-bg-elevated, #182230);
+  border: 1px solid var(--nui-border-subtle, #1c2635);
+}
+
+.nyahr-ui-gsp-row.is-span-2 {
+  grid-column: 1 / -1;
+}
+
+.nyahr-ui-gsp-row.is-locked {
+  opacity: 0.62;
+}
+
+.nyahr-ui-gsp-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nui-ink-bright, #f3f7fc);
+}
+
+.nyahr-ui-gsp-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--nui-ink-secondary, #9fb0c5);
+}
+
+.nyahr-ui-gsp-range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nyahr-ui-gsp-range {
+  flex: 1 1 auto;
+}
+
+.nyahr-ui-gsp-out {
+  min-width: 72px;
+  text-align: right;
+  font-family: var(--nui-font-mono, monospace);
+  font-size: 11.5px;
+  color: var(--nui-accent-bright, #7dd3fc);
+}
+
+.nyahr-ui-gsp-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--nui-bg-deep, #0b1017);
+  border-top: 1px solid var(--nui-border, #27364a);
+}
+
+.nyahr-ui-gsp-btn {
+  padding: 5px 12px;
+  border-radius: var(--nui-radius-sm, 4px);
+  border: 1px solid var(--nui-border-strong, #394e6a);
+  background: var(--nui-bg-elevated, #182230);
+  color: var(--nui-ink-bright, #f3f7fc);
+  font-family: var(--nui-font-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nyahr-ui-gsp-btn:hover:not(:disabled) {
+  border-color: var(--nui-accent, #38bdf8);
+  background: var(--nui-accent-dim, rgba(56, 189, 248, 0.14));
+}
+
+.nyahr-ui-gsp-btn.is-primary {
+  border-color: var(--nui-accent, #38bdf8);
+  background: color-mix(in srgb, var(--nui-accent, #38bdf8) 26%, #122030);
+}

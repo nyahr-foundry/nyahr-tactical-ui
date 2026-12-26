@@ -1,0 +1,522 @@
+/* ==========================================================================
+ * NYAHR Tactical UI — 06-sheet-party-actors.css
+ * PF2e Party Sheet (Squad Command Terminal), Loot / Merchant Sheet,
+ * Hazard, Familiar, Vehicle, Kingdom, and Army Sheets.
+ * ========================================================================== */
+
+/* ---- 1. PF2e Party Sheet (.app.sheet.party) ---- */
+body.nyahr-ui-active .app.sheet.party {
+  --color-border: var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .app.sheet.party .window-content,
+body.nyahr-ui-active .app.sheet.party form {
+  background-color: var(--nui-bg-chassis);
+  background-image: var(--nui-backdrop-grid);
+  background-size: var(--nui-backdrop-grid-size);
+  color: var(--nui-ink-primary);
+  font-family: var(--nui-font-body);
+}
+
+/* Party Header (Replaces green-tinted header-bw + parchment) */
+body.nyahr-ui-active .app.sheet.party form > header {
+  background: linear-gradient(90deg, #0d1926 0%, #142636 52%, #0c1520 100%);
+  background-blend-mode: normal;
+  border-bottom: 2px solid var(--nui-emerald-border);
+  box-shadow: inset 0 -1px 0 rgba(52, 211, 153, 0.18);
+  padding: 6px 14px;
+}
+
+body.nyahr-ui-active .app.sheet.party form > header .frame-container .player-image {
+  border: 1px solid var(--nui-emerald-border);
+  border-radius: var(--nui-radius-xs);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.18);
+  background: var(--nui-bg-void);
+}
+
+body.nyahr-ui-active .app.sheet.party form > header input[type="text"],
+body.nyahr-ui-active .app.sheet.party form > header input[type="number"] {
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+body.nyahr-ui-active .app.sheet.party form > header .details .actor-type,
+body.nyahr-ui-active .app.sheet.party form > header .details .visibility {
+  color: var(--nui-emerald);
+  font-family: var(--nui-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+/* Party Primary Navigation Rail */
+body.nyahr-ui-active .app.sheet.party nav.sheet-navigation {
+  background: linear-gradient(90deg, #0c131d 0%, #141f2f 50%, #0c131d 100%);
+  border-top: 1px solid var(--nui-border-subtle);
+  border-bottom: 1px solid var(--nui-border-strong);
+  min-height: 36px;
+}
+
+body.nyahr-ui-active .app.sheet.party nav.sheet-navigation .panel-title {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+}
+
+body.nyahr-ui-active .app.sheet.party nav.sheet-navigation .item {
+  background: var(--nui-bg-elevated);
+  background-image: none;
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  color: var(--nui-ink-secondary);
+  fill: var(--nui-ink-secondary);
+  width: 28px;
+  height: 28px;
+  box-shadow: none;
+  transition: all 0.12s ease;
+}
+
+body.nyahr-ui-active .app.sheet.party nav.sheet-navigation .item:hover {
+  border-color: var(--nui-accent-border);
+  color: #ffffff;
+  fill: #ffffff;
+  transform: translateY(-1px);
+  background-image: none;
+}
+
+body.nyahr-ui-active .app.sheet.party nav.sheet-navigation .item.active {
+  background: color-mix(in srgb, var(--nui-emerald) 22%, #0e1c20);
+  background-image: none;
+  border-color: var(--nui-emerald);
+  color: #ffffff;
+  fill: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 0 12px var(--nui-emerald-dim);
+}
+
+/* Party Sub-Nav */
+body.nyahr-ui-active .app.sheet.party nav.sub-nav {
+  background: var(--nui-bg-deep);
+  border-bottom: 1px solid var(--nui-border);
+  box-shadow: none;
+}
+
+body.nyahr-ui-active .app.sheet.party nav.sub-nav::before,
+body.nyahr-ui-active .app.sheet.party nav.sub-nav::after {
+  display: none;
+}
+
+body.nyahr-ui-active .app.sheet.party nav.sub-nav a {
+  color: var(--nui-ink-secondary);
+  border-color: var(--nui-border-subtle);
+  font-family: var(--nui-font-ui);
+}
+
+body.nyahr-ui-active .app.sheet.party nav.sub-nav a:hover,
+body.nyahr-ui-active .app.sheet.party nav.sub-nav a.active {
+  color: var(--nui-accent-bright);
+  background: var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active .app.sheet.party nav.sub-nav a.active {
+  border-bottom: 2px solid var(--nui-accent);
+  box-shadow: inset 0 -2px 0 var(--nui-accent);
+}
+
+/* Party Overview Member Cards, Stats, Skills, Exploration & Travel */
+body.nyahr-ui-active .app.sheet.party .content .member,
+body.nyahr-ui-active .app.sheet.party section.members .member,
+body.nyahr-ui-active .app.sheet.party .box,
+body.nyahr-ui-active .app.sheet.party section.summary,
+body.nyahr-ui-active .app.sheet.party .exploration-summary,
+body.nyahr-ui-active .app.sheet.party .member-card {
+  background: linear-gradient(180deg, rgba(19, 28, 40, 0.94) 0%, rgba(13, 19, 28, 0.96) 100%);
+  border: 1px solid var(--nui-border);
+  border-left: 3px solid var(--nui-accent);
+  border-radius: var(--nui-radius-sm);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.sheet.party .member .portrait img,
+body.nyahr-ui-active .app.sheet.party .member img.actor-image {
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  background: var(--nui-bg-void);
+}
+
+body.nyahr-ui-active .app.sheet.party section.member > header,
+body.nyahr-ui-active .app.sheet.party .member header {
+  background: rgba(12, 19, 30, 0.72);
+  border-left: none;
+  border-bottom: 1px solid var(--nui-border-subtle);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.sheet.party .member .name,
+body.nyahr-ui-active .app.sheet.party .member .name a {
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 700;
+}
+
+body.nyahr-ui-active .app.sheet.party .member header .name a:hover {
+  color: var(--nui-accent-bright);
+}
+
+body.nyahr-ui-active .app.sheet.party .member header a[data-action="remove-member"] {
+  color: var(--nui-ink-muted);
+}
+
+body.nyahr-ui-active .app.sheet.party .member header a[data-action="remove-member"]:hover {
+  color: var(--nui-crimson-soft);
+}
+
+/* Visible empty Hero Point rings on dark tactical party member cards */
+body.nyahr-ui-active .app.sheet.party section.member header a.resource span.empty {
+  border-color: var(--nui-border-strong);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.nyahr-ui-active .app.sheet.party section.member header a.resource:hover span.empty {
+  border-color: var(--nui-brass-bright);
+}
+
+body.nyahr-ui-active .app.sheet.party .member .score,
+body.nyahr-ui-active .app.sheet.party .member .value,
+body.nyahr-ui-active .app.sheet.party .member .hp,
+body.nyahr-ui-active .app.sheet.party .member .ac {
+  font-family: var(--nui-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+body.nyahr-ui-active .app.sheet.party section.member .blurb,
+body.nyahr-ui-active .app.sheet.party section.member .blurb span.level-ancestry-class,
+body.nyahr-ui-active .app.sheet.party section.member .blurb span.gender-pronouns {
+  color: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active .app.sheet.party section.member .main-stats section.ac.score span.value,
+body.nyahr-ui-active .app.sheet.party section.member .main-stats .score span.value {
+  color: var(--nui-accent-bright);
+  font-weight: 700;
+}
+
+body.nyahr-ui-active .app.sheet.party section.member .main-stats section.hp span.value {
+  color: var(--nui-emerald);
+}
+
+body.nyahr-ui-active .app.sheet.party section.member .portrait .health-bar {
+  background: var(--nui-bg-input);
+  border-top: 1px solid var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .app.sheet.party .item-list.directory-list .item {
+  border-image: none;
+  border-bottom: 1px solid var(--nui-border-subtle);
+}
+
+body.nyahr-ui-active .app.sheet.party .tag-light {
+  --tag-color: var(--nui-ink-secondary);
+  background: var(--nui-bg-elevated);
+  border-color: var(--nui-border-strong);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.sheet.party .tab.overview aside,
+body.nyahr-ui-active .app.sheet.party section.sidebar {
+  background: rgba(11, 16, 24, 0.90);
+  border-right: 1px solid var(--nui-border);
+}
+
+body.nyahr-ui-active .app.sheet.party button:not(.header-control):not(.nyahr-btn):not(.nyahr-action-btn) {
+  background: linear-gradient(180deg, #1b2738 0%, #121b28 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.sheet.party button:not(.header-control):not(.nyahr-btn):not(.nyahr-action-btn):not(.icon):not([class*="fa-"]) {
+  font-family: var(--nui-font-ui);
+}
+
+body.nyahr-ui-active .app.sheet.party button:not(.header-control):not(.nyahr-btn):not(.nyahr-action-btn):hover {
+  border-color: var(--nui-accent);
+  box-shadow: 0 0 8px var(--nui-accent-dim);
+}
+
+/* Party Overview Summary Sub-Nav (Languages / Skills / Recall Knowledge) */
+body.nyahr-ui-active .app.sheet.party section.summary nav button.active {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  color: var(--nui-accent-bright);
+  box-shadow: 0 0 8px var(--nui-accent-dim);
+}
+
+/* Party Exploration Tab: Tactical Headers (Dark Themes Only) & High-Contrast Activity Slot Labels */
+body.nyahr-ui-active .app.sheet.party ol.box-list.exploration-members li.box.summary > header,
+body.nyahr-ui-active .app.sheet.party section.content > header.content-header,
+body.nyahr-ui-active .app.sheet.party .tab.exploration header {
+  background: linear-gradient(90deg, #162334 0%, #1e2e45 100%);
+  border-bottom: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-accent);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.sheet.party section.content > header.content-header a {
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+body.nyahr-ui-active .app.sheet.party section.content > header.content-header a:hover {
+  color: var(--nui-accent-bright);
+}
+
+body.nyahr-ui-active .app.sheet.party .activities section.member-activity .empty .name,
+body.nyahr-ui-active .app.sheet.party .activities section.member-activity .activity .name {
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+body.nyahr-ui-active .app.sheet.party .activities section.member-activity .empty,
+body.nyahr-ui-active .app.sheet.party .activities section.member-activity .empty span {
+  color: var(--nui-ink-secondary);
+}
+
+/* Party Exploration Tab: Deep Recessed Health Bar Track & High-Contrast HP Readout (Dark Themes Only) */
+body.nyahr-ui-active .app.sheet.party ol.box-list.exploration-members > li.box.member > footer.health-bar,
+body.nyahr-ui-active .app.sheet.party .tab.exploration footer.health-bar,
+body.nyahr-ui-active .app.sheet.party .tab.exploration .health-bar {
+  background: var(--nui-bg-input);
+  border-top: 1px solid var(--nui-border-strong);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+body.nyahr-ui-active .app.sheet.party ol.box-list.exploration-members > li.box.member > footer.health-bar > span,
+body.nyahr-ui-active .app.sheet.party .tab.exploration footer.health-bar > span,
+body.nyahr-ui-active .app.sheet.party .tab.exploration .health-bar > span,
+body.nyahr-ui-active .app.sheet.party section.member .portrait .health-bar > span {
+  color: var(--nui-ink-bright);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+/* Prevent pale --alt (#8fa3bc) background leaks on non-trait summary/exploration alt chips (Dark Themes Only) */
+body.nyahr-ui-active .app.sheet.party ul.tags:not(.traits) li.tag.tag_alt:not([data-trait]):not(.rarity),
+body.nyahr-ui-active .app.sheet.party .tab.exploration .tag.tag_alt:not([data-trait]):not(.rarity),
+body.nyahr-ui-active .app.sheet.party section.summary .tag.tag_alt:not([data-trait]):not(.rarity) {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  color: var(--nui-ink-bright);
+}
+
+/* ---- 2. PF2e Loot & Merchant Sheet (.app.sheet.actor.loot) ---- */
+body.nyahr-ui-active .app.sheet.actor.loot .window-content,
+body.nyahr-ui-active .app.sheet.actor.loot form {
+  background-color: var(--nui-bg-chassis);
+  background-image: var(--nui-backdrop-grid);
+  background-size: var(--nui-backdrop-grid-size);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar {
+  background: linear-gradient(180deg, #111926 0%, #0b1018 100%);
+  border-right: 1px solid var(--nui-border-strong);
+  box-shadow: none;
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form .sheet-header {
+  background: linear-gradient(90deg, #141e2e 0%, #0e1622 100%);
+  border-bottom: 1px solid var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form .sheet-header .sheet-type .type {
+  background: var(--nui-brass-dim);
+  border: 1px solid var(--nui-brass-border);
+  color: var(--nui-brass-bright);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .gm-settings .loot-distribution button {
+  background: linear-gradient(180deg, #1b293b 0%, #121c2a 100%);
+  border: 1px solid var(--nui-brass-border);
+  color: var(--nui-brass-bright);
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .gm-settings .loot-distribution button:hover {
+  background: var(--nui-brass-dim);
+  border-color: var(--nui-brass-bright);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .gm-settings label,
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .gm-settings .form-group > label {
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar i.fa-info-circle,
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar i.fa-circle-info {
+  color: var(--nui-accent-bright);
+}
+
+/* Loot & Merchant Sidebar Description Container (Read-Only & Active ProseMirror) */
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description {
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-sm);
+  padding: 6px;
+  color: var(--nui-ink-primary);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.42);
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description prose-mirror,
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description .editor {
+  background: transparent;
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description .editor-content {
+  background: transparent;
+  color: var(--nui-ink-primary);
+  padding: 4px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--nui-border-strong) var(--nui-bg-void);
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description prose-mirror.active .editor-container,
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description .editor.prosemirror.active .editor-container {
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-accent-border);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-primary);
+  padding: 4px 6px;
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description section.treasure {
+  background: var(--nui-brass-dim);
+  border: 1px solid var(--nui-brass-border);
+  border-left: 3px solid var(--nui-brass);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-primary);
+  padding: 6px 8px;
+  margin-top: 6px;
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description section.treasure strong,
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description section.treasure h1,
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description section.treasure h2,
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description section.treasure h3,
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description section.treasure h4 {
+  color: var(--nui-brass-bright);
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description a.content-link {
+  background: var(--nui-bg-elevated);
+  border-color: var(--nui-border-strong);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.sheet.actor.loot form section.sidebar .description a.content-link:hover {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+}
+
+/* ---- 3. Hazard, Familiar, Vehicle, Kingdom & Army Sheets ---- */
+body.nyahr-ui-active .app.actor.sheet.hazard .window-content,
+body.nyahr-ui-active .app.actor.sheet.familiar .window-content,
+body.nyahr-ui-active .app.actor.sheet.vehicle .window-content,
+body.nyahr-ui-active .app.sheet.kingdom .window-content,
+body.nyahr-ui-active .app.sheet.army .window-content {
+  background-color: var(--nui-bg-chassis);
+  background-image: var(--nui-backdrop-grid);
+  background-size: var(--nui-backdrop-grid-size);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.actor.sheet.vehicle .crb-style,
+body.nyahr-ui-active .app.actor.sheet.vehicle .crb-style aside,
+body.nyahr-ui-active .app.actor.sheet.familiar form,
+body.nyahr-ui-active .app.actor.sheet.hazard form {
+  background: transparent;
+  background-image: none;
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .app.actor.sheet.vehicle .crb-style aside {
+  background: linear-gradient(180deg, #111a27 0%, #0a0f17 100%);
+  border-right: 1px solid var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .app.actor.sheet.familiar form .section-container .section-header,
+body.nyahr-ui-active .app.actor.sheet.hazard form .section-container .section-header {
+  background: linear-gradient(90deg, #172334 0%, #203147 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--nui-accent);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .app.actor.sheet.familiar form .section-container .section-body,
+body.nyahr-ui-active .app.actor.sheet.hazard form .section-container .section-body {
+  background: rgba(13, 19, 28, 0.88);
+  border: 1px solid var(--nui-border);
+  border-top: none;
+}
+
+body.nyahr-ui-active .app.sheet.kingdom {
+  --paper-bg: rgba(16, 24, 35, 0.90);
+  --color-divider: var(--nui-border);
+}
+
+body.nyahr-ui-active .app.sheet.army form section.army-body fieldset {
+  background: rgba(14, 21, 31, 0.86);
+  border-color: var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .app.sheet.army form section.army-body fieldset legend {
+  color: var(--nui-brass-bright);
+  font-family: var(--nui-font-ui);
+}
+
+/* ---- 4. Dark-Theme Common-Rarity Inline Guard & Trait Badge Sharpness (Party / Loot / Auxiliary Actor Sheets) ---- */
+body.nyahr-ui-active .app.sheet.party [style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.sheet.party [style*="color:rgb(33,33,33)"],
+body.nyahr-ui-active .app.sheet.party [style*="color: rgb(33,33,33)"],
+body.nyahr-ui-active .app.sheet.party [style*="color:rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.sheet.party [style*="color:#212121"],
+body.nyahr-ui-active .app.sheet.party [style*="color: #212121"],
+body.nyahr-ui-active .app.sheet.actor.loot [style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.sheet.actor.loot [style*="color:rgb(33,33,33)"],
+body.nyahr-ui-active .app.sheet.actor.loot [style*="color: rgb(33,33,33)"],
+body.nyahr-ui-active .app.sheet.actor.loot [style*="color:rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.sheet.actor.loot [style*="color:#212121"],
+body.nyahr-ui-active .app.sheet.actor.loot [style*="color: #212121"],
+body.nyahr-ui-active .app.actor.sheet.hazard [style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.actor.sheet.hazard [style*="color:rgb(33,33,33)"],
+body.nyahr-ui-active .app.actor.sheet.hazard [style*="color:#212121"],
+body.nyahr-ui-active .app.actor.sheet.hazard [style*="color: #212121"],
+body.nyahr-ui-active .app.actor.sheet.familiar [style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.actor.sheet.familiar [style*="color:rgb(33,33,33)"],
+body.nyahr-ui-active .app.actor.sheet.familiar [style*="color:#212121"],
+body.nyahr-ui-active .app.actor.sheet.familiar [style*="color: #212121"],
+body.nyahr-ui-active .app.actor.sheet.vehicle [style*="color: rgb(33, 33, 33)"],
+body.nyahr-ui-active .app.actor.sheet.vehicle [style*="color:rgb(33,33,33)"],
+body.nyahr-ui-active .app.actor.sheet.vehicle [style*="color:#212121"],
+body.nyahr-ui-active .app.actor.sheet.vehicle [style*="color: #212121"] {
+  color: var(--nui-ink-bright) !important;
+}
+
+body.nyahr-ui-active .app.sheet.party .tags .tag:not(.tag_transparent),
+body.nyahr-ui-active .app.sheet.actor.loot .tags .tag:not(.tag_transparent),
+body.nyahr-ui-active .app.actor.sheet.hazard .tags .tag:not(.tag_transparent),
+body.nyahr-ui-active .app.actor.sheet.familiar .tags .tag:not(.tag_transparent),
+body.nyahr-ui-active .app.actor.sheet.vehicle .tags .tag:not(.tag_transparent),
+body.nyahr-ui-active .app.sheet.party tagify-tags .tagify__tag-text,
+body.nyahr-ui-active .app.actor.sheet.hazard tagify-tags .tagify__tag-text,
+body.nyahr-ui-active .app.actor.sheet.familiar tagify-tags .tagify__tag-text,
+body.nyahr-ui-active .app.actor.sheet.vehicle tagify-tags .tagify__tag-text {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}

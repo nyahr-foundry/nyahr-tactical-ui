@@ -1,0 +1,16 @@
+/* ==========================================================================
+ * NYAHR Tactical UI — Master Stylesheet Entry
+ * Imports modular dark tactical stylesheet layers in deterministic cascade.
+ * ========================================================================== */
+
+@import url("./00-tokens.css");
+@import url("./01-core-chrome.css");
+@import url("./02-hud-controls.css");
+@import url("./03-sidebar-chat.css");
+@import url("./04-sheet-character.css");
+@import url("./05-sheet-npc.css");
+@import url("./06-sheet-party-actors.css");
+@import url("./07-sheet-items-journals.css");
+@import url("./08-motion.css");
+@import url("./09-compat.css");
+@import url("./12-tactical-hud-xcom.css");

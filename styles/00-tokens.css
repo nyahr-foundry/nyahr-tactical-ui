@@ -1,0 +1,709 @@
+/* ==========================================================================
+ * NYAHR Tactical UI — Core Design Tokens
+ * 00-tokens.css — Unified NYA Gunmetal x Holo Telemetry Design Tokens
+ * Harmonized with nyahr-tactical-inventory, nyahr-shields, nyahr-gunsmith,
+ * nyahr-tactical-plates, and nyahr-vehicles-mechs.
+ * ========================================================================== */
+
+body.nyahr-ui-active {
+  /* Core Surface Hierarchy */
+  --nui-bg-void: #070b11;
+  --nui-bg-deep: #0b1017;
+  --nui-bg-chassis: #0f151f;
+  --nui-bg-panel: #131b26;
+  --nui-bg-elevated: #182230;
+  --nui-bg-hover: #1f2b3d;
+  --nui-bg-input: #090e15;
+  --nui-bg-glass: rgba(10, 15, 23, 0.90);
+  --nui-bg-glass-strong: rgba(8, 12, 19, 0.96);
+
+  /* Borders & Hairlines */
+  --nui-border-subtle: #1c2635;
+  --nui-border: #27364a;
+  --nui-border-strong: #394e6a;
+  --nui-border-highlight: rgba(160, 196, 232, 0.14);
+
+  /* Ink / Text Hierarchy */
+  --nui-ink-bright: #f3f7fc;
+  --nui-ink-primary: #e4ecf6;
+  --nui-ink-secondary: #9fb0c5;
+  --nui-ink-muted: #697b92;
+  --nui-ink-dim: #4c5d72;
+
+  /* Semantic Telemetry Accents (Arkenstar Cyan x Tactical Brass Default) */
+  --nui-accent: #38bdf8;
+  --nui-accent-bright: #7dd3fc;
+  --nui-accent-dim: rgba(56, 189, 248, 0.14);
+  --nui-accent-border: rgba(56, 189, 248, 0.48);
+  --nui-accent-glow: rgba(56, 189, 248, 0.28);
+
+  --nui-brass: #e0a43b;
+  --nui-brass-bright: #f2c56b;
+  --nui-brass-dim: rgba(224, 164, 59, 0.15);
+  --nui-brass-border: rgba(224, 164, 59, 0.46);
+
+  --nui-emerald: #34d399;
+  --nui-emerald-strong: #22c55e;
+  --nui-emerald-dim: rgba(52, 211, 153, 0.14);
+  --nui-emerald-border: rgba(52, 211, 153, 0.45);
+
+  --nui-crimson: #ef4444;
+  --nui-crimson-soft: #f87171;
+  --nui-crimson-dim: rgba(239, 68, 68, 0.18);
+  --nui-crimson-border: rgba(239, 68, 68, 0.50);
+
+  --nui-violet: #a78bfa;
+  --nui-violet-dim: rgba(167, 139, 250, 0.16);
+
+  /* Blueprint Grid & Geometry */
+  --nui-grid-line: rgba(56, 189, 248, 0.042);
+  --nui-grid-line-bold: rgba(56, 189, 248, 0.085);
+  --nui-radius-xs: 2px;
+  --nui-radius-sm: 4px;
+  --nui-radius-md: 6px;
+  --nui-chamfer-sm: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  --nui-chamfer-md: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+
+  /* Typography */
+  --nui-font-ui: "Chakra Petch", "Bahnschrift", "DIN Alternate", "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --nui-font-body: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --nui-font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+
+  /* Motion Timing */
+  --nui-ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --nui-ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Shadows */
+  --nui-shadow-window: 0 18px 48px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(148, 179, 214, 0.08) inset;
+  --nui-shadow-panel: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(180, 210, 245, 0.06);
+  --nui-shadow-control: 0 4px 12px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* ---- Override Foundry v14 Core Custom Properties ---- */
+  --font-sans: var(--nui-font-body);
+  --font-body: var(--nui-font-body);
+  --font-h1: var(--nui-font-ui);
+  --font-h2: var(--nui-font-ui);
+  --font-h3: var(--nui-font-ui);
+  --font-monospace: var(--nui-font-mono);
+
+  --color-cool-5: #080c12;
+  --color-cool-5-90: rgba(8, 12, 18, 0.94);
+  --color-cool-5-75: rgba(8, 12, 18, 0.82);
+  --color-cool-5-50: rgba(8, 12, 18, 0.56);
+  --color-cool-5-25: rgba(8, 12, 18, 0.28);
+  --color-cool-4: #1d293a;
+  --color-cool-3: #2e4058;
+  --color-warm-1: var(--nui-brass);
+  --color-warm-2: #d97736;
+  --color-warm-3: #7f2323;
+  --color-light-1: #eef4fb;
+  --color-light-2: #dce6f2;
+  --color-light-3: #bdccde;
+  --color-light-4: #95a7bd;
+  --color-light-5: #6d7f96;
+  --color-light-6: #3d4d63;
+  --color-border: var(--nui-border);
+  --color-border-light-highlight: var(--nui-border-strong);
+  --color-border-light-primary: var(--nui-border);
+  --color-border-light-secondary: var(--nui-border-subtle);
+  --color-border-highlight: var(--nui-accent);
+  --color-border-highlight-alt: var(--nui-brass);
+  --input-background-color: var(--nui-bg-input);
+  --input-border-color: var(--nui-border-strong);
+  --input-text-color: var(--nui-ink-bright);
+  --input-focus-outline-color: var(--nui-accent);
+  --checkbox-background-color: color-mix(in srgb, var(--nui-border-strong) 72%, var(--nui-ink-secondary));
+  --checkbox-disabled-color: var(--nui-border);
+  --checkbox-checked-color: var(--nui-brass);
+  --checkbox-checkmark-color: #080c12;
+  --color-shadow-primary: var(--nui-accent-glow);
+  --color-shadow-highlight: var(--nui-accent);
+  --color-text-hyperlink: var(--nui-accent-bright);
+  --color-text-selection: #080c12;
+  --color-text-selection-bg: var(--nui-accent);
+  --color-scrollbar: #2e4057;
+  --color-scrollbar-track: #0a0f16;
+  --color-scrollbar-border: #3d5473;
+  --content-link-background: rgba(56, 189, 248, 0.10);
+  --content-link-border-color: rgba(56, 189, 248, 0.36);
+  --content-link-icon-color: var(--nui-accent);
+  --content-link-text-color: var(--nui-ink-bright);
+
+  /* ---- Override PF2e 8.7.1 System Semantic Variables ---- */
+  --sans-serif: var(--nui-font-body);
+  --serif: var(--nui-font-ui);
+  --body-serif: var(--nui-font-body);
+  --serif-condensed: var(--nui-font-ui);
+
+  --color-pf-primary: #1a2d42;
+  --color-pf-primary-dark: #101b29;
+  --color-pf-primary-darker: #09101a;
+  --color-pf-primary-light: #25405c;
+  --color-pf-primary-lighter: #33587d;
+
+  --color-pf-secondary: #152536;
+  --color-pf-secondary-dark: #0e1824;
+  --color-pf-secondary-light: #213a54;
+  --color-pf-secondary-lighter: #2e5275;
+
+  --color-pf-tertiary: var(--nui-brass-bright);
+  --color-pf-tertiary-dark: var(--nui-brass);
+  --color-pf-tertiary-darker: #b37c22;
+  --color-pf-tertiary-light: #f8dfa4;
+
+  --color-pf-alternate: #222e3e;
+  --color-pf-alternate-dark: #161f2b;
+  --color-pf-alternate-darker: #0f1620;
+  --color-pf-alternate-light: #304157;
+
+  --primary: var(--nui-accent);
+  --primary-dark: #172739;
+  --primary-darker: #0c141e;
+  --secondary: var(--color-pf-secondary);
+  --tertiary: var(--nui-brass);
+  --tertiary-dark: var(--nui-brass);
+  --tertiary-light: var(--nui-brass-bright);
+  --alt: var(--color-pf-alternate);
+  --alt-dark: var(--color-pf-alternate-dark);
+  --sub: #7d90a8;
+  --tag-color: #182332;
+
+  --bg: var(--nui-bg-panel);
+  --bg-dark: var(--nui-bg-deep);
+  --paper-bg: rgba(19, 27, 38, 0.88);
+  --text-dark: var(--nui-ink-primary);
+  --text-light: var(--nui-ink-bright);
+  --text-light-disabled: var(--nui-ink-muted);
+  --color-text-dark-input: var(--nui-ink-bright);
+  --color-text-dark-primary: var(--nui-ink-primary);
+  --color-text-dark-secondary: var(--nui-ink-secondary);
+  --color-text-dark-header: var(--nui-ink-bright);
+  --color-text-dark-inactive: var(--nui-ink-muted);
+  --color-text-dark-1: var(--nui-ink-primary);
+  --color-text-dark-2: var(--nui-ink-secondary);
+  --color-text-dark-3: var(--nui-ink-secondary);
+  --color-text-dark-4: var(--nui-ink-muted);
+  --color-text-dark-5: var(--nui-ink-muted);
+  --color-text-dark-6: var(--nui-ink-muted);
+  --color-text-light-7: var(--nui-border);
+
+  --color-border-divider: var(--nui-border);
+  --color-border-dark-input: var(--nui-border-strong);
+  --color-border-medium: var(--nui-border);
+  --color-border-book: var(--nui-border-strong);
+  --color-border-light-2: var(--nui-border);
+  --color-border-light-tertiary: var(--nui-border-subtle);
+
+  --color-pf-inventory-header-text: var(--nui-ink-bright);
+  --color-pf-inventory-header-bg: #172130;
+  --sidebar-label: var(--nui-ink-secondary);
+  --sidebar-title: var(--nui-brass-bright);
+
+  /* High-Contrast Dark-Mode Degrees of Success */
+  --color-pf-text-critical-success: #4ade80;
+  --color-pf-text-success: #60a5fa;
+  --color-pf-text-failure: #fb923c;
+  --color-pf-text-critical-failure: #f87171;
+
+  /* Visibility & Secret Chat Roll Tints */
+  --visibility-gm-bg: color-mix(in srgb, var(--nui-accent) 14%, var(--nui-bg-panel));
+  --visibility-owner-bg: color-mix(in srgb, var(--nui-emerald) 13%, var(--nui-bg-panel));
+  --color-secret-bg: color-mix(in srgb, var(--nui-violet) 15%, var(--nui-bg-panel));
+  --color-revealed-bg: color-mix(in srgb, var(--nui-emerald) 13%, var(--nui-bg-panel));
+  --color-secret-border: var(--nui-accent-border);
+  --color-blind-roll-background: rgba(139, 92, 246, 0.14);
+  --color-blind-roll-border: #8b5cf6;
+  --color-whisper-roll-background: rgba(56, 189, 248, 0.11);
+  --color-whisper-roll-border: #38bdf8;
+
+  /* Traits & Rarity Badges (Deepened for Crisp Dark Telemetry) */
+  --color-bg-trait: #1d2c3f;
+  --color-border-trait: #c2913c;
+  --color-text-trait: #f3f7fc;
+  --color-bg-size: #1e4d3a;
+  --color-rarity-common: #232d3b;
+  --color-rarity-uncommon: #7c3826;
+  --color-rarity-rare: #153c7a;
+  --color-rarity-unique: #592278;
+
+  /* Proficiency Ranks (Vivid on Dark Panels) */
+  --color-proficiency-untrained: #2a3442;
+  --color-proficiency-trained: #1d4c8c;
+  --color-proficiency-expert: #612687;
+  --color-proficiency-master: #8f6214;
+  --color-proficiency-legendary: #9c2020;
+
+  /* ---- NYAHR Ecosystem Shared CSS Token Contract (for all sibling & Wave 2 mods) ---- */
+  --nyahr-theme-bg-void: var(--nui-bg-void);
+  --nyahr-theme-bg-deep: var(--nui-bg-deep);
+  --nyahr-theme-bg-chassis: var(--nui-bg-chassis);
+  --nyahr-theme-bg-panel: var(--nui-bg-panel);
+  --nyahr-theme-bg-elevated: var(--nui-bg-elevated);
+  --nyahr-theme-bg-hover: var(--nui-bg-hover);
+  --nyahr-theme-bg-input: var(--nui-bg-input);
+  --nyahr-theme-bg-glass: var(--nui-bg-glass);
+  --nyahr-theme-border-subtle: var(--nui-border-subtle);
+  --nyahr-theme-border: var(--nui-border);
+  --nyahr-theme-border-strong: var(--nui-border-strong);
+  --nyahr-theme-ink-bright: var(--nui-ink-bright);
+  --nyahr-theme-ink: var(--nui-ink-primary);
+  --nyahr-theme-ink-secondary: var(--nui-ink-secondary);
+  --nyahr-theme-ink-muted: var(--nui-ink-muted);
+  --nyahr-theme-accent: var(--nui-accent);
+  --nyahr-theme-accent-bright: var(--nui-accent-bright);
+  --nyahr-theme-accent-dim: var(--nui-accent-dim);
+  --nyahr-theme-accent-border: var(--nui-accent-border);
+  --nyahr-theme-accent-glow: var(--nui-accent-glow);
+  --nyahr-theme-brass: var(--nui-brass);
+  --nyahr-theme-brass-bright: var(--nui-brass-bright);
+  --nyahr-theme-brass-dim: var(--nui-brass-dim);
+  --nyahr-theme-brass-border: var(--nui-brass-border);
+  --nyahr-theme-emerald: var(--nui-emerald);
+  --nyahr-theme-crimson: var(--nui-crimson);
+  --nyahr-theme-violet: var(--nui-violet);
+  --nyahr-theme-font-ui: var(--nui-font-ui);
+  --nyahr-theme-font-body: var(--nui-font-body);
+  --nyahr-theme-font-mono: var(--nui-font-mono);
+}
+
+/* ---- Accent Preset 2: Military Field Olive x Field Amber ---- */
+body.nyahr-ui-active.nyahr-ui-accent-field-olive {
+  --nui-bg-void: #0a0c0e;
+  --nui-bg-deep: #0f1316;
+  --nui-bg-chassis: #13171b;
+  --nui-bg-panel: #181d22;
+  --nui-bg-elevated: #1f262d;
+  --nui-bg-hover: #28313a;
+  --nui-bg-input: #0c0f12;
+  --nui-border-subtle: #232a31;
+  --nui-border: #303942;
+  --nui-border-strong: #46535f;
+  --nui-bg-glass: rgba(13, 17, 20, 0.92);
+
+  --nui-ink-bright: #f2f5f2;
+  --nui-ink-primary: #e1e8e2;
+  --nui-ink-secondary: #9caea1;
+  --nui-ink-muted: #6c7c71;
+
+  --nui-accent: #4ca969;
+  --nui-accent-bright: #6ee794;
+  --nui-accent-dim: rgba(76, 169, 105, 0.15);
+  --nui-accent-border: rgba(76, 169, 105, 0.50);
+  --nui-accent-glow: rgba(76, 169, 105, 0.28);
+
+  --nui-brass: #d49a3a;
+  --nui-brass-bright: #ecc06f;
+  --nui-grid-line: rgba(160, 180, 165, 0.04);
+  --nui-grid-line-bold: rgba(76, 169, 105, 0.085);
+}
+
+/* ---- Accent Preset 3: Crimson Ops Breach ---- */
+body.nyahr-ui-active.nyahr-ui-accent-crimson-ops {
+  --nui-bg-void: #0a090d;
+  --nui-bg-deep: #100f15;
+  --nui-bg-chassis: #15141c;
+  --nui-bg-panel: #1b1923;
+  --nui-bg-elevated: #23202d;
+  --nui-bg-hover: #2d293a;
+  --nui-bg-input: #0d0c11;
+  --nui-border-subtle: #272333;
+  --nui-border: #362f45;
+  --nui-border-strong: #4f4463;
+  --nui-bg-glass: rgba(14, 13, 20, 0.92);
+
+  --nui-ink-bright: #f7f4f9;
+  --nui-ink-primary: #eae4ef;
+  --nui-ink-secondary: #aba1b8;
+  --nui-ink-muted: #746b82;
+
+  --nui-accent: #e05252;
+  --nui-accent-bright: #fb7185;
+  --nui-accent-dim: rgba(224, 82, 82, 0.16);
+  --nui-accent-border: rgba(224, 82, 82, 0.52);
+  --nui-accent-glow: rgba(224, 82, 82, 0.30);
+
+  --nui-brass: #e5a93c;
+  --nui-brass-bright: #f4c872;
+  --nui-brass-dim: rgba(229, 169, 60, 0.16);
+  --nui-brass-border: rgba(229, 169, 60, 0.48);
+  --nui-grid-line: rgba(224, 82, 82, 0.042);
+  --nui-grid-line-bold: rgba(224, 82, 82, 0.09);
+}
+
+/* ---- Accent Preset 4: Cyber Netrunner (Neon Cyan x Neon Crimson — SF2e / Sci-Fi) ---- */
+body.nyahr-ui-active.nyahr-ui-accent-cyber-netrunner {
+  --nui-bg-void: #05070e;
+  --nui-bg-deep: #080b14;
+  --nui-bg-chassis: #0b0e17;
+  --nui-bg-panel: #101524;
+  --nui-bg-elevated: #161d31;
+  --nui-bg-hover: #1e2742;
+  --nui-bg-input: #070a12;
+  --nui-bg-glass: rgba(8, 11, 22, 0.92);
+  --nui-bg-glass-strong: rgba(5, 8, 16, 0.97);
+  --nui-border-subtle: #192238;
+  --nui-border: #223252;
+  --nui-border-strong: #2f4a75;
+
+  --nui-ink-bright: #eefaff;
+  --nui-ink-primary: #dcf2fa;
+  --nui-ink-secondary: #8eb2cc;
+  --nui-ink-muted: #5c7a94;
+
+  --nui-accent: #00f0ff;
+  --nui-accent-bright: #7df9ff;
+  --nui-accent-dim: rgba(0, 240, 255, 0.14);
+  --nui-accent-border: rgba(0, 240, 255, 0.52);
+  --nui-accent-glow: rgba(0, 240, 255, 0.30);
+
+  --nui-brass: #ff2a6d;
+  --nui-brass-bright: #ff6b9d;
+  --nui-brass-dim: rgba(255, 42, 109, 0.16);
+  --nui-brass-border: rgba(255, 42, 109, 0.50);
+  --nui-emerald: #05ffa1;
+  --nui-crimson: #ff2a6d;
+  --nui-violet: #b967ff;
+  --nui-grid-line: rgba(0, 240, 255, 0.045);
+  --nui-grid-line-bold: rgba(255, 42, 109, 0.09);
+}
+
+/* ---- Accent Preset 5: Bastion Abyss (Aged Gold x Abyssal Crimson — W2-1 Dark Fantasy) ---- */
+body.nyahr-ui-active.nyahr-ui-accent-bastion-abyss {
+  --nui-bg-void: #08070a;
+  --nui-bg-deep: #0e0c10;
+  --nui-bg-chassis: #121014;
+  --nui-bg-panel: #18151b;
+  --nui-bg-elevated: #211c24;
+  --nui-bg-hover: #2b2430;
+  --nui-bg-input: #0b090d;
+  --nui-bg-glass: rgba(14, 11, 16, 0.93);
+  --nui-bg-glass-strong: rgba(9, 7, 11, 0.97);
+  --nui-border-subtle: #252028;
+  --nui-border: #362d38;
+  --nui-border-strong: #52434f;
+
+  --nui-ink-bright: #f8f3eb;
+  --nui-ink-primary: #ebe2d4;
+  --nui-ink-secondary: #b2a493;
+  --nui-ink-muted: #7d7064;
+
+  --nui-accent: #d8a348;
+  --nui-accent-bright: #f3cb7d;
+  --nui-accent-dim: rgba(216, 163, 72, 0.16);
+  --nui-accent-border: rgba(216, 163, 72, 0.52);
+  --nui-accent-glow: rgba(216, 163, 72, 0.30);
+
+  --nui-brass: #c83745;
+  --nui-brass-bright: #ef6673;
+  --nui-brass-dim: rgba(200, 55, 69, 0.16);
+  --nui-brass-border: rgba(200, 55, 69, 0.50);
+  --nui-emerald: #4ca97a;
+  --nui-crimson: #dc2626;
+  --nui-violet: #a77bfa;
+  --nui-grid-line: rgba(216, 163, 72, 0.042);
+  --nui-grid-line-bold: rgba(200, 55, 69, 0.085);
+}
+
+/* ---- Accent Preset 6: Arcane Astral (Astral Violet x Starlight Gold — Arcane Ring / Focus) ---- */
+body.nyahr-ui-active.nyahr-ui-accent-arcane-astral {
+  --nui-bg-void: #080610;
+  --nui-bg-deep: #0d0a18;
+  --nui-bg-chassis: #110e1b;
+  --nui-bg-panel: #171326;
+  --nui-bg-elevated: #201a34;
+  --nui-bg-hover: #2a2245;
+  --nui-bg-input: #0a0814;
+  --nui-bg-glass: rgba(13, 10, 24, 0.92);
+  --nui-bg-glass-strong: rgba(8, 6, 16, 0.97);
+  --nui-border-subtle: #241d3a;
+  --nui-border: #342a52;
+  --nui-border-strong: #4e3f78;
+
+  --nui-ink-bright: #f6f2ff;
+  --nui-ink-primary: #e8e0fa;
+  --nui-ink-secondary: #ab9ec9;
+  --nui-ink-muted: #776b94;
+
+  --nui-accent: #a855f7;
+  --nui-accent-bright: #d8b4fe;
+  --nui-accent-dim: rgba(168, 85, 247, 0.16);
+  --nui-accent-border: rgba(168, 85, 247, 0.52);
+  --nui-accent-glow: rgba(168, 85, 247, 0.32);
+
+  --nui-brass: #fbbf24;
+  --nui-brass-bright: #fde68a;
+  --nui-brass-dim: rgba(251, 191, 36, 0.15);
+  --nui-brass-border: rgba(251, 191, 36, 0.48);
+  --nui-crimson: #f43f5e;
+  --nui-violet: #c084fc;
+  --nui-grid-line: rgba(168, 85, 247, 0.046);
+  --nui-grid-line-bold: rgba(251, 191, 36, 0.085);
+}
+
+/* Ensure .app and .themed containers inherit tactical PF2e variables cleanly */
+body.nyahr-ui-active .app,
+body.nyahr-ui-active .application,
+body.nyahr-ui-active .themed.theme-dark,
+body.nyahr-ui-active .themed.theme-light {
+  --color-pf-primary: #1a2d42;
+  --color-pf-primary-dark: #101b29;
+  --color-pf-primary-darker: #cbd8e8;
+  --color-pf-primary-light: #2d4c6e;
+  --color-pf-primary-lighter: #4b78a8;
+  --color-pf-secondary: #152536;
+  --color-pf-secondary-dark: #0e1824;
+  --color-pf-secondary-light: #2b4c70;
+  --color-pf-secondary-lighter: #5b93cc;
+  --color-pf-tertiary: var(--nui-brass-bright);
+  --color-pf-tertiary-dark: var(--nui-brass);
+  --color-pf-tertiary-light: #f8dfa4;
+  --color-pf-alternate: #222e3e;
+  --color-pf-alternate-dark: #9fb0c5;
+  --color-pf-alternate-darker: #cbd8e8;
+  --color-pf-alternate-light: #b6c7dc;
+  --primary: var(--nui-accent);
+  --primary-dark: #172739;
+  --primary-darker: #cbd8e8;
+  --secondary: #152536;
+  --tertiary: var(--nui-brass);
+  --alt: #8fa3bc;
+  --alt-dark: #b6c7dc;
+  --sub: #8fa3bc;
+  --bg: var(--nui-bg-panel);
+  --bg-dark: var(--nui-bg-deep);
+  --paper-bg: rgba(19, 27, 38, 0.90);
+  --text-dark: var(--nui-ink-primary);
+  --text-light: var(--nui-ink-bright);
+  /* Preserve raw dark palette tokens as genuine dark gunmetal (never invert to white!) */
+  --color-dark-1: #0e1520;
+  --color-dark-2: #16202e;
+  --color-dark-3: #243245;
+  --color-dark-4: #384b64;
+  --color-text-dark-input: var(--nui-ink-bright);
+  --color-text-dark-primary: var(--nui-ink-primary);
+  --color-text-dark-secondary: var(--nui-ink-secondary);
+  --color-text-dark-header: var(--nui-ink-bright);
+  --color-text-dark-inactive: var(--nui-ink-muted);
+  --color-text-dark-1: var(--nui-ink-primary);
+  --color-text-dark-2: var(--nui-ink-secondary);
+  --color-text-dark-3: var(--nui-ink-secondary);
+  --color-text-dark-4: var(--nui-ink-muted);
+  --color-text-primary: var(--nui-ink-primary);
+  --color-text-secondary: var(--nui-ink-secondary);
+  --color-text-emphatic: var(--nui-ink-bright);
+  --color-text-subtle: var(--nui-ink-muted);
+  --color-border-divider: var(--nui-border);
+  --color-border-dark-input: var(--nui-border-strong);
+  --color-border-light-highlight: var(--nui-border-strong);
+  --color-border-light-primary: var(--nui-border);
+  --color-border-light-2: var(--nui-border);
+  --color-pf-inventory-header-bg: #172130;
+  --color-pf-inventory-header-text: var(--nui-ink-bright);
+  --sidebar-label: var(--nui-ink-secondary);
+  --sidebar-title: var(--nui-brass-bright);
+  --color-pf-text-critical-success: #4ade80;
+  --color-pf-text-success: #60a5fa;
+  --color-pf-text-failure: #fb923c;
+  --color-pf-text-critical-failure: #f87171;
+  --visibility-gm-bg: color-mix(in srgb, var(--nui-accent) 14%, var(--nui-bg-panel));
+  --visibility-owner-bg: color-mix(in srgb, var(--nui-emerald) 13%, var(--nui-bg-panel));
+  --color-secret-bg: color-mix(in srgb, var(--nui-violet) 15%, var(--nui-bg-panel));
+  --color-revealed-bg: color-mix(in srgb, var(--nui-emerald) 13%, var(--nui-bg-panel));
+  --color-secret-border: var(--nui-accent-border);
+  --color-bg-trait: #1c2e42;
+  --color-border-trait: #c2913c;
+  --color-text-trait: #f3f7fc;
+  --color-bg-size: #1e563f;
+  --color-rarity-common: #232d3b;
+  --color-rarity-uncommon: #873a24;
+  --color-rarity-rare: #154285;
+  --color-rarity-unique: #632487;
+
+  /* High-Contrast Dark-Mode PF2e Damage Type Telemetry Tokens (All 14 Types) */
+  --color-text-physical: #eef4fc;
+  --color-border-physical: #9eb3cc;
+  --color-bg-physical: rgba(148, 179, 214, 0.16);
+
+  --color-text-acid: #a3e635;
+  --color-border-acid: #84cc16;
+  --color-bg-acid: rgba(132, 204, 22, 0.18);
+
+  --color-text-bleed: #fda4af;
+  --color-border-bleed: #f43f5e;
+  --color-bg-bleed: rgba(244, 63, 94, 0.20);
+
+  --color-text-cold: #7dd3fc;
+  --color-border-cold: #38bdf8;
+  --color-bg-cold: rgba(56, 189, 248, 0.18);
+
+  --color-text-electricity: #fde047;
+  --color-border-electricity: #eab308;
+  --color-bg-electricity: rgba(234, 179, 8, 0.20);
+
+  --color-text-fire: #fdba74;
+  --color-border-fire: #f97316;
+  --color-bg-fire: rgba(249, 115, 22, 0.22);
+
+  --color-text-force: #f0abfc;
+  --color-border-force: #d946ef;
+  --color-bg-force: rgba(217, 70, 239, 0.20);
+
+  --color-text-mental: #e9d5ff;
+  --color-border-mental: #a855f7;
+  --color-bg-mental: rgba(168, 85, 247, 0.20);
+
+  --color-text-poison: #6ee7b7;
+  --color-border-poison: #10b981;
+  --color-bg-poison: rgba(16, 185, 129, 0.20);
+
+  --color-text-sonic: #93c5fd;
+  --color-border-sonic: #60a5fa;
+  --color-bg-sonic: rgba(96, 165, 250, 0.18);
+
+  --color-text-spirit: #fef08a;
+  --color-border-spirit: #facc15;
+  --color-bg-spirit: rgba(250, 204, 21, 0.18);
+
+  --color-text-vitality: #bbf7d0;
+  --color-border-vitality: #4ade80;
+  --color-bg-vitality: rgba(74, 222, 128, 0.18);
+
+  --color-text-void: #c4b5fd;
+  --color-border-void: #8b5cf6;
+  --color-bg-void: rgba(139, 92, 246, 0.22);
+
+  --color-text-healing: #86efac;
+  --color-border-healing: #22c55e;
+  --color-bg-healing: rgba(34, 197, 94, 0.18);
+}
+
+/* Direct .damage override: PF2e 8.7.1 redefines damage tokens on .damage itself
+   (body .damage, .app .damage, .themed.theme-light .damage), shadowing ancestor tokens.
+   Cover all 18 damage types with >= 6:1 contrast across all 6 dark tactical presets. */
+body.nyahr-ui-active .damage,
+body.nyahr-ui-active .app .damage,
+body.nyahr-ui-active .application .damage,
+body.nyahr-ui-active .themed.theme-light .damage,
+body.nyahr-ui-active .themed.theme-dark .damage {
+  --color-text-physical: #eef4fc;
+  --color-border-physical: #9eb3cc;
+  --color-bg-physical: rgba(148, 179, 214, 0.16);
+
+  --color-text-acid: #a3e635;
+  --color-border-acid: #84cc16;
+  --color-bg-acid: rgba(132, 204, 22, 0.18);
+
+  --color-text-bleed: #fda4af;
+  --color-border-bleed: #f43f5e;
+  --color-bg-bleed: rgba(244, 63, 94, 0.20);
+
+  --color-text-cold: #7dd3fc;
+  --color-border-cold: #38bdf8;
+  --color-bg-cold: rgba(56, 189, 248, 0.18);
+
+  --color-text-electricity: #fde047;
+  --color-border-electricity: #eab308;
+  --color-bg-electricity: rgba(234, 179, 8, 0.20);
+
+  --color-text-fire: #fdba74;
+  --color-border-fire: #f97316;
+  --color-bg-fire: rgba(249, 115, 22, 0.22);
+
+  --color-text-force: #f0abfc;
+  --color-border-force: #d946ef;
+  --color-bg-force: rgba(217, 70, 239, 0.20);
+
+  --color-text-mental: #e9d5ff;
+  --color-border-mental: #a855f7;
+  --color-bg-mental: rgba(168, 85, 247, 0.20);
+
+  --color-text-poison: #6ee7b7;
+  --color-border-poison: #10b981;
+  --color-bg-poison: rgba(16, 185, 129, 0.20);
+
+  --color-text-sonic: #93c5fd;
+  --color-border-sonic: #60a5fa;
+  --color-bg-sonic: rgba(96, 165, 250, 0.18);
+
+  --color-text-spirit: #fef08a;
+  --color-border-spirit: #facc15;
+  --color-bg-spirit: rgba(250, 204, 21, 0.18);
+
+  --color-text-vitality: #bbf7d0;
+  --color-border-vitality: #4ade80;
+  --color-bg-vitality: rgba(74, 222, 128, 0.18);
+
+  --color-text-void: #c4b5fd;
+  --color-border-void: #8b5cf6;
+  --color-bg-void: rgba(139, 92, 246, 0.22);
+
+  --color-text-healing: #86efac;
+  --color-border-healing: #22c55e;
+  --color-bg-healing: rgba(34, 197, 94, 0.18);
+
+  --color-text-chaotic: #f5b8ff;
+  --color-border-chaotic: #d946ef;
+  --color-bg-chaotic: rgba(217, 70, 239, 0.18);
+
+  --color-text-evil: #fca5a5;
+  --color-border-evil: #ef4444;
+  --color-bg-evil: rgba(239, 68, 68, 0.20);
+
+  --color-text-good: #fde68a;
+  --color-border-good: #f59e0b;
+  --color-bg-good: rgba(245, 158, 11, 0.20);
+
+  --color-text-lawful: #bae6fd;
+  --color-border-lawful: #0ea5e9;
+  --color-bg-lawful: rgba(14, 165, 233, 0.18);
+}
+
+/* Global Dark-Safe Divider & Rarity Text Readability (PF2e + xdy-pf2e-workbench) */
+body.nyahr-ui-active hr {
+  border: none;
+  border-top: 1px solid var(--nui-border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  background: transparent;
+  height: 0;
+}
+
+body.nyahr-ui-active .sheet .rarity-common,
+body.nyahr-ui-active .sheet .rarity-common > a,
+body.nyahr-ui-active .sheet .xdy-pf2e-workbench-rarity-common,
+body.nyahr-ui-active .sheet .xdy-pf2e-workbench-rarity-common > a {
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .sheet .rarity-uncommon,
+body.nyahr-ui-active .sheet .rarity-uncommon > a,
+body.nyahr-ui-active .sheet .xdy-pf2e-workbench-rarity-uncommon,
+body.nyahr-ui-active .sheet .xdy-pf2e-workbench-rarity-uncommon > a {
+  color: #f6a45c;
+}
+
+body.nyahr-ui-active .sheet .rarity-rare,
+body.nyahr-ui-active .sheet .rarity-rare > a,
+body.nyahr-ui-active .sheet .xdy-pf2e-workbench-rarity-rare,
+body.nyahr-ui-active .sheet .xdy-pf2e-workbench-rarity-rare > a {
+  color: #6ab4ff;
+}
+
+body.nyahr-ui-active .sheet .rarity-unique,
+body.nyahr-ui-active .sheet .rarity-unique > a,
+body.nyahr-ui-active .sheet .xdy-pf2e-workbench-rarity-unique,
+body.nyahr-ui-active .sheet .xdy-pf2e-workbench-rarity-unique > a {
+  color: #d8a6ff;
+}
+
+/* Blueprint grid utility background when GridBackdrop setting is enabled */
+body.nyahr-ui-active.nyahr-ui-grid {
+  --nui-backdrop-grid:
+    linear-gradient(var(--nui-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nui-grid-line) 1px, transparent 1px);
+  --nui-backdrop-grid-size: 24px 24px;
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-grid) {
+  --nui-backdrop-grid: none;
+  --nui-backdrop-grid-size: auto;
+}

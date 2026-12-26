@@ -1,0 +1,490 @@
+/* ==========================================================================
+ * NYAHR Tactical UI — 09-compat.css
+ * Seamless Harmonization with Active World Modules:
+ * - nyahr-tactical-inventory / nyahr-tactical-plates / nyahr-gunsmith /
+ *   nyahr-vehicles-mechs / nyahr-shields / nyahr-pf2e-rule-helper
+ * - pf2e-hud / polyglot / character-chat-selector / cleaner-sheet-title-bar /
+ *   quick-insert / global-progress-clocks / bossbar
+ * ========================================================================== */
+
+/* ---- 1. Harmonize NYA Tactical Inventory & Plates Embedded Bars inside Dark Sheets ---- */
+body.nyahr-ui-active div.tab.inventory.nyahr-gear-beautified section.inventory-list > ul.items:not(.nyahr-hidden-native) {
+  background: rgba(12, 18, 27, 0.72);
+  border-color: var(--nui-border);
+}
+
+body.nyahr-ui-active div.tab.inventory.nyahr-gear-beautified section.inventory-list > ul.items:not(.nyahr-hidden-native) > li:hover {
+  background: rgba(28, 42, 60, 0.72);
+  border-color: var(--nui-brass-border);
+}
+
+/* ---- 2. PF2e-HUD Persistent / Token / Popup Panels ---- */
+body.nyahr-ui-active .pf2e-hud-element,
+body.nyahr-ui-active #pf2e-hud-persistent,
+body.nyahr-ui-active #pf2e-hud-token,
+body.nyahr-ui-active #pf2e-hud-tracker {
+  --panel-border-color: var(--nui-border-strong);
+  font-family: var(--nui-font-body);
+}
+
+/* ---- 3. Quick Insert Search Overlay ---- */
+body.nyahr-ui-active #quick-insert,
+body.nyahr-ui-active .quick-insert-app {
+  background: var(--nui-bg-glass-strong);
+  border: 1px solid var(--nui-accent-border);
+  border-radius: var(--nui-radius-md);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.82), 0 0 18px var(--nui-accent-dim);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .quick-insert-app .search-editable-input,
+body.nyahr-ui-active .quick-insert-app input {
+  background: var(--nui-bg-input);
+  color: var(--nui-ink-bright);
+  border-color: var(--nui-border-strong);
+}
+
+body.nyahr-ui-active .quick-insert-app .search-selected,
+body.nyahr-ui-active .quick-insert-app .search-result:hover {
+  background: var(--nui-accent-dim);
+  border-left: 2px solid var(--nui-accent);
+}
+
+/* ---- 4. Polyglot & Character Chat Selector in Chat Form ---- */
+body.nyahr-ui-active #polyglot,
+body.nyahr-ui-active .polyglot-lang-select {
+  background: rgba(13, 19, 28, 0.88);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-xs);
+  padding: 2px 6px;
+}
+
+body.nyahr-ui-active .ccs-chat-control,
+body.nyahr-ui-active .ccs-bar button,
+body.nyahr-ui-active .character-chat-selector button {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .ccs-chat-control:hover,
+body.nyahr-ui-active .ccs-bar button:hover {
+  border-color: var(--nui-accent);
+  color: #ffffff;
+}
+
+/* Harmonize Character Chat Selector custom dropdown & Theatre chat bar (eliminate denim065.png leak) */
+body.nyahr-ui-active #chat .character-chat-selector .custom-select .select-selected,
+body.nyahr-ui-active #chat .character-chat-selector .select-selected,
+body.nyahr-ui-active #chat .select-selected {
+  background: var(--nui-bg-input) !important;
+  border: 1px solid var(--nui-border-strong) !important;
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright) !important;
+}
+
+body.nyahr-ui-active #chat .character-chat-selector .select-items,
+body.nyahr-ui-active #chat .select-items {
+  background: var(--nui-bg-deep) !important;
+  border: 1px solid var(--nui-border-strong) !important;
+  color: var(--nui-ink-primary) !important;
+}
+
+body.nyahr-ui-active #chat .character-chat-selector .select-items div:hover,
+body.nyahr-ui-active #chat .select-items div:hover {
+  background: var(--nui-accent-dim) !important;
+  color: var(--nui-ink-bright) !important;
+}
+
+body.nyahr-ui-active #chat .theatre-control-nav-bar {
+  background: linear-gradient(180deg, #131c29 0%, #0d141f 100%);
+  background-image: linear-gradient(180deg, #131c29 0%, #0d141f 100%);
+  border: 1px solid var(--nui-border);
+  border-radius: var(--nui-radius-xs);
+}
+
+body.nyahr-ui-active #chat .theatre-control-group .theatre-control-btn {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active #chat .theatre-control-group .theatre-control-btn:hover {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+}
+
+/* Harmonize epic-rolls-5e inline roll request buttons in dark chat cards */
+body.nyahr-ui-active .chat-message a.epic-roll-inline-request,
+body.nyahr-ui-active .chat-message a.epic-roll-inline-request.pf2e-epic-roll-btn,
+body.nyahr-ui-active a.epic-roll-inline-request.pf2e-epic-roll-btn {
+  background: linear-gradient(180deg, #1b2636 0%, #121a26 100%) !important;
+  border: 1px solid var(--nui-border-strong) !important;
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+body.nyahr-ui-active .chat-message a.epic-roll-inline-request:hover,
+body.nyahr-ui-active .chat-message a.epic-roll-inline-request.pf2e-epic-roll-btn:hover,
+body.nyahr-ui-active a.epic-roll-inline-request.pf2e-epic-roll-btn:hover {
+  background: linear-gradient(180deg, #25364d 0%, #182436 100%) !important;
+  border-color: var(--nui-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 10px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active .chat-message a.epic-roll-inline-request i,
+body.nyahr-ui-active a.epic-roll-inline-request.pf2e-epic-roll-btn i {
+  color: var(--nui-accent-bright) !important;
+}
+
+/* ---- 5. Cleaner Sheet Title Bar Icons ---- */
+body.nyahr-ui-active .window-header .header-button i,
+body.nyahr-ui-active .window-header button.header-control i {
+  opacity: 0.86;
+}
+
+body.nyahr-ui-active .window-header .header-button:hover i,
+body.nyahr-ui-active .window-header button.header-control:hover i {
+  opacity: 1;
+}
+
+/* ---- 6. Global Progress Clocks & Points Counter (#clock-panel) ---- */
+/* CRITICAL: #clock-panel is a full-height invisible positioning wrapper with --vertical-offset!
+   Never paint a box on the wrapper itself; style only the visible entries & control bar. */
+body.nyahr-ui-active #clock-panel {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body.nyahr-ui-active #clock-panel .clock-display {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+body.nyahr-ui-active #clock-panel .clock-list {
+  gap: 5px;
+}
+
+body.nyahr-ui-active #clock-panel .clock-entry.ui-control,
+body.nyahr-ui-active #clock-panel .clock-entry {
+  background: linear-gradient(90deg, rgba(11, 16, 23, 0.94) 0%, rgba(18, 26, 38, 0.90) 100%);
+  border: 1px solid var(--nui-border-strong);
+  border-left: 3px solid var(--entry-color, var(--nui-brass));
+  border-radius: var(--nui-radius-sm);
+  color: var(--nui-ink-bright);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.nyahr-ui-active #clock-panel .clock-entry:hover {
+  border-color: var(--nui-accent-border);
+  border-left-color: var(--entry-color, var(--nui-accent));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 10px var(--nui-accent-dim);
+}
+
+body.nyahr-ui-active #clock-panel .clock-entry .name .value {
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-ui);
+  font-weight: 600;
+}
+
+/* Transform blinding white point-counter square into recessed tactical readout badge */
+body.nyahr-ui-active #clock-panel .clock-entry .points-element.graphic {
+  background: var(--nui-bg-input) !important;
+  border: 1px solid var(--entry-color, var(--nui-brass));
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-bright) !important;
+  font-family: var(--nui-font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.65), 0 0 8px rgba(255, 149, 0, 0.18);
+}
+
+body.nyahr-ui-active #clock-panel .main-controls {
+  gap: 4px;
+  margin-top: 4px;
+}
+
+body.nyahr-ui-active #clock-panel .main-controls button.ui-control {
+  background: rgba(13, 20, 30, 0.92);
+  border: 1px solid var(--nui-border-strong);
+  border-radius: var(--nui-radius-xs);
+  color: var(--nui-ink-secondary);
+  font-family: var(--nui-font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+body.nyahr-ui-active #clock-panel .main-controls button.ui-control:hover {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+}
+
+/* ---- 7. NYA PF2e Rule Element Helper Dark Integration (Item Rules Tab) ---- */
+body.nyahr-ui-active .nyahr-rh-toolbar,
+body.nyahr-ui-active .nyahr-rh-rule-picker-bar {
+  background: linear-gradient(180deg, #141e2e 0%, #0e1622 100%) !important;
+  border: 1px solid var(--nui-border-strong) !important;
+  border-left: 3px solid var(--nui-accent) !important;
+  color: var(--nui-ink-primary) !important;
+  border-radius: var(--nui-radius-sm);
+}
+
+body.nyahr-ui-active .nyahr-rh-toolbar .nyahr-rh-tool-btn,
+body.nyahr-ui-active .nyahr-rh-rule-picker-bar button {
+  background: linear-gradient(180deg, #1c2a3d 0%, #121c29 100%) !important;
+  border: 1px solid var(--nui-border-strong) !important;
+  color: var(--nui-ink-bright) !important;
+}
+
+body.nyahr-ui-active .nyahr-rh-toolbar .nyahr-rh-tool-btn:hover,
+body.nyahr-ui-active .nyahr-rh-rule-picker-bar button:hover {
+  border-color: var(--nui-accent) !important;
+  background: var(--nui-accent-dim) !important;
+}
+
+body.nyahr-ui-active .nyahr-rh-rule-search-input {
+  background: var(--nui-bg-input) !important;
+  border: 1px solid var(--nui-border-strong) !important;
+  color: var(--nui-ink-bright) !important;
+}
+
+body.nyahr-ui-active .nyahr-rh-toolbar .nyahr-rh-ctx-chip {
+  color: var(--nui-ink-secondary) !important;
+  background: rgba(15, 23, 35, 0.72) !important;
+  border-color: var(--nui-border) !important;
+}
+
+/* ---- 8. NYA Focus Pool Cap Dark-Sheet Harmonization (Zero Edits to nyahr-focus-cap) ---- */
+body.nyahr-ui-active .sheet.actor.character section.focus-pool[data-nyahr-focus-enhanced="1"] .nyahr-focus-ratio {
+  color: var(--nui-ink-secondary);
+  font-family: var(--nui-font-mono);
+}
+
+body.nyahr-ui-active .sheet.actor.character section.focus-pool[data-nyahr-focus-enhanced="1"] .nyahr-focus-ratio.is-override {
+  color: var(--nui-brass-bright);
+}
+
+body.nyahr-ui-active .sheet.actor.character section.focus-pool[data-nyahr-focus-enhanced="1"] .nyahr-focus-config-btn,
+body.nyahr-ui-active .sheet.actor.character section.focus-pool[data-nyahr-focus-enhanced="1"] .nyahr-focus-step {
+  background: var(--nui-bg-elevated);
+  border: 1px solid var(--nui-border-strong);
+  color: var(--nui-ink-bright);
+}
+
+body.nyahr-ui-active .sheet.actor.character section.focus-pool[data-nyahr-focus-enhanced="1"] .nyahr-focus-config-btn:hover,
+body.nyahr-ui-active .sheet.actor.character section.focus-pool[data-nyahr-focus-enhanced="1"] .nyahr-focus-step:hover:not(:disabled) {
+  background: var(--nui-accent-dim);
+  border-color: var(--nui-accent);
+  color: #ffffff;
+}
+
+body.nyahr-ui-active .sheet.actor.character section.focus-pool[data-nyahr-focus-enhanced="1"] .nyahr-focus-config-btn.is-override {
+  background: var(--nui-brass-dim);
+  border-color: var(--nui-brass);
+  color: var(--nui-brass-bright);
+}
+
+body.nyahr-ui-active .sheet.actor.character section.focus-pool[data-nyahr-focus-enhanced="1"] .nyahr-focus-input {
+  background: var(--nui-bg-input);
+  border: 1px solid var(--nui-border-strong);
+  color: var(--nui-ink-bright);
+  font-family: var(--nui-font-mono);
+}
+
+body.nyahr-ui-active .sheet.actor.character section.focus-pool[data-nyahr-focus-enhanced="1"] .nyahr-focus-max,
+body.nyahr-ui-active .sheet.actor.character section.focus-pool[data-nyahr-focus-enhanced="1"] .nyahr-focus-sep {
+  color: var(--nui-ink-primary);
+  font-family: var(--nui-font-mono);
+}
+
+body.nyahr-ui-active .nyahr-focus-dialog-summary {
+  background: var(--nui-bg-panel);
+  border-color: var(--nui-border-strong);
+  color: var(--nui-ink-primary);
+}
+
+body.nyahr-ui-active .nyahr-focus-dialog-stat .stat-value {
+  color: var(--nui-accent-bright);
+  font-family: var(--nui-font-mono);
+}
+
+/* ---- 9. Zero-Invasive Ecosystem Sibling Theme Bridge (Dark Presets when syncSiblingModThemes is ON) ---- */
+/* Harmonizes sibling NYAHR modules' surface & primary accent tokens with the active 6 dark presets
+   while preserving semantic alert colors (red/green/amber) and standalone fallback independence. */
+body.nyahr-ui-active.nyahr-ui-sync-siblings {
+  /* nyahr-holo-map */
+  --nhm-bg: var(--nui-bg-glass);
+  --nhm-bg-solid: var(--nui-bg-deep);
+  --nhm-surface: var(--nui-bg-panel);
+  --nhm-surface-hover: var(--nui-bg-hover);
+  --nhm-border: var(--nui-accent-border);
+  --nhm-border-strong: var(--nui-accent);
+  --nhm-accent: var(--nui-accent);
+  --nhm-accent-soft: var(--nui-accent-dim);
+  --nhm-text: var(--nui-ink-primary);
+  --nhm-text-muted: var(--nui-ink-secondary);
+
+  /* nyahr-tactical-ai */
+  --nyahr-ai-bg: var(--nui-bg-glass-strong);
+  --nyahr-ai-bg-elevated: var(--nui-bg-elevated);
+  --nyahr-ai-bg-card: var(--nui-bg-panel);
+  --nyahr-ai-surface: var(--nui-bg-hover);
+  --nyahr-ai-border: var(--nui-border);
+  --nyahr-ai-border-strong: var(--nui-accent-border);
+  --nyahr-ai-cyan: var(--nui-accent);
+  --nyahr-ai-cyan-soft: var(--nui-accent-dim);
+  --nyahr-ai-text: var(--nui-ink-primary);
+  --nyahr-ai-text-muted: var(--nui-ink-secondary);
+  --nyahr-ai-text-dim: var(--nui-ink-muted);
+
+  /* nyahr-armory-quartermaster */
+  --nyahr-arm-bg-void: var(--nui-bg-void);
+  --nyahr-arm-bg-chassis: var(--nui-bg-chassis);
+  --nyahr-arm-bg-panel: var(--nui-bg-panel);
+  --nyahr-arm-bg-elevated: var(--nui-bg-elevated);
+  --nyahr-arm-bg-hover: var(--nui-bg-hover);
+  --nyahr-arm-bg-well: var(--nui-bg-input);
+  --nyahr-arm-border: var(--nui-border);
+  --nyahr-arm-border-strong: var(--nui-border-strong);
+  --nyahr-arm-ink-bright: var(--nui-ink-bright);
+  --nyahr-arm-ink: var(--nui-ink-primary);
+  --nyahr-arm-ink-secondary: var(--nui-ink-secondary);
+  --nyahr-arm-ink-muted: var(--nui-ink-muted);
+  --nyahr-arm-cyan: var(--nui-accent);
+  --nyahr-arm-cyan-bright: var(--nui-accent-bright);
+  --nyahr-arm-cyan-soft: var(--nui-accent-dim);
+  --nyahr-arm-cyan-border: var(--nui-accent-border);
+  --nyahr-arm-brass: var(--nui-brass);
+  --nyahr-arm-brass-bright: var(--nui-brass-bright);
+  --nyahr-arm-brass-soft: var(--nui-brass-dim);
+  --nyahr-arm-brass-border: var(--nui-brass-border);
+
+  /* nyahr-tactical-market */
+  --nyahr-mkt-bg-chassis: var(--nui-bg-chassis);
+  --nyahr-mkt-bg-panel: var(--nui-bg-panel);
+  --nyahr-mkt-bg-bar: var(--nui-bg-elevated);
+  --nyahr-mkt-bg-well: var(--nui-bg-input);
+  --nyahr-mkt-border: var(--nui-border);
+  --nyahr-mkt-border-strong: var(--nui-border-strong);
+  --nyahr-mkt-text: var(--nui-ink-primary);
+  --nyahr-mkt-text-muted: var(--nui-ink-secondary);
+  --nyahr-mkt-accent: var(--nui-brass);
+  --nyahr-mkt-accent-soft: var(--nui-brass-dim);
+  --nyahr-mkt-blue: var(--nui-accent);
+  --nyahr-mkt-blue-soft: var(--nui-accent-dim);
+
+  /* nyahr-tactical-terrain */
+  --nyahr-tt-bg: var(--nui-bg-glass-strong);
+  --nyahr-tt-bg-elevated: var(--nui-bg-elevated);
+  --nyahr-tt-bg-card: var(--nui-bg-panel);
+  --nyahr-tt-surface: var(--nui-bg-hover);
+  --nyahr-tt-border: var(--nui-border);
+  --nyahr-tt-border-strong: var(--nui-accent-border);
+  --nyahr-tt-cyan: var(--nui-accent);
+  --nyahr-tt-cyan-soft: var(--nui-accent-dim);
+  --nyahr-tt-text: var(--nui-ink-primary);
+  --nyahr-tt-text-muted: var(--nui-ink-secondary);
+  --nyahr-tt-text-dim: var(--nui-ink-muted);
+
+  /* nyahr-arcane-ring */
+  --nyahr-ar-bg: var(--nui-bg-glass);
+  --nyahr-ar-panel: var(--nui-bg-panel);
+  --nyahr-ar-border: var(--nui-border-strong);
+  --nyahr-ar-text: var(--nui-ink-bright);
+  --nyahr-ar-muted: var(--nui-ink-secondary);
+  --nyahr-ar-primary: var(--nui-accent);
+  --nyahr-ar-secondary: var(--nui-brass-bright);
+}
+
+/* Scoped container token overrides for sibling apps defining variables on their root element (dark presets only) */
+body.nyahr-ui-active.nyahr-ui-sync-siblings .nyahr-shd-backdrop {
+  --shd-accent: var(--nui-accent);
+  --shd-bg: var(--nui-bg-deep);
+  --shd-panel: var(--nui-bg-panel);
+  --shd-panel-2: var(--nui-bg-chassis);
+  --shd-border: var(--nui-border);
+  --shd-text: var(--nui-ink-primary);
+  --shd-muted: var(--nui-ink-secondary);
+}
+
+body.nyahr-ui-active.nyahr-ui-sync-siblings .nyahr-st-app {
+  --st-bg-0: var(--nui-bg-deep);
+  --st-bg-1: var(--nui-bg-panel);
+  --st-bg-2: var(--nui-bg-elevated);
+  --st-border: var(--nui-border);
+  --st-cyan: var(--nui-accent);
+  --st-text: var(--nui-ink-primary);
+  --st-muted: var(--nui-ink-secondary);
+}
+
+/* ---- 11. Narrator Tools: Eliminate Ghost Horizontal Scrollbar on .narrator-box ---- */
+/* Upstream narrator-tools sets overflow-y: hidden without overflow-x: hidden, which CSS
+ * coerces to overflow-x: auto. Long unbroken strings (e.g. @UUID/@Check markup) trigger
+ * a permanent unclickable horizontal scrollbar after .narrator-content fades to opacity: 0. */
+#narrator .narrator-box {
+  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+#narrator .narrator-box::-webkit-scrollbar {
+  display: none;
+}
+
+#narrator .narrator-content {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ---- 12. External pf2e-dual-class-items Skill Counter Dark Theme Harmonization ---- */
+/* When pf2e-dual-class-items is active, nyahr-tactical-ui's built-in counter auto-yields;
+ * ensure the external .pf2edc-skill-count panel still reads crisply across all 6 dark themes. */
+body.nyahr-ui-active .pf2edc-skill-count {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: var(--nui-radius-sm, 5px);
+  background: var(--nui-bg-panel, #131b26);
+  border: 1px solid var(--nui-border, #27364a);
+  border-left: 3px solid var(--nui-accent, #38bdf8);
+}
+
+body.nyahr-ui-active .pf2edc-skill-count[data-state="wrong"] {
+  border-left-color: var(--nui-crimson, #ef4444);
+}
+
+body.nyahr-ui-active .pf2edc-skill-count > header {
+  color: var(--nui-ink-bright, #f3f7fc);
+  font-family: var(--nui-font-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+body.nyahr-ui-active .pf2edc-skill-count-line,
+body.nyahr-ui-active .pf2edc-skill-count-detail strong {
+  color: var(--nui-ink-bright, #e4ecf6);
+}
+
+body.nyahr-ui-active .pf2edc-skill-count .pf2edc-count {
+  color: var(--nui-accent-bright, #7dd3fc);
+}
+
+body.nyahr-ui-active .pf2edc-skill-count[data-state="wrong"] .pf2edc-count,
+body.nyahr-ui-active .pf2edc-skill-count .pf2edc-skill-warn {
+  color: #fca5a5;
+}
+
+body.nyahr-ui-active .pf2edc-skill-count-detail,
+body.nyahr-ui-active .pf2edc-skill-count .pf2edc-skill-note {
+  color: var(--nui-ink-secondary, #a8bdd4);
+}
